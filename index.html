@@ -62,9 +62,18 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 .badge{font-size:11px;font-weight:900;padding:3px 8px;border-radius:999px;background:#FFE66D;color:#111}
 .badge.sup{background:#4ade80}
 .rate{font-weight:900;color:#FFE66D}
+
+.cansancioTag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px}
+.cansVerde{background:#22c55e;color:#06281a}
+.cansAmarillo{background:#facc15;color:#111}
+.cansNaranja{background:#fb923c;color:#111}
+.cansRojo{background:#ef4444;color:#fff}
+.pill small{display:block;font-size:11px;opacity:.95}
+.fatBar{height:6px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin-top:4px}
+.fatBar i{display:block;height:100%}
 </style></head>
 <body><div class="top"><div class="logo"><svg width="26" height="18" style="vertical-align:-3px;margin-right:6px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFF7B0"/><stop offset="100%" stop-color="#FFD700"/></linearGradient></defs><text x="100" y="118" text-anchor="middle" font-size="140" font-weight="900" font-family="Arial Black,Arial,sans-serif" fill="url(#wg)">W</text></svg>World<b>FutSim</b></div><div style="font-size:13px;color:#cbd5c0">⚽ Simulador de partidos</div></div>
-<div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
+<div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
 
 <div id="armar" class="card hidden">
 <h2 style="margin:0">⚽ ARMAR EQUIPO</h2>
@@ -121,7 +130,7 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 </div>
 <div id="partido" class="card hidden"><div style="display:flex;justify-content:space-between;color:#cbd5c0;font-size:12px"><span>ESTADIO FUTSIM</span><span id="estado">EN VIVO</span></div>
 <div class="match"><div><div id="fLocal"></div><div style="font-weight:900;font-size:24px" id="nLocal"></div><div style="color:#cbd5c0;font-size:12px">LOCAL</div></div><div><div id="minuto" style="font-size:36px;font-weight:900;color:#FFE66D">0'</div><div class="score"><span id="gLocal">0</span> <span style="color:#FFE66D">-</span> <span id="gVis">0</span></div></div><div><div id="fVis"></div><div style="font-weight:900;font-size:24px" id="nVis"></div><div style="color:#cbd5c0;font-size:12px">VISITANTE</div></div></div>
-<div class="bar"><i id="barra"></i></div><div id="banner" style="background:#FFE66D;color:#111;border-radius:12px;padding:12px;text-align:center;font-weight:900" class="hidden"></div>
+<div class="bar"><i id="barra"></i></div><div id="cansancioBar" style="display:flex;gap:8px;margin-top:8px;font-size:12px;font-weight:800"></div><div id="banner" style="background:#FFE66D;color:#111;border-radius:12px;padding:12px;text-align:center;font-weight:900" class="hidden"></div>
 <div id="penalesBox" class="hidden" style="text-align:center;margin-top:12px"><h3>⚽ TANDA DE PENALES</h3><div style="display:flex;justify-content:center;gap:24px"><div><b id="penLocalNombre"></b><div class="pen" id="penLocal"></div></div><div><b id="penVisNombre"></b><div class="pen" id="penVis"></div></div></div><div id="penResultado" style="font-weight:900;margin-top:8px"></div><button class="btn2" id="btnPenal" onclick="tirarPenal()">⚽ Patear penal</button></div>
 <div class="row"><button class="btn2" onclick="rapido()">⚡ Simular rápido</button><button class="btn2" onclick="abrirCambiosEnVivo()" style="background:#FFE66D;color:#111">🔄 CAMBIOS</button><button class="btnGhost" onclick="nuevo()">↻ Nuevo partido</button><button class="btnGhost" onclick="volverPartido()">← Volver</button></div>
 <h3>Minuto a minuto <span id="cant" style="font-size:12px;background:#FFE66D;color:#111;padding:4px 10px;border-radius:999px">0 eventos</span></h3><div id="eventos"></div></div>
@@ -334,9 +343,32 @@ const FORMACIONES = {'4-4-2':{DEF:4,MED:4,DEL:2},'4-3-3':{DEF:4,MED:3,DEL:3},'3-
 const NOMBRES_J = ['Mateo','Lucas','Santi','Thiago','Benja','Valen','Facu','Nico','Tomi','Agus','Bruno','Diego','Pablo','Martin','Joaquin','Lautaro','Enzo','Julian','Gonzalo','Ramiro','Ezequiel','Ivan','Maxi','Leo','Angel','Rodri','Alan','Kevin','Brian','Dario'];
 const APELLIDOS_J = ['Gomez','Fernandez','Rodriguez','Martinez','Lopez','Gonzalez','Perez','Sanchez','Ramirez','Torres','Diaz','Castro','Romero','Alvarez','Ruiz','Sosa','Acosta','Mendez','Herrera','Medina','Silva','Aguirre','Pereyra','Ortiz'];
 function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31 + s.charCodeAt(i))|0}return Math.abs(h)}
+const NOMBRES_PARODIA = {
+  'Argentina': ['L. Messy','J. Alvares','E. Martine','C. Romere','N. Otamende','R. De Paol','A. Mac Alister','E. Fernande','N. Gonzale','L. Parede','N. Tagliafice','G. Monti','L. Martine','P. Dybale','A. Di Marie','F. Armani','G. Rulli','T. Almade'],
+  'Brasil': ['N. Neymer','V. Vinisus','R. Raphine','A. Alisson','M. Marquine','E. Milit','C. Casemire','L. Paquete','R. Rodryge','G. Jesuz','A. Santoz','E. Edersson','D. Danile','B. Brune','G. Gabriele','L. Luquez','F. Frede','W. Wendell'],
+  'Francia': ['K. Mbappi','A. Griezman','O. Dembele','A. Tchouamene','D. Upamecane','T. Hernande','J. Kounde','M. Maignen','W. Salibe','A. Rabie','O. Giroude','C. Nkunky','K. Kolo Muane','E. Camavinge','B. Pavarde','L. Digne','M. Thurame','H. Llorie'],
+  'España': ['L. Yamale','P. Pedre','G. Gavi','A. Morate','R. Rodre','D. Olme','N. Willians','F. Torre','M. Oyarzabale','D. Carvajale','A. Laporte','U. Simón','P. Porre','M. Cucurelle','D. Viviane','M. Merine','B. Ruize','A. Baene'],
+  'Inglaterra': ['H. Kene','B. Sake','P. Fodene','J. Bellinghan','D. Rice','K. Walke','J. Stones','H. Maguire','J. Pickforde','M. Rashforde','J. Grealishe','T. Alexander','L. Shawe','C. Palmar','E. Eze','M. Guehi','A. Arnolde','B. Chillwelle'],
+  'Alemania': ['J. Musiale','F. Wirtze','K. Havertze','T. Kroose','A. Rudiger','J. Kimmiche','L. Sane','T. Mullere','M. Neuere','I. Gundogane','D. Raume','J. Henrichse','N. Schlotterbecke','S. Gnabry','L. Goretzke','D. Adeyemi','A. Pavlove','M. Ter Stegene'],
+  'Portugal': ['C. Ronalde','B. Fernande','B. Silve','R. Leae','J. Felixe','R. Dias','J. Cancelo','D. Dalote','D. Coste','V. Vitinhe','R. Neve','J. Neve','G. Ramoz','N. Mende','A. Silva','P. Neto','F. Conceicae','R. Patricie'],
+  'México': ['S. Gimeneze','E. Alvareze','C. Lozane','R. Jimeneze','G. Ochoe','J. Gallarde','C. Montese','E. Sancheze','L. Chaveze','O. Pinede','A. Vega','H. Martine','J. Arauje','K. Alvareze','L. Romo','U. Antune','J. Vasqueze','A. Talavere'],
+  'Italia': ['G. Donnarumme','N. Barelle','F. Chiese','L. Pellegrine','J. Jorginhe','M. Verratte','L. Bonucce','L. Spinazzole','G. Di Lorenzo','A. Bastone','F. Dimarce','M. Retegue','G. Scamacce','D. Berarde','S. Tonale','A. Florenze','E. El Shaarawy','A. Merete'],
+  'Uruguay': ['F. Valverde','D. Nuneze','R. Arauje','J. Gimeneze','R. Bentancure','F. Pellistre','M. Olivere','G. Arrascaete','L. Suareze','E. Cavane','S. Rochet','D. Godine','M. Vecine','N. Nandeze','A. Canobbie','M. Saracche','B. Rodrígue','S. Coate'],
+  'Colombia': ['L. Diaze','J. Rodrigueze','J. Durane','R. Borre','D. Munoz','J. Lerme','J. Cuadrado','D. Sanchez','Y. Mine','J. Mojice','R. Rios','K. Castane','J. Cordobe','C. Cueste','D. Ospine','A. Montero','M. Borje','L. Sinisterre'],
+  'Chile': ['A. Sancheze','A. Vidale','G. Medel','C. Brave','E. Pulgar','B. Breretone','D. Valdeze','G. Maripane','P. Diaze','E. Mena','M. Isla','A. Vegas','F. Sierralte','D. Osorie','M. Davile','C. Palacios','L. Urruti','B. Cortes'],
+  'Bélgica': ['K. De Bruyne','R. Lukakue','T. Courtoise','K. Castagne','Y. Tielemanse','J. Doku','L. Trossarde','A. Onane','W. Faese','T. Meuniere','C. De Ketelaere','L. Opende','J. Vertonghene','A. Alderweirelde','D. Mertense','E. Hazarde','T. Hazarde','K. Casteelse'],
+  'Países Bajos': ['V. Van Dijke','F. De Jonge','M. Depaye','C. Gakpe','D. Dumfriese','M. De Ligte','N. Ake','J. Timber','F. De Roon','T. Reijnderse','X. Simonse','B. Verbruggen','D. Malene','S. Bergwijne','Q. Timber','J. Veermane','M. Van de Ven','L. Geertruida'],
+  'Croacia': ['L. Modrice','M. Kovacice','I. Perisice','J. Gvardiole','M. Brozovice','A. Kramarice','D. Livakovice','J. Stanisice','B. Sose','M. Pongracice','N. Vlasice','L. Majer','B. Petkovice','M. Pasalice','D. Orsice','D. Vida','I. Rakitice','L. Kalinice'],
+  'Estados Unidos': ['C. Pulisice','W. McKennie','T. Adamse','S. Dest','T. Weah','F. Balogune','Y. Musah','G. Reyne','M. Turner','A. Robinsone','C. Carter','T. Reame','J. Sargente','B. Aaronson','L. De La Torre','M. Tillmane','J. Scally','P. Schulte'],
+  'Boka Jrs': ['C. Cavane','M. Merentiele','E. Zeballos','K. Zenone','L. Advincula','M. Rojo','L. Figale','S. Breye','A. Herrere','C. Palacios','M. Gimeneze','A. Blondel','J. Saracche','T. Belmonte','E. Fernande','L. Brey','A. Martegane','I. Miramone'],
+  'Rivar Plata': ['F. Colidie','M. Borje','F. Mastantuone','N. De La Cruze','E. Pereze','G. Montiele','L. Martine','P. Diaze','M. Acuna','M. Lanzine','S. Simon','I. Fernande','F. Armani','G. Galoppe','R. Aliendre','A. Casce','P. Solare','M. Cranevitte'],
+  'Independriete': ['G. Avalos','S. Montiel','F. Vera','I. Marcone','K. Lomone','F. Mancuelle','A. Angulo','D. Tarzie','J. Laso','R. Rey','A. Sporle','L. Millan','T. Parmo','S. Hidalgo','D. Segovie','J. Buffarine','M. Del Blanco','S. Salle'],
+  'Raceng Clube': ['A. Martine','M. Salas','S. Solare','G. Aria','M. Di Cesare','G. Rojas','J. Nardone','A. Almendra','F. Mura','G. Martirena','L. Sigali','S. Quiros','B. Zuculine','R. Centurione','J. Carbonero','L. Balboe','M. Barrios','T. Conechny']
+};
+const NOMBRES_GENERICOS = ['J. Pereze','M. Garcie','L. Rodrigue','S. Fernande','D. Gonzale','A. Martine','C. Lopeze','F. Diaze','P. Sancheze','R. Torrese','E. Ramireze','G. Gutierreze','H. Pereze','I. Morale','J. Jimeneze','K. Herrere','L. Castre','M. Vargaze'];
 function generarJugadores(equipo){
   let base = RANKING[equipo]||1700;
-  let mediaBase = 64 + (base-1450)/(2000-1450)*22; // 64 a 86
+  let mediaBase = 64 + (base-1450)/(2000-1450)*22;
   if(mediaBase<62)mediaBase=62; if(mediaBase>87)mediaBase=87;
   let seed = hashStr(equipo);
   let rnd = function(){ seed = (seed*9301+49297)%233280; return seed/233280; };
@@ -346,17 +378,18 @@ function generarJugadores(equipo){
   for(let i=0;i<6;i++)posList.push('DEF');
   for(let i=0;i<6;i++)posList.push('MED');
   for(let i=0;i<4;i++)posList.push('DEL');
+  let nombres = NOMBRES_PARODIA[equipo] || NOMBRES_GENERICOS;
   for(let i=0;i<18;i++){
     let pos = posList[i];
     let varPos = pos==='ARQ'? -1 : pos==='DEF'? -1 : pos==='MED'? 0 : 1;
     let r = Math.round(mediaBase + varPos + (rnd()*10-5));
     if(r<58)r=58; if(r>94)r=94;
-    let nom = NOMBRES_J[Math.floor(rnd()*NOMBRES_J.length)] + ' ' + APELLIDOS_J[Math.floor(rnd()*APELLIDOS_J.length)];
-    jug.push({id:i, nombre:nom, pos:pos, rating:r});
+    let nom = nombres[i] || ('J. Jugador '+(i+1));
+    jug.push({id:i, nombre:nom, pos:pos, rating:r, cansancio:0});
   }
-  // Ordenar para que no sean siempre los mismos nombres repetidos - mezclar un poco por seed ya esta
   return jug;
 }
+
 function cargarFormacionGuardada(equipo){
   try{let todas=JSON.parse(localStorage.getItem('wfs_formaciones')||'{}'); return todas[equipo]||null}catch(e){return null}
 }
@@ -417,31 +450,57 @@ function cambiarFormacionArmar(f){
   armarAuto(f);
   renderArmar();
 }
+function colorCansancio(c){
+  if(c<15) return 'cansVerde';
+  if(c<30) return 'cansAmarillo';
+  if(c<50) return 'cansNaranja';
+  return 'cansRojo';
+}
+function etiquetaCansancio(c){
+  if(c<15) return 'Fresco';
+  if(c<30) return 'Cansado';
+  if(c<50) return 'Muy cansado';
+  return 'Fundido';
+}
+function fatigaDeJugador(id){
+  // Si estamos en partido, buscar fatiga real del equipo actual de ARMAR
+  try{
+    if(ARMAR.equipo===local && typeof FATIGA!=='undefined' && FATIGA.local && FATIGA.local[id]!=null) return FATIGA.local[id];
+    if(ARMAR.equipo===vis && typeof FATIGA!=='undefined' && FATIGA.vis && FATIGA.vis[id]!=null) return FATIGA.vis[id];
+  }catch(e){}
+  return 0;
+}
 function renderArmar(){
-  // Botones
   let fb = document.getElementById('armarFormBtns');
-  if(fb) fb.innerHTML = Object.keys(FORMACIONES).map(f=>'<button class="formBtn '+(f===ARMAR.formacion?'sel':'')+'" onclick="cambiarFormacionArmar(\''+f+'\')">'+f+'</button>').join('');
+  if(fb) fb.innerHTML = Object.keys(FORMACIONES).map(f=>'<button class="formBtn '+(f===ARMAR.formacion?'sel':'')+'" onclick="cambiarFormacionArmar(\''+f+'\')"> '+f+'</button>').join('');
   let jug = ARMAR.jugadores;
   let getJ = function(id){return jug.find(j=>j.id===id)};
   let titJ = ARMAR.titulares.map(getJ).filter(Boolean);
   let media = titJ.length? (titJ.reduce((a,b)=>a+b.rating,0)/titJ.length):0;
   let fuerza = calcularFuerzaFormacion(ARMAR.titulares);
+  let cansEq = 0;
+  if(titJ.length){
+    cansEq = titJ.reduce((a,j)=>a+fatigaDeJugador(j.id),0)/titJ.length;
+  }
+  let penalGol = (cansEq/2*0.1).toFixed(1);
   let info = document.getElementById('armarInfo');
-  if(info) info.innerHTML = '<b>🧢 '+ARMAR.equipo+'</b> • Formación <b>'+ARMAR.formacion+'</b> • Media del 11: <b style="color:#FFE66D">'+media.toFixed(1)+'</b> • Fuerza para el partido: <b style="color:#FFE66D">'+fuerza+' pts</b> • <span style="color:#cbd5c0">Base sin armar: '+(RANKING[ARMAR.equipo]||1700)+' pts</span>';
-  // Cancha
+  if(info) info.innerHTML = '<b>🧢 '+ARMAR.equipo+'</b> • Formación <b>'+ARMAR.formacion+'</b> • Media del 11: <b style="color:#FFE66D">'+media.toFixed(1)+'</b> • Fuerza: <b style="color:#FFE66D">'+fuerza+' pts</b><br><span style="font-size:13px">😮‍💨 Cansancio general: <b>'+cansEq.toFixed(1)+'%</b> • Te baja <b>-'+penalGol+'% de gol</b> por partido. Si sube, meté suplentes frescos para volver a 0%.</span>';
   let cancha = document.getElementById('armarCancha');
   if(cancha){
-    let f = FORMACIONES[ARMAR.formacion];
-    // Ordenar titulares por posicion para la cancha: ARQ, DEF, MED, DEL
     let porPos = function(pos){return titJ.filter(j=>j.pos===pos)};
-    let fila = function(arr){ return '<div class="pitchRow">'+arr.map(j=>'<div class="pill">'+j.nombre.split(' ')[0]+'<small>'+j.pos+' • '+j.rating+'</small></div>').join('')+'</div>' };
+    let fila = function(arr){ return '<div class="pitchRow">'+arr.map(j=>{
+      let c = fatigaDeJugador(j.id);
+      return '<div class="pill">'+j.nombre+'<small>'+j.pos+' • '+j.rating+' • 😮‍💨 '+c.toFixed(0)+'%</small><div class="fatBar"><i style="width:'+Math.min(100,c)+'% ; background:'+(c<15?'#22c55e':c<30?'#facc15':c<50?'#fb923c':'#ef4444')+'"></i></div></div>';
+    }).join('')+'</div>' };
     cancha.innerHTML = fila(porPos('DEL')) + '<div class="pitchLine"></div>' + fila(porPos('MED')) + '<div class="pitchLine"></div>' + fila(porPos('DEF')) + '<div class="pitchLine"></div>' + fila(porPos('ARQ'));
   }
-  // Titulares lista
   let lt = document.getElementById('armarTitulares');
-  if(lt) lt.innerHTML = titJ.map(j=>'<button class="playerRow '+(ARMAR.selTit===j.id?'selTit':'')+'" onclick="selTitArmar('+j.id+')"><span><span class="badge">'+j.pos+'</span> '+j.nombre+'</span><span class="rate">'+j.rating+'</span></button>').join('');
+  if(lt) lt.innerHTML = titJ.map(j=>{
+    let c = fatigaDeJugador(j.id);
+    return '<button class="playerRow '+(ARMAR.selTit===j.id?'selTit':'')+'" onclick="selTitArmar('+j.id+')"><span><span class="badge">'+j.pos+'</span> '+j.nombre+'<br><span style="font-size:11px;color:#cbd5c0">😮‍💨 '+c.toFixed(1)+'% • '+etiquetaCansancio(c)+'</span></span><span style="text-align:right"><span class="rate">'+j.rating+'</span><br><span class="cansancioTag '+colorCansancio(c)+'">'+c.toFixed(0)+'%</span></span></button>';
+  }).join('');
   let ls = document.getElementById('armarSuplentes');
-  if(ls) ls.innerHTML = ARMAR.suplentes.map(id=>{let j=getJ(id); if(!j)return ''; return '<button class="playerRow '+(ARMAR.selSup===id?'selSup':'')+'" onclick="selSupArmar('+id+')"><span><span class="badge sup">'+j.pos+'</span> '+j.nombre+'</span><span class="rate">'+j.rating+'</span></button>'}).join('');
+  if(ls) ls.innerHTML = ARMAR.suplentes.map(id=>{let j=getJ(id); if(!j)return ''; let c=fatigaDeJugador(j.id); return '<button class="playerRow '+(ARMAR.selSup===id?'selSup':'')+'" onclick="selSupArmar('+id+')"><span><span class="badge sup">'+j.pos+'</span> '+j.nombre+'<br><span style="font-size:11px;color:#cbd5c0">😮‍💨 '+c.toFixed(1)+'% • '+etiquetaCansancio(c)+'</span></span><span style="text-align:right"><span class="rate">'+j.rating+'</span><br><span class="cansancioTag '+colorCansancio(c)+'">'+c.toFixed(0)+'%</span></span></button>'}).join('');
 }
 function selTitArmar(id){ ARMAR.selTit=id; document.getElementById('armarMsg').textContent='Titular elegido. Ahora tocá un suplente.'; renderArmar(); }
 function selSupArmar(id){ ARMAR.selSup=id; if(ARMAR.selTit!==null){ hacerCambioArmar(); } else { document.getElementById('armarMsg').textContent='Primero elegí un titular.'; renderArmar(); } }
@@ -487,67 +546,274 @@ fuerzaPara = function(equipo, rival){
   return _fuerzaParaOrig(equipo, rival);
 };
 
-// ===== V62: ARMAR ADENTRO DEL PARTIDO (pre-partido + en vivo) =====
-let partidoPendiente = null; // {local, vis, tipo}
-let modoArmar = 'libre'; // 'libre' | 'pre' | 'vivo'
+// ===== V63: CANSANCIO + NOMBRES PARODIA + CAMBIOS EN VIVO CON PAUSA =====
+// --- Helpers que faltaban en V62 ---
+function guardarFormacionSilencioso(){
+  try{ guardarFormacionLS(ARMAR.equipo, ARMAR.formacion, ARMAR.titulares, ARMAR.suplentes); }catch(e){}
+}
+function cargarFormacion(equipo){ return cargarFormacionGuardada(equipo); }
+
+// --- Sistema de cansancio ---
+// Cada jugador tiene cansancio 0-100%. Sube por minuto jugado según posición.
+// Cada 2% de cansancio del equipo = -0.1% de chance de gol para ese equipo.
+// Si metés suplentes frescos (0%), el promedio baja y volvés a meter goles.
+let FATIGA = {local:{}, vis:{}, minutosLocal:{}, minutosVis:{}};
+let avisoCansancioDado = false;
+function tasaCansancioPorMinuto(pos){
+  if(pos==='ARQ') return 0.10;
+  if(pos==='DEF') return 0.18;
+  if(pos==='MED') return 0.28;
+  return 0.26; // DEL
+}
+function initFatiga(){
+  FATIGA = {local:{}, vis:{}, minutosLocal:{}, minutosVis:{}};
+  avisoCansancioDado = false;
+  // Inicializar con los jugadores de cada equipo (todos en 0)
+  try{
+    let jl = generarJugadores(local);
+    let jv = generarJugadores(vis);
+    jl.forEach(j=>{ FATIGA.local[j.id]=0; FATIGA.minutosLocal[j.id]=0; });
+    jv.forEach(j=>{ FATIGA.vis[j.id]=0; FATIGA.minutosVis[j.id]=0; });
+    // Guardar jugadores actuales para no regenerar con otro seed
+    window._jugLocalActual = jl;
+    window._jugVisActual = jv;
+  }catch(e){}
+}
+function titularesDeEquipo(equipo){
+  try{
+    let g = cargarFormacionGuardada(equipo);
+    if(g && g.titulares && g.titulares.length===11) return g.titulares;
+  }catch(e){}
+  // Si no tiene formación guardada, generar auto con mejores por posición
+  let jug = generarJugadores(equipo);
+  let porPos = function(pos){ return jug.filter(j=>j.pos===pos).sort((a,b)=>b.rating-a.rating); };
+  let form = {DEF:4,MED:4,DEL:2};
+  let tit = [];
+  tit.push(porPos('ARQ')[0].id);
+  porPos('DEF').slice(0,4).forEach(j=>tit.push(j.id));
+  porPos('MED').slice(0,4).forEach(j=>tit.push(j.id));
+  porPos('DEL').slice(0,2).forEach(j=>tit.push(j.id));
+  return tit;
+}
+function jugadoresDeEquipo(equipo){
+  if(equipo===local && window._jugLocalActual) return window._jugLocalActual;
+  if(equipo===vis && window._jugVisActual) return window._jugVisActual;
+  return generarJugadores(equipo);
+}
+function cansancioEquipo(equipo){
+  let tit = titularesDeEquipo(equipo);
+  let jug = jugadoresDeEquipo(equipo);
+  let mapa = equipo===local ? FATIGA.local : FATIGA.vis;
+  if(!tit.length) return 0;
+  let suma = 0, cant=0;
+  tit.forEach(id=>{
+    let c = mapa[id]!=null ? mapa[id] : 0;
+    suma += c; cant++;
+  });
+  return cant ? suma/cant : 0;
+}
+function actualizarFatigaPorMinuto(){
+  // Solo titulares se cansan, suplentes quedan frescos en 0
+  let titL = titularesDeEquipo(local);
+  let titV = titularesDeEquipo(vis);
+  let jugL = jugadoresDeEquipo(local);
+  let jugV = jugadoresDeEquipo(vis);
+  titL.forEach(id=>{
+    let j = jugL.find(x=>x.id===id);
+    if(!j) return;
+    FATIGA.local[id] = Math.min(100, (FATIGA.local[id]||0) + tasaCansancioPorMinuto(j.pos) + Math.random()*0.04);
+  });
+  titV.forEach(id=>{
+    let j = jugV.find(x=>x.id===id);
+    if(!j) return;
+    FATIGA.vis[id] = Math.min(100, (FATIGA.vis[id]||0) + tasaCansancioPorMinuto(j.pos) + Math.random()*0.04);
+  });
+  // Aviso una vez cuando el equipo local está muy cansado
+  if(!avisoCansancioDado && cansancioEquipo(local) > 28){
+    avisoCansancioDado = true;
+    try{ addEvento('😮‍💨 ¡Tu equipo está cansado! ('+cansancioEquipo(local).toFixed(0)+'% ) Tocá CAMBIOS y meté suplentes frescos', local, minuto); }catch(e){}
+  }
+  // Cambio automático del rival si está fundido: mete al mejor suplente fresco
+  try{
+    if(cansancioEquipo(vis) > 38){
+      let titV2 = titularesDeEquipo(vis);
+      let jugV2 = jugadoresDeEquipo(vis);
+      let masCansado = titV2.map(id=>({id:id, c:FATIGA.vis[id]||0, j:jugV2.find(x=>x.id===id)})).sort((a,b)=>b.c-a.c)[0];
+      let suplentes = jugV2.filter(j=>!titV2.includes(j.id)).sort((a,b)=>b.rating-a.rating);
+      if(masCansado && masCansado.c>38 && suplentes.length){
+        let entra = suplentes[0];
+        // Cambiar en la formación guardada del visitante
+        let g = cargarFormacionGuardada(vis);
+        let titNuevo = titV2.slice();
+        let idx = titNuevo.indexOf(masCansado.id);
+        if(idx!==-1){
+          titNuevo[idx]=entra.id;
+          let supNuevo = jugV2.filter(j=>!titNuevo.includes(j.id)).map(j=>j.id);
+          let formGuard = g ? g.formacion : '4-4-2';
+          guardarFormacionLS(vis, formGuard, titNuevo, supNuevo);
+          FATIGA.vis[entra.id]=0;
+          addEvento('🔄 Cambio automático de '+vis+': entra '+entra.nombre+' (fresco) por '+masCansado.j.nombre+' ('+masCansado.c.toFixed(0)+'% cansado)', vis, minuto);
+        }
+      }
+    }
+  }catch(e){}
+  renderBarraCansancio();
+}
+function renderBarraCansancio(){
+  let el = document.getElementById('cansancioBar');
+  if(!el || !local || !vis) return;
+  let cl = cansancioEquipo(local);
+  let cv = cansancioEquipo(vis);
+  let col = function(c){ return c<15?'#22c55e':c<30?'#facc15':c<50?'#fb923c':'#ef4444'; };
+  el.innerHTML = '<span style="background:'+col(cl)+';color:'+(cl<30?'#111':'#fff')+';padding:6px 10px;border-radius:999px;flex:1;text-align:center">😮‍💨 '+local+': '+cl.toFixed(1)+'% cansado • -'+(cl/2*0.1).toFixed(1)+'% gol</span><span style="background:'+col(cv)+';color:'+(cv<30?'#111':'#fff')+';padding:6px 10px;border-radius:999px;flex:1;text-align:center">😮‍💨 '+vis+': '+cv.toFixed(1)+'% cansado • -'+(cv/2*0.1).toFixed(1)+'% gol</span>';
+}
+
+// --- Override probLocal con cansancio ---
+let _probLocalOrig = probLocal;
+probLocal = function(){
+  let base = _probLocalOrig();
+  // Ajustar por cansancio: cada 10% de diferencia de cansancio mueve ~4% la probabilidad
+  try{
+    let cl = cansancioEquipo(local);
+    let cv = cansancioEquipo(vis);
+    let diff = (cv - cl) * 0.004; // si local está más cansado, baja
+    let p = base + diff;
+    return Math.max(0.15, Math.min(0.85, p));
+  }catch(e){ return base; }
+};
+
+// --- Override tick para cansancio y gol con penalización ---
+let _tickOrig = tick;
+tick = function(){
+  if(penales.terminado) return _tickOrig();
+  if(penalPendiente) return _tickOrig();
+  // Guardar minuto antes para saber si avanzó
+  let minAntes = minuto;
+  // Llamar tick original pero interceptando el gol: lo hacemos manual
+  // Para no duplicar lógica, llamamos al original y luego actualizamos fatiga si el minuto avanzó
+  _tickOrig();
+  if(minuto!==minAntes){
+    actualizarFatigaPorMinuto();
+  }
+};
+// Override del cálculo de gol: parcheamos la función tick original no es fácil, así que ajustamos la probabilidad de gol en probLocal ya está.
+// Además, si el equipo atacante está cansado, reducimos su chance de gol en el evento: lo hacemos en addEvento? No, mejor: en tick original el gol es r<0.028 fijo.
+// Como no podemos cambiar ese 0.028 sin reescribir tick, reescribimos tick completo con cansancio:
+tick = function(){
+  if(penales.terminado) return;
+  if(penalPendiente){
+    let eq=penalPendiente; let mete=Math.random()<probPenal(penalPendiente);
+    if(mete){ if(eq===local)gL++; else gV++; addEvento('¡GOOOL DE PENAL! '+eq+' lo cambió por gol',eq,minuto); } else { addEvento('¡ERRÓ EL PENAL! '+eq+' lo tiró afuera / lo atajó el arquero',eq,minuto); }
+    penalPendiente=null; actualizar(); return;
+  }
+  minuto++;
+  if(minuto<=90||(fase==='extra'&&minuto<=120)){
+    let r=Math.random();
+    let eq=Math.random()<probLocal()?local:vis;
+    let cansEq = eq===local ? cansancioEquipo(local) : cansancioEquipo(vis);
+    // Regla del usuario: cada 2% de cansancio = -0.1% de chance de gol (0.001)
+    let umbralGol = Math.max(0.008, 0.028 - (cansEq/2)*0.001);
+    if(r<umbralGol){
+      if(eq===local)gL++; else gV++;
+      let nomGol = '';
+      try{
+        let jugEq = jugadoresDeEquipo(eq);
+        let titEq = titularesDeEquipo(eq);
+        // El goleador es un titular al azar, preferentemente DEL o MED
+        let del = titEq.map(id=>jugEq.find(j=>j.id===id)).filter(j=>j && j.pos==='DEL');
+        let med = titEq.map(id=>jugEq.find(j=>j.id===id)).filter(j=>j && j.pos==='MED');
+        let pool = del.length?del:med;
+        if(pool.length) nomGol = ' ¡Gol de '+pool[Math.floor(Math.random()*pool.length)].nombre+'!';
+      }catch(e){}
+      addEvento('⚽ ¡GOOOL! Gol de '+eq+nomGol, eq, minuto);
+    } else if(r<0.045){ addEvento('¡Penal! El árbitro señaló la pena máxima',eq,minuto); penalPendiente=eq; }
+    else if(r<0.08){ addEvento('¡Tiro al palo! '+eq+' casi la mete',eq,minuto); }
+    else if(r<0.14){ addEvento('¡Atajada! El arquero de '+(eq===local?vis:local)+' la sacó',eq,minuto); }
+    else if(r<0.20){ addEvento('🟨 Tarjeta amarilla para '+eq,eq,minuto); }
+    else if(r<0.25){ addEvento('¡Tiro libre peligroso para '+eq+'!',eq,minuto); }
+    else if(r<0.30){ addEvento('Corner para '+eq,eq,minuto); }
+    actualizar();
+    // Actualizar fatiga después de cada minuto
+    actualizarFatigaPorMinuto();
+  }
+  if(minuto===90&&fase==='90'){
+    if(gL!==gV){ fin(); } else { fase='extra'; let b=document.getElementById('banner'); b.textContent='¡EMPATE! VAMOS AL TIEMPO EXTRA (91\' - 120\')'; b.classList.remove('hidden'); }
+  }
+  if(minuto===120&&fase==='extra'){
+    if(gL!==gV){ fin(); } else { clearInterval(timer); let b=document.getElementById('banner'); b.textContent='¡SIGUE EMPATE! VAMOS A LOS PENALES'; b.classList.remove('hidden'); iniciarPenales(); }
+  }
+};
+
+// --- Armar adentro del partido (pre + vivo) ---
+let partidoPendiente = null;
+let modoArmar = 'libre';
 let cambiosEnVivo = 0;
 let maxCambiosEnVivo = 3;
-let equipoArmarAnterior = null;
 let armarPreListo = false;
 
 function irArmarPrePartido(l, v){
   partidoPendiente = {local:l, vis:v};
   modoArmar = 'pre';
   armarPreListo = false;
-  // por defecto armás el LOCAL (tu equipo)
   abrirArmarPara(l, 'pre');
 }
 function abrirArmarPara(equipo, modo){
   modoArmar = modo || 'libre';
-  equipoArmarAnterior = null;
   let sel = document.getElementById('armarEquipo');
   if(sel){
-    sel.value = equipo;
-    // si el equipo no está en el select (ej: equipo creado), agregarlo
+    let equipos = Object.keys(FLAGS).concat(Object.keys(CLUBES)).concat(getMisEquipos().map(e=>e.nombre));
+    equipos = [...new Set(equipos)];
+    if(!sel.options.length) sel.innerHTML = equipos.map(e=>'<option>'+e+'</option>').join('');
     let existe = Array.from(sel.options).some(o=>o.value===equipo);
-    if(!existe){ let o=document.createElement('option'); o.textContent=equipo; sel.appendChild(o); sel.value=equipo; }
+    if(!existe){ let o=document.createElement('option'); o.textContent=equipo; sel.appendChild(o); }
+    sel.value = equipo;
+    sel.onchange = function(){ cambiarEquipoArmarPre(sel.value); };
   }
-  armarEquipo = equipo;
-  armarFormacion = cargarFormacion(equipo)?.formacion || '4-4-2';
-  armarTitulares = [];
-  armarSuplentes = [];
-  armarSelTitular = null;
-  armarSelSuplente = null;
-  // selector de equipo cuando es pre-partido
+  ARMAR.equipo = equipo;
+  ARMAR.jugadores = jugadoresDeEquipo(equipo);
+  // Si es en vivo, usar jugadores actuales con fatiga real, no regenerar
+  if(modo==='vivo'){
+    // ARMAR.jugadores ya es el actual
+  } else {
+    ARMAR.jugadores = generarJugadores(equipo);
+    // Guardar como actuales si es pre-partido para que el partido use los mismos nombres
+    if(equipo===local) window._jugLocalActual = ARMAR.jugadores;
+    if(equipo===vis) window._jugVisActual = ARMAR.jugadores;
+  }
+  let guard = cargarFormacionGuardada(equipo);
+  if(guard && FORMACIONES[guard.formacion]){
+    ARMAR.formacion = guard.formacion;
+    ARMAR.titulares = guard.titulares.slice();
+    ARMAR.suplentes = guard.suplentes.slice();
+  } else {
+    ARMAR.formacion = '4-4-2';
+    armarAuto(ARMAR.formacion);
+  }
+  ARMAR.selTit = null; ARMAR.selSup = null;
   let selBox = document.getElementById('armarEquipoSelector');
   if(selBox){
     if(modo==='pre' && partidoPendiente){
       selBox.innerHTML = '<span style="font-size:13px;color:#cbd5c0">¿Qué equipo querés armar?</span>'
-        + '<button class="btnGhost" id="btnArmarLocal" onclick="cambiarEquipoArmarPre(\''+partidoPendiente.local.replace(/'/g,"\\'")+'\')">🏠 '+partidoPendiente.local+' (Local)</button>'
-        + '<button class="btnGhost" id="btnArmarVis" onclick="cambiarEquipoArmarPre(\''+partidoPendiente.vis.replace(/'/g,"\\'")+'\')">✈️ '+partidoPendiente.vis+' (Visitante)</button>';
-      // resaltar el actual
+        + '<button class="btnGhost" id="btnArmarLocal" onclick="cambiarEquipoArmarPre(\''+partidoPendiente.local.replace(/'/g,"\\'")+'\')">🏠 '+partidoPendiente.local+'</button>'
+        + '<button class="btnGhost" id="btnArmarVis" onclick="cambiarEquipoArmarPre(\''+partidoPendiente.vis.replace(/'/g,"\\'")+'\')">✈️ '+partidoPendiente.vis+'</button>';
       setTimeout(()=>{
         let bL=document.getElementById('btnArmarLocal'), bV=document.getElementById('btnArmarVis');
-        if(bL) bL.style.background = armarEquipo===partidoPendiente.local ? '#FFE66D' : 'transparent';
-        if(bL) bL.style.color = armarEquipo===partidoPendiente.local ? '#111' : '#fff';
-        if(bV) bV.style.background = armarEquipo===partidoPendiente.vis ? '#FFE66D' : 'transparent';
-        if(bV) bV.style.color = armarEquipo===partidoPendiente.vis ? '#111' : '#fff';
+        if(bL){ bL.style.background = ARMAR.equipo===partidoPendiente.local ? '#FFE66D' : 'transparent'; bL.style.color = ARMAR.equipo===partidoPendiente.local ? '#111' : '#fff'; }
+        if(bV){ bV.style.background = ARMAR.equipo===partidoPendiente.vis ? '#FFE66D' : 'transparent'; bV.style.color = ARMAR.equipo===partidoPendiente.vis ? '#111' : '#fff'; }
       }, 30);
-    } else {
-      selBox.innerHTML = '';
-    }
+    } else selBox.innerHTML = '';
   }
-  // contexto
   let ctx = document.getElementById('armarContexto');
   let info = document.getElementById('armarCambiosInfo');
   let btnAcc = document.getElementById('btnArmarAccion');
   if(modo==='pre' && partidoPendiente){
     if(ctx) ctx.textContent = '⚽ PRE-PARTIDO • '+partidoPendiente.local+' vs '+partidoPendiente.vis+' — Armá tu 11 antes de que empiece. Si ponés a los mejores, jugás mejor.';
-    if(info){ info.classList.remove('hidden'); info.textContent = 'Estás armando a '+equipo+'. Podés armar los dos equipos si querés. Cuando termines, tocá EMPEZAR PARTIDO.'; }
+    if(info){ info.classList.remove('hidden'); info.textContent = 'Estás armando a '+equipo+'. Podés armar los dos equipos. Cuando termines, tocá EMPEZAR PARTIDO.'; }
     if(btnAcc) btnAcc.textContent = '⚽ EMPEZAR PARTIDO';
   } else if(modo==='vivo'){
-    if(ctx) ctx.textContent = '🔄 CAMBIOS EN VIVO • '+local+' '+gL+' - '+gV+' '+vis+' • Minuto '+minuto+' — Hacé un cambio y volvé al partido.';
-    if(info){ info.classList.remove('hidden'); info.textContent = 'Cambios hechos: '+cambiosEnVivo+' / '+maxCambiosEnVivo+'. Si metés a un suplente mejor, tu equipo juega mejor desde ahora.'; }
+    let cl = cansancioEquipo(local);
+    if(ctx) ctx.textContent = '🔄 CAMBIOS EN VIVO • '+local+' '+gL+' - '+gV+' '+vis+' • Minuto '+minuto+' — El partido está PAUSADO. Cansancio: '+cl.toFixed(1)+'%. Hacé un cambio y volvé.';
+    if(info){ info.classList.remove('hidden'); info.textContent = 'Cambios hechos: '+cambiosEnVivo+' / '+maxCambiosEnVivo+'. Los suplentes entran con 0% de cansancio. Si metés a uno fresco, tu equipo vuelve a meter goles.'; }
     if(btnAcc) btnAcc.textContent = '▶ VOLVER AL PARTIDO';
   } else {
     if(ctx) ctx.textContent = 'Elegí tu formación, armá tu 11 y hacé cambios. Si ponés a los mejores, tu equipo juega mejor.';
@@ -558,9 +824,8 @@ function abrirArmarPara(equipo, modo){
   renderArmar();
 }
 function cambiarEquipoArmarPre(eq){
-  // guardar lo que había armado del equipo anterior
-  if(armarEquipo) guardarFormacionSilencioso();
-  abrirArmarPara(eq, 'pre');
+  if(ARMAR.equipo) guardarFormacionSilencioso();
+  abrirArmarPara(eq, modoArmar==='vivo' ? 'vivo' : 'pre');
 }
 function accionArmarPrincipal(){
   guardarFormacionSilencioso();
@@ -570,26 +835,20 @@ function accionArmarPrincipal(){
     partidoPendiente = null;
     modoArmar = 'libre';
     local = l; vis = v;
-    // empezar de verdad (sin volver a pasar por armar)
     _empezarOrig();
     return;
   }
   if(modoArmar==='vivo'){
     modoArmar = 'libre';
     mostrar('partido');
-    // reanudar el partido
-    if(!partidoTerminado && !timer){
-      clearInterval(timer);
-      timer = setInterval(tick, 700);
-    }
+    if(!partidoTerminado && !timer){ clearInterval(timer); timer = setInterval(tick, 700); }
+    renderBarraCansancio();
     return;
   }
-  // modo libre (por si se llega desde otro lado)
   guardarFormacionYJugar();
 }
 function volverDeArmar(){
   if(modoArmar==='pre' && partidoPendiente){
-    // si vuelve sin empezar, igual puede empezar con lo que guardó
     guardarFormacionSilencioso();
     let l = partidoPendiente.local, v = partidoPendiente.vis;
     partidoPendiente = null;
@@ -610,45 +869,55 @@ function volverDeArmar(){
 function abrirCambiosEnVivo(){
   if(!local || !vis || partidoTerminado) return;
   if(cambiosEnVivo >= maxCambiosEnVivo){ alert('Ya usaste los '+maxCambiosEnVivo+' cambios de este partido.'); return; }
-  // pausar partido
   clearInterval(timer); timer = null;
+  // Asegurar que ARMAR.jugadores sea el actual del local con fatiga real
   abrirArmarPara(local, 'vivo');
 }
-// Override de guardar para contar cambios en vivo
-let _hacerCambioOrig = hacerCambio;
-hacerCambio = function(){
-  let antesTit = armarTitulares.slice();
-  _hacerCambioOrig();
-  // si cambió algo y estamos en vivo, contar 1 cambio
-  if(modoArmar==='vivo' && JSON.stringify(antesTit)!==JSON.stringify(armarTitulares)){
-    cambiosEnVivo++;
-    let info = document.getElementById('armarCambiosInfo');
-    if(info) info.textContent = 'Cambios hechos: '+cambiosEnVivo+' / '+maxCambiosEnVivo+'. Si metés a un suplente mejor, tu equipo juega mejor desde ahora.';
-    guardarFormacionSilencioso();
-    if(cambiosEnVivo>=maxCambiosEnVivo){
-      setTimeout(()=>{ alert('Listo, usaste los '+maxCambiosEnVivo+' cambios. ¡Volvé al partido!'); }, 100);
+// Contar cambios en vivo cuando se hace un cambio real
+let _hacerCambioArmarOrig = hacerCambioArmar;
+hacerCambioArmar = function(){
+  let antes = ARMAR.titulares.slice();
+  _hacerCambioArmarOrig();
+  if(JSON.stringify(antes)!==JSON.stringify(ARMAR.titulares)){
+    if(modoArmar==='vivo'){
+      cambiosEnVivo++;
+      // El que entra queda con 0% de cansancio
+      let entraron = ARMAR.titulares.filter(id=>!antes.includes(id));
+      entraron.forEach(id=>{ if(FATIGA.local) FATIGA.local[id]=0; });
+      let info = document.getElementById('armarCambiosInfo');
+      if(info) info.textContent = 'Cambios hechos: '+cambiosEnVivo+' / '+maxCambiosEnVivo+'. Los suplentes entran con 0% de cansancio.';
+      guardarFormacionSilencioso();
+      renderArmar();
+      if(cambiosEnVivo>=maxCambiosEnVivo) setTimeout(()=>{ alert('Listo, usaste los '+maxCambiosEnVivo+' cambios. ¡Volvé al partido!'); }, 100);
+    } else {
+      guardarFormacionSilencioso();
     }
   }
 };
-// Override de empezar: si es un partido nuevo, primero ir a armar (pre-partido)
+// Override empezar: primero pre-partido, después partido real con fatiga en 0
 let _empezarOrig = empezar;
 empezar = function(){
   if(!local || !vis) return;
-  // si ya pasamos por armar para este partido, empezar de verdad
   if(armarPreListo){
     armarPreListo = false;
     cambiosEnVivo = 0;
+    initFatiga();
+    // Si el usuario armó el equipo en pre-partido, asegurar que los jugadores actuales sean los mismos que armó
+    try{
+      let jl = generarJugadores(local);
+      let jv = generarJugadores(vis);
+      // Los nombres son determinísticos por equipo, así que generar de nuevo da los mismos nombres
+      window._jugLocalActual = jl;
+      window._jugVisActual = jv;
+      // Re-aplicar fatiga 0 para los titulares que eligió
+    }catch(e){}
     _empezarOrig();
+    // Mostrar barra de cansancio al arrancar
+    setTimeout(renderBarraCansancio, 100);
     return;
   }
-  // si no, ir a armar pre-partido (normal, mundial e históricos pasan todos por acá)
   irArmarPrePartido(local, vis);
 };
-// Cuando arranca un partido de verdad, resetear cambios
-let _actualizarOrig2 = actualizar;
 
-// irArmar viejo -> ahora abre en modo libre si no hay partido pendiente
-let _irArmarOrig = irArmar;
-irArmar = function(){ modoArmar='libre'; _irArmarOrig(); };
 </script>
 </body></html>
