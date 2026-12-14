@@ -64,7 +64,7 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 .rate{font-weight:900;color:#FFE66D}
 </style></head>
 <body><div class="top"><div class="logo"><svg width="26" height="18" style="vertical-align:-3px;margin-right:6px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFF7B0"/><stop offset="100%" stop-color="#FFD700"/></linearGradient></defs><text x="100" y="118" text-anchor="middle" font-size="140" font-weight="900" font-family="Arial Black,Arial,sans-serif" fill="url(#wg)">W</text></svg>World<b>FutSim</b></div><div style="font-size:13px;color:#cbd5c0">⚽ Simulador de partidos</div></div>
-<div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><button class="btn2" onclick="irArmar()" style="font-size:18px;padding:16px 28px;background:#FFE66D;color:#111">⚽ ARMAR EQUIPO • Formación y cambios</button><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
+<div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
 
 <div id="armar" class="card hidden">
 <h2 style="margin:0">⚽ ARMAR EQUIPO</h2>
@@ -82,7 +82,7 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" onclick="guardarFormacionYJugar()">💾 GUARDAR Y JUGAR CON ESTE EQUIPO</button><button class="btnGhost" onclick="guardarFormacionSolo()">💾 Solo guardar</button><button class="btnGhost" onclick="mostrar('menu')">⬅ Volver</button></div>
 <p style="color:#9ab0a0;font-size:13px">Si ponés a los mejores, tu equipo es más fuerte. Si los dejás en el banco, juega peor. El cambio se guarda y vale para el próximo partido.</p>
 </div>
-<div id="sel" class="card hidden"><h2 style="margin:0">Elegí los equipos</h2><p style="color:#cbd5c0">Tocá uno para LOCAL, otro para VISITANTE.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabSel" onclick="setCategoria('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabClubes" onclick="setCategoria('clubes')">🛡️ Clubes</button></div><div class="grid" id="grid"></div><div class="vs"><div><div id="vsLocalFlag"></div><div style="font-weight:900;font-size:20px" id="vsLocal">¿Local?</div></div><div style="font-size:26px;font-weight:900">VS</div><div><div id="vsVisitanteFlag"></div><div style="font-weight:900;font-size:20px" id="vsVisitante">¿Visitante?</div></div></div><div id="probBox" style="text-align:center;color:#cbd5c0;font-size:13px;margin-top:10px"></div><div class="row"><button class="btn" id="btnSim" onclick="empezarNormal()" disabled>⚽ SIMULAR PARTIDO</button><button class="btnGhost" onclick="irMenu()">← Volver</button></div></div>
+<div id="sel" class="card hidden"><h2 style="margin:0">Elegí los equipos</h2><p style="color:#cbd5c0">Tocá uno para LOCAL, otro para VISITANTE.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabSel" onclick="setCategoria('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabClubes" onclick="setCategoria('clubes')">🛡️ Clubes</button></div><div class="grid" id="grid"></div><div class="vs"><div><div id="vsLocalFlag"></div><div style="font-weight:900;font-size:20px" id="vsLocal">¿Local?</div></div><div style="font-size:26px;font-weight:900">VS</div><div><div id="vsVisitanteFlag"></div><div style="font-weight:900;font-size:20px" id="vsVisitante">¿Visitante?</div></div></div><div id="probBox" style="text-align:center;color:#cbd5c0;font-size:13px;margin-top:10px"></div><div class="row"><button class="btn" id="btnSim" onclick="empezarNormal()" disabled>⚽ SIMULAR PARTIDO</button><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">← Volver</button></div></div>
 
 <div id="mundial" class="card hidden"><h2 style="margin:0">🏆 MUNDIAL WorldFutSim</h2><p style="color:#cbd5c0">Armá tu Mundial como quieras: elegí desde dónde empieza y si querés elegir los países o sortearlos.</p>
 <div id="cfg" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px">
@@ -105,8 +105,8 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 <div id="festejo" class="hidden" style="text-align:center;background:linear-gradient(180deg,#FFE66D,#FFAA00);color:#111;border-radius:18px;padding:24px;margin-top:16px;position:relative;overflow:hidden"><div id="lluvia" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div style="font-size:64px">🏆</div><h2 style="margin:4px 0">¡CAMPEÓN DEL MUNDO!</h2><div id="campeonFlag" style="display:flex;justify-content:center"></div><div id="campeonNombre" style="font-size:34px;font-weight:900;margin:8px 0"></div><p id="campeonFrase" style="font-size:17px;font-weight:700;margin:0 0 12px">¡Se levanta la copa! ¡El estadio entero canta su nombre!</p><div class="row"><button class="btn" onclick="levantarCopa()" id="btnCopa" style="background:#111">🏆 ¡LEVANTAR LA COPA!</button><button class="btn" onclick="nuevoMundial()" style="background:#111">🔄 OTRO MUNDIAL</button><button class="btnGhost" onclick="irMenu()" style="color:#111;border-color:#111">← Menú</button></div><div id="copaMsg" style="font-weight:900;margin-top:10px;font-size:18px"></div></div>
 </div>
 <div id="album" class="card hidden"><h2 style="margin:0">📒 ÁLBUM DE FIGURITAS</h2><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btnGhost" onclick="irMenu()">← Volver</button></div><div id="albumProgreso" style="font-weight:900;color:#FFE66D;margin:8px 0"></div><div id="albumGrid"></div></div>
-<div id="logros" class="card hidden"><h2 style="margin:0">🏅 LOGROS</h2><p style="color:#cbd5c0">Se desbloquean solos cuando jugás. Quedan guardados.</p><div id="logrosGrid"></div><div class="row"><button class="btnGhost" onclick="irMenu()">← Volver</button></div></div>
-<div id="historicos" class="card hidden"><h2 style="margin:0">⚽ Partidos Historicos</h2><p style="color:#cbd5c0">Reviví los clásicos de la historia. El resultado lo decidís vos jugando, con el Ranking FIFA.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabHistSel" onclick="setHistCat('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabHistClubes" onclick="setHistCat('clubes')">🛡️ Clubes</button></div><div id="historicosGrid"></div><div class="row"><button class="btnGhost" onclick="irMenu()">← Volver</button></div></div>
+<div id="logros" class="card hidden"><h2 style="margin:0">🏅 LOGROS</h2><p style="color:#cbd5c0">Se desbloquean solos cuando jugás. Quedan guardados.</p><div id="logrosGrid"></div><div class="row"><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">← Volver</button></div></div>
+<div id="historicos" class="card hidden"><h2 style="margin:0">⚽ Partidos Historicos</h2><p style="color:#cbd5c0">Reviví los clásicos de la historia. El resultado lo decidís vos jugando, con el Ranking FIFA.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabHistSel" onclick="setHistCat('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabHistClubes" onclick="setHistCat('clubes')">🛡️ Clubes</button></div><div id="historicosGrid"></div><div class="row"><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">← Volver</button></div></div>
 
 <div id="misclubes" class="card hidden"><div class="row" style="justify-content:flex-start"><button class="btnGhost" onclick="irMenu()">← Volver</button></div><h2 style="margin:8px 0 0">🛡️ Tus clubes</h2><p style="color:#cbd5c0">Creá tu propio equipo. Elegí nombre, escudo, dónde juega y de qué tan fuerte es.</p>
 <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px">
@@ -123,7 +123,7 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 <div class="match"><div><div id="fLocal"></div><div style="font-weight:900;font-size:24px" id="nLocal"></div><div style="color:#cbd5c0;font-size:12px">LOCAL</div></div><div><div id="minuto" style="font-size:36px;font-weight:900;color:#FFE66D">0'</div><div class="score"><span id="gLocal">0</span> <span style="color:#FFE66D">-</span> <span id="gVis">0</span></div></div><div><div id="fVis"></div><div style="font-weight:900;font-size:24px" id="nVis"></div><div style="color:#cbd5c0;font-size:12px">VISITANTE</div></div></div>
 <div class="bar"><i id="barra"></i></div><div id="banner" style="background:#FFE66D;color:#111;border-radius:12px;padding:12px;text-align:center;font-weight:900" class="hidden"></div>
 <div id="penalesBox" class="hidden" style="text-align:center;margin-top:12px"><h3>⚽ TANDA DE PENALES</h3><div style="display:flex;justify-content:center;gap:24px"><div><b id="penLocalNombre"></b><div class="pen" id="penLocal"></div></div><div><b id="penVisNombre"></b><div class="pen" id="penVis"></div></div></div><div id="penResultado" style="font-weight:900;margin-top:8px"></div><button class="btn2" id="btnPenal" onclick="tirarPenal()">⚽ Patear penal</button></div>
-<div class="row"><button class="btn2" onclick="rapido()">⚡ Simular rápido</button><button class="btnGhost" onclick="nuevo()">↻ Nuevo partido</button><button class="btnGhost" onclick="volverPartido()">← Volver</button></div>
+<div class="row"><button class="btn2" onclick="rapido()">⚡ Simular rápido</button><button class="btn2" onclick="abrirCambiosEnVivo()" style="background:#FFE66D;color:#111">🔄 CAMBIOS</button><button class="btnGhost" onclick="nuevo()">↻ Nuevo partido</button><button class="btnGhost" onclick="volverPartido()">← Volver</button></div>
 <h3>Minuto a minuto <span id="cant" style="font-size:12px;background:#FFE66D;color:#111;padding:4px 10px;border-radius:999px">0 eventos</span></h3><div id="eventos"></div></div>
 <script>
 
@@ -322,7 +322,12 @@ document.getElementById('btnJugar').addEventListener('click', function(){ irSele
 
 // Contador de visitantes totales (servicio gratuito, sin registro, sin datos personales)
 (function(){try{let local=0;try{local=parseInt(localStorage.getItem('futsim_mis_visitas')||'0')||0;local++;localStorage.setItem('futsim_mis_visitas',String(local))}catch(e){};let el=document.getElementById('visitasTotal');fetch('https://abacus.jasoncameron.dev/hit/futsim-world/visitas',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(el)el.textContent='Total: '+(d.value||'?')+'  •  Tus visitas: '+local}).catch(()=>{if(el)el.textContent='Total: sin conexión  •  Tus visitas: '+local})}catch(e){}})();
-</script><script defer src="/_vercel/insights/script.js">
+
+// irArmar viejo -> ahora abre en modo libre si no hay partido pendiente
+let _irArmarOrig = irArmar;
+irArmar = function(){ modoArmar='libre'; _irArmarOrig(); };
+</script>
+<script defer src="/_vercel/insights/script.js">
 /* ===== ARMAR EQUIPO - Formacion y cambios ===== */
 let ARMAR = {equipo:null, formacion:'4-4-2', titulares:[], suplentes:[], selTit:null, selSup:null, jugadores:[]};
 const FORMACIONES = {'4-4-2':{DEF:4,MED:4,DEL:2},'4-3-3':{DEF:4,MED:3,DEL:3},'3-5-2':{DEF:3,MED:5,DEL:2},'5-3-2':{DEF:5,MED:3,DEL:2},'4-2-3-1':{DEF:4,MED:5,DEL:1}};
@@ -481,4 +486,169 @@ fuerzaPara = function(equipo, rival){
   }catch(e){}
   return _fuerzaParaOrig(equipo, rival);
 };
-</script></body></html>
+
+// ===== V62: ARMAR ADENTRO DEL PARTIDO (pre-partido + en vivo) =====
+let partidoPendiente = null; // {local, vis, tipo}
+let modoArmar = 'libre'; // 'libre' | 'pre' | 'vivo'
+let cambiosEnVivo = 0;
+let maxCambiosEnVivo = 3;
+let equipoArmarAnterior = null;
+let armarPreListo = false;
+
+function irArmarPrePartido(l, v){
+  partidoPendiente = {local:l, vis:v};
+  modoArmar = 'pre';
+  armarPreListo = false;
+  // por defecto armás el LOCAL (tu equipo)
+  abrirArmarPara(l, 'pre');
+}
+function abrirArmarPara(equipo, modo){
+  modoArmar = modo || 'libre';
+  equipoArmarAnterior = null;
+  let sel = document.getElementById('armarEquipo');
+  if(sel){
+    sel.value = equipo;
+    // si el equipo no está en el select (ej: equipo creado), agregarlo
+    let existe = Array.from(sel.options).some(o=>o.value===equipo);
+    if(!existe){ let o=document.createElement('option'); o.textContent=equipo; sel.appendChild(o); sel.value=equipo; }
+  }
+  armarEquipo = equipo;
+  armarFormacion = cargarFormacion(equipo)?.formacion || '4-4-2';
+  armarTitulares = [];
+  armarSuplentes = [];
+  armarSelTitular = null;
+  armarSelSuplente = null;
+  // selector de equipo cuando es pre-partido
+  let selBox = document.getElementById('armarEquipoSelector');
+  if(selBox){
+    if(modo==='pre' && partidoPendiente){
+      selBox.innerHTML = '<span style="font-size:13px;color:#cbd5c0">¿Qué equipo querés armar?</span>'
+        + '<button class="btnGhost" id="btnArmarLocal" onclick="cambiarEquipoArmarPre(\''+partidoPendiente.local.replace(/'/g,"\\'")+'\')">🏠 '+partidoPendiente.local+' (Local)</button>'
+        + '<button class="btnGhost" id="btnArmarVis" onclick="cambiarEquipoArmarPre(\''+partidoPendiente.vis.replace(/'/g,"\\'")+'\')">✈️ '+partidoPendiente.vis+' (Visitante)</button>';
+      // resaltar el actual
+      setTimeout(()=>{
+        let bL=document.getElementById('btnArmarLocal'), bV=document.getElementById('btnArmarVis');
+        if(bL) bL.style.background = armarEquipo===partidoPendiente.local ? '#FFE66D' : 'transparent';
+        if(bL) bL.style.color = armarEquipo===partidoPendiente.local ? '#111' : '#fff';
+        if(bV) bV.style.background = armarEquipo===partidoPendiente.vis ? '#FFE66D' : 'transparent';
+        if(bV) bV.style.color = armarEquipo===partidoPendiente.vis ? '#111' : '#fff';
+      }, 30);
+    } else {
+      selBox.innerHTML = '';
+    }
+  }
+  // contexto
+  let ctx = document.getElementById('armarContexto');
+  let info = document.getElementById('armarCambiosInfo');
+  let btnAcc = document.getElementById('btnArmarAccion');
+  if(modo==='pre' && partidoPendiente){
+    if(ctx) ctx.textContent = '⚽ PRE-PARTIDO • '+partidoPendiente.local+' vs '+partidoPendiente.vis+' — Armá tu 11 antes de que empiece. Si ponés a los mejores, jugás mejor.';
+    if(info){ info.classList.remove('hidden'); info.textContent = 'Estás armando a '+equipo+'. Podés armar los dos equipos si querés. Cuando termines, tocá EMPEZAR PARTIDO.'; }
+    if(btnAcc) btnAcc.textContent = '⚽ EMPEZAR PARTIDO';
+  } else if(modo==='vivo'){
+    if(ctx) ctx.textContent = '🔄 CAMBIOS EN VIVO • '+local+' '+gL+' - '+gV+' '+vis+' • Minuto '+minuto+' — Hacé un cambio y volvé al partido.';
+    if(info){ info.classList.remove('hidden'); info.textContent = 'Cambios hechos: '+cambiosEnVivo+' / '+maxCambiosEnVivo+'. Si metés a un suplente mejor, tu equipo juega mejor desde ahora.'; }
+    if(btnAcc) btnAcc.textContent = '▶ VOLVER AL PARTIDO';
+  } else {
+    if(ctx) ctx.textContent = 'Elegí tu formación, armá tu 11 y hacé cambios. Si ponés a los mejores, tu equipo juega mejor.';
+    if(info) info.classList.add('hidden');
+    if(btnAcc) btnAcc.textContent = '💾 GUARDAR Y JUGAR';
+  }
+  mostrar('armar');
+  renderArmar();
+}
+function cambiarEquipoArmarPre(eq){
+  // guardar lo que había armado del equipo anterior
+  if(armarEquipo) guardarFormacionSilencioso();
+  abrirArmarPara(eq, 'pre');
+}
+function accionArmarPrincipal(){
+  guardarFormacionSilencioso();
+  if(modoArmar==='pre' && partidoPendiente){
+    armarPreListo = true;
+    let l = partidoPendiente.local, v = partidoPendiente.vis;
+    partidoPendiente = null;
+    modoArmar = 'libre';
+    local = l; vis = v;
+    // empezar de verdad (sin volver a pasar por armar)
+    _empezarOrig();
+    return;
+  }
+  if(modoArmar==='vivo'){
+    modoArmar = 'libre';
+    mostrar('partido');
+    // reanudar el partido
+    if(!partidoTerminado && !timer){
+      clearInterval(timer);
+      timer = setInterval(tick, 700);
+    }
+    return;
+  }
+  // modo libre (por si se llega desde otro lado)
+  guardarFormacionYJugar();
+}
+function volverDeArmar(){
+  if(modoArmar==='pre' && partidoPendiente){
+    // si vuelve sin empezar, igual puede empezar con lo que guardó
+    guardarFormacionSilencioso();
+    let l = partidoPendiente.local, v = partidoPendiente.vis;
+    partidoPendiente = null;
+    modoArmar = 'libre';
+    local = l; vis = v;
+    armarPreListo = true;
+    _empezarOrig();
+    return;
+  }
+  if(modoArmar==='vivo'){
+    modoArmar = 'libre';
+    mostrar('partido');
+    if(!partidoTerminado && !timer){ clearInterval(timer); timer = setInterval(tick, 700); }
+    return;
+  }
+  irMenu();
+}
+function abrirCambiosEnVivo(){
+  if(!local || !vis || partidoTerminado) return;
+  if(cambiosEnVivo >= maxCambiosEnVivo){ alert('Ya usaste los '+maxCambiosEnVivo+' cambios de este partido.'); return; }
+  // pausar partido
+  clearInterval(timer); timer = null;
+  abrirArmarPara(local, 'vivo');
+}
+// Override de guardar para contar cambios en vivo
+let _hacerCambioOrig = hacerCambio;
+hacerCambio = function(){
+  let antesTit = armarTitulares.slice();
+  _hacerCambioOrig();
+  // si cambió algo y estamos en vivo, contar 1 cambio
+  if(modoArmar==='vivo' && JSON.stringify(antesTit)!==JSON.stringify(armarTitulares)){
+    cambiosEnVivo++;
+    let info = document.getElementById('armarCambiosInfo');
+    if(info) info.textContent = 'Cambios hechos: '+cambiosEnVivo+' / '+maxCambiosEnVivo+'. Si metés a un suplente mejor, tu equipo juega mejor desde ahora.';
+    guardarFormacionSilencioso();
+    if(cambiosEnVivo>=maxCambiosEnVivo){
+      setTimeout(()=>{ alert('Listo, usaste los '+maxCambiosEnVivo+' cambios. ¡Volvé al partido!'); }, 100);
+    }
+  }
+};
+// Override de empezar: si es un partido nuevo, primero ir a armar (pre-partido)
+let _empezarOrig = empezar;
+empezar = function(){
+  if(!local || !vis) return;
+  // si ya pasamos por armar para este partido, empezar de verdad
+  if(armarPreListo){
+    armarPreListo = false;
+    cambiosEnVivo = 0;
+    _empezarOrig();
+    return;
+  }
+  // si no, ir a armar pre-partido (normal, mundial e históricos pasan todos por acá)
+  irArmarPrePartido(local, vis);
+};
+// Cuando arranca un partido de verdad, resetear cambios
+let _actualizarOrig2 = actualizar;
+
+// irArmar viejo -> ahora abre en modo libre si no hay partido pendiente
+let _irArmarOrig = irArmar;
+irArmar = function(){ modoArmar='libre'; _irArmarOrig(); };
+</script>
+</body></html>
