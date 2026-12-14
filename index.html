@@ -72,8 +72,8 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 .fatBar{height:6px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin-top:4px}
 .fatBar i{display:block;height:100%}
 </style></head>
-<body><div class="top"><div class="logo"><svg width="26" height="18" style="vertical-align:-3px;margin-right:6px" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="40%" stop-color="#FFF7B0"/><stop offset="100%" stop-color="#FFD700"/></linearGradient></defs><text x="100" y="118" text-anchor="middle" font-size="140" font-weight="900" font-family="Arial Black,Arial,sans-serif" fill="url(#wg)">W</text></svg>World<b>FutSim</b></div><div style="font-size:13px;color:#cbd5c0">⚽ Simulador de partidos</div></div>
-<div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
+<body><div class="top"><div class="logo" style="background:linear-gradient(to bottom, #FFE66D 0%, #FFE66D 45%, #FFFFFF 55%, #FFFFFF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; font-weight:900; font-size:22px; letter-spacing:-0.5px">WorldFutSim</div><div style="font-size:13px;color:#cbd5c0">⚽ Simulador de partidos</div></div>
+<div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px;background:linear-gradient(to bottom, #FFE66D 0%, #FFE66D 45%, #FFFFFF 55%, #FFFFFF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
 
 <div id="armar" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div>
 <h2 style="margin:0">ARMAR EQUIPO</h2>
@@ -130,9 +130,9 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 </div>
 <div id="partido" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><div style="display:flex;justify-content:space-between;color:#cbd5c0;font-size:12px"><span>ESTADIO FUTSIM</span><span id="estado">EN VIVO</span></div>
 <div class="match"><div><div id="fLocal"></div><div style="font-weight:900;font-size:24px" id="nLocal"></div><div style="color:#cbd5c0;font-size:12px">LOCAL</div></div><div><div id="minuto" style="font-size:36px;font-weight:900;color:#FFE66D">0'</div><div class="score"><span id="gLocal">0</span> <span style="color:#FFE66D">-</span> <span id="gVis">0</span></div></div><div><div id="fVis"></div><div style="font-weight:900;font-size:24px" id="nVis"></div><div style="color:#cbd5c0;font-size:12px">VISITANTE</div></div></div>
-<div class="bar"><i id="barra"></i></div><button class="btn2" onclick="abrirCambiosEnVivo()" style="background:#FFE66D;color:#111;width:100%;margin-top:8px;font-size:16px">🔄 CAMBIOS • Ver formación y cansancio</button><div id="cansancioBar" style="display:flex;gap:8px;margin-top:8px;font-size:12px;font-weight:800"></div><div id="banner" style="background:#FFE66D;color:#111;border-radius:12px;padding:12px;text-align:center;font-weight:900" class="hidden"></div>
+<div class="bar"><i id="barra"></i></div><div id="cansancioBar" style="display:flex;gap:8px;margin-top:8px;font-size:12px;font-weight:800"></div><div id="banner" style="background:#FFE66D;color:#111;border-radius:12px;padding:12px;text-align:center;font-weight:900" class="hidden"></div>
 <div id="penalesBox" class="hidden" style="text-align:center;margin-top:12px"><h3>⚽ TANDA DE PENALES</h3><div style="display:flex;justify-content:center;gap:24px"><div><b id="penLocalNombre"></b><div class="pen" id="penLocal"></div></div><div><b id="penVisNombre"></b><div class="pen" id="penVis"></div></div></div><div id="penResultado" style="font-weight:900;margin-top:8px"></div><button class="btn2" id="btnPenal" onclick="tirarPenal()">⚽ Patear penal</button></div>
-<div class="row"><button class="btn2" onclick="rapido()">⚡ Simular rápido</button><button class="btn2" onclick="abrirCambiosEnVivo()" style="background:#FFE66D;color:#111">🔄 CAMBIOS</button><button class="btnGhost" onclick="nuevo()">↻ Nuevo partido</button><button class="btnGhost" onclick="volverPartido()">← Volver</button></div>
+<div class="row"><button class="btn2" onclick="rapido()">⚡ Simular rápido</button><button class="btn2" onclick="abrirCambiosEnVivo()" style="background:#FFE66D;color:#111">🔄 CAMBIOS</button><button class="btnGhost" onclick="nuevo()">↻ Nuevo partido</button></div>
 <h3>Minuto a minuto <span id="cant" style="font-size:12px;background:#FFE66D;color:#111;padding:4px 10px;border-radius:999px">0 eventos</span></h3><div id="eventos"></div></div>
 <script>
 
@@ -1411,6 +1411,62 @@ hacerCambioArmar = function(){
   if(modoArmar==='vivo' && cambiosEnVivo>=5){
     setTimeout(function(){ mostrarMensajeCambiosAgotadosEnArmar(); }, 100);
   }
+};
+
+
+// ===== V68: VOLVER FRENA EL PARTIDO + NO AUTO-ARRANCA HISTORICOS =====
+// --- 1. Cuando se vuelve de un partido, frenar el timer de verdad ---
+let _volverAtrasV67 = volverAtras;
+volverAtras = function(){
+  let cur = pantallaActual();
+  // Si salimos del partido, frenar todo
+  if(cur==='partido'){
+    try{ clearInterval(timer); }catch(e){}
+    timer = null;
+    // Marcar que el partido quedo abandonado para que el tick viejo no siga
+    partidoTerminado = true;
+    // Limpiar el mensaje de cambios agotados si quedo
+    try{ let m=document.getElementById('msgCambiosAgotados'); if(m) m.style.display='none'; }catch(e){}
+  }
+  // Si salimos de armar en vivo, tambien frenar
+  if(cur==='armar' && modoArmar==='vivo'){
+    try{ clearInterval(timer); }catch(e){}
+    timer = null;
+  }
+  _volverAtrasV67();
+  // Despues de volver, asegurar que no quede un timer viejo corriendo
+  if(cur==='partido'){
+    // Ya lo frenamos, no reanudar
+    try{ clearInterval(timer); timer=null; }catch(e){}
+  }
+};
+// --- 2. Reset debe frenar el timer viejo tambien ---
+let _resetV67 = resetParaNuevoPartido;
+resetParaNuevoPartido = function(){
+  try{ clearInterval(timer); }catch(e){}
+  timer = null;
+  partidoTerminado = false;
+  // Limpiar eventos y minuto para que el nuevo partido no herede nada
+  try{ document.getElementById('eventos').innerHTML=''; }catch(e){}
+  try{ document.getElementById('cant').textContent='0 eventos'; }catch(e){}
+  _resetV67();
+};
+// --- 3. Cuando se juega un historico o mundial, asegurar que NO arranque solo ---
+// El pre-partido debe esperar a que el usuario toque EMPEZAR PARTIDO
+// Si habia un timer viejo corriendo, ya lo frenamos en reset, pero tambien frenar en jugarHistorico/jugarMundial
+let _jugarHistoricoV67 = jugarHistorico;
+jugarHistorico = function(a,b){
+  try{ clearInterval(timer); }catch(e){}
+  timer = null;
+  partidoTerminado = true; // hasta que el usuario toque EMPEZAR, no debe correr
+  _jugarHistoricoV67(a,b);
+};
+// --- 4. Cuando se abre el pre-partido, asegurar que el partido NO esta corriendo ---
+let _abrirArmarParaV67 = abrirArmarPara;
+abrirArmarPara = function(equipo, modo){
+  try{ clearInterval(timer); }catch(e){}
+  timer = null;
+  _abrirArmarParaV67(equipo, modo);
 };
 
 </script>
