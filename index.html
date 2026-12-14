@@ -1469,5 +1469,80 @@ abrirArmarPara = function(equipo, modo){
   _abrirArmarParaV67(equipo, modo);
 };
 
+
+// ===== V69: APAGAR LA BANDERITA armarPreListo QUE HACIA QUE ARRANQUE SOLO =====
+// Causa: accionArmarPrincipal ponia armarPreListo=true y llamaba a _empezarOrig directo,
+// sin apagar la banderita. Entonces el proximo partido veia la banderita prendida
+// y pensaba "ya armo, arranco de una" y saltaba el pre-partido.
+// --- 1. Resetear la banderita en cada partido nuevo ---
+let _resetV68 = resetParaNuevoPartido;
+resetParaNuevoPartido = function(){
+  armarPreListo = false;
+  partidoPendiente = null;
+  _resetV68();
+};
+// --- 2. Cuando se vuelve de un partido, apagar la banderita ---
+let _volverAtrasV68 = volverAtras;
+volverAtras = function(){
+  armarPreListo = false;
+  partidoPendiente = null;
+  _volverAtrasV68();
+  // Asegurar que quede apagada despues de volver
+  armarPreListo = false;
+  partidoPendiente = null;
+};
+// --- 3. Arreglar accionArmarPrincipal: cuando arranca, apagar la banderita ---
+// Guardamos la original de V66/V67 y la envolvemos para que apague la banderita despues de arrancar
+let _accionV68 = accionArmarPrincipal;
+accionArmarPrincipal = function(){
+  let eraPre = (modoArmar==='pre' && partidoPendiente);
+  _accionV68();
+  // Si era pre-partido y ya arranco, la banderita debe quedar APAGADA para el proximo partido
+  if(eraPre){
+    armarPreListo = false;
+    partidoPendiente = null;
+  }
+};
+// --- 4. Cuando se elige un historico / normal / mundial, apagar la banderita ANTES de ir al pre-partido ---
+let _jugarHistoricoV68 = jugarHistorico;
+jugarHistorico = function(a,b){
+  armarPreListo = false;
+  partidoPendiente = null;
+  _jugarHistoricoV68(a,b);
+  // Despues de ir al pre-partido, la banderita debe estar APAGADA (esperando que el usuario toque EMPEZAR)
+  armarPreListo = false;
+};
+let _empezarNormalV68 = empezarNormal;
+empezarNormal = function(){
+  armarPreListo = false;
+  partidoPendiente = null;
+  _empezarNormalV68();
+  armarPreListo = false;
+};
+let _jugarMundialV68 = null;
+try{ _jugarMundialV68 = jugarMundial; }catch(e){}
+if(_jugarMundialV68){
+  jugarMundial = function(etapa,i){
+    armarPreListo = false;
+    partidoPendiente = null;
+    _jugarMundialV68(etapa,i);
+    armarPreListo = false;
+  };
+}
+// --- 5. Nuevo partido tambien debe ir al pre-partido, no arrancar solo ---
+let _nuevoOrig = null;
+try{ _nuevoOrig = nuevo; }catch(e){}
+if(_nuevoOrig){
+  nuevo = function(){
+    armarPreListo = false;
+    partidoPendiente = null;
+    try{ clearInterval(timer); }catch(e){}
+    timer = null;
+    partidoTerminado = true;
+    _nuevoOrig();
+    armarPreListo = false;
+  };
+}
+
 </script>
 </body></html>
