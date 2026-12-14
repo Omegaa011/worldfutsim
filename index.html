@@ -76,20 +76,20 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 <div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
 
 <div id="armar" class="card hidden">
-<h2 style="margin:0">⚽ ARMAR EQUIPO</h2>
-<p style="color:#cbd5c0">Elegí tu equipo, elegí la formación y armá tu 11. Tocá un titular y después un suplente para hacer el cambio.</p>
-<div class="armarTop">
-<div><label>Tu equipo</label><select id="armarEquipo"></select></div>
-<div><label>Formación</label><div id="armarFormBtns" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"></div></div>
-</div>
+<h2 style="margin:0">ARMAR EQUIPO</h2>
+<p id="armarContexto" style="color:#FFE66D;font-weight:800;margin:6px 0 0">Elegi tu formacion, arma tu 11 y hace cambios.</p>
+<div id="armarEquipoSelector" class="row" style="justify-content:flex-start;margin-top:10px"></div>
+<div id="armarCambiosInfo" style="background:rgba(255,230,109,.15);border:1px solid #FFE66D;border-radius:12px;padding:10px;margin-top:10px;font-size:14px;font-weight:700" class="hidden"></div>
+<div style="display:none"><select id="armarEquipo"></select></div>
 <div id="armarInfo" style="margin-top:12px;background:#071a12;border-radius:12px;padding:12px;font-size:15px"></div>
+<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center"><span style="font-size:13px;color:#cbd5c0;align-self:center">Formacion:</span><div id="armarFormBtns" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center"></div></div>
 <div class="pitch" id="armarCancha"></div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left">
-<div><h3 style="margin:6px 0">✅ Titulares (11)</h3><div id="armarTitulares"></div></div>
-<div><h3 style="margin:6px 0">🪑 Suplentes (7)</h3><div id="armarSuplentes"></div><p style="color:#cbd5c0;font-size:13px">Tocá un titular (amarillo) y después un suplente (verde) para cambiarlos.</p><button class="btn2" onclick="hacerCambioArmar()" style="width:100%">🔄 HACER CAMBIO</button><p id="armarMsg" style="font-size:14px;min-height:20px"></p></div>
+<div><h3 style="margin:6px 0">Titulares (11)</h3><div id="armarTitulares"></div></div>
+<div><h3 style="margin:6px 0">Suplentes (7)</h3><div id="armarSuplentes"></div><p style="color:#cbd5c0;font-size:13px">Toca un titular y despues un suplente para cambiarlos.</p><button class="btn2" onclick="hacerCambioArmar()" style="width:100%">HACER CAMBIO</button><p id="armarMsg" style="font-size:14px;min-height:20px"></p></div>
 </div>
-<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" onclick="guardarFormacionYJugar()">💾 GUARDAR Y JUGAR CON ESTE EQUIPO</button><button class="btnGhost" onclick="guardarFormacionSolo()">💾 Solo guardar</button><button class="btnGhost" onclick="mostrar('menu')">⬅ Volver</button></div>
-<p style="color:#9ab0a0;font-size:13px">Si ponés a los mejores, tu equipo es más fuerte. Si los dejás en el banco, juega peor. El cambio se guarda y vale para el próximo partido.</p>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="btnArmarAccion" onclick="accionArmarPrincipal()">EMPEZAR PARTIDO</button><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">Volver</button></div>
+<p style="color:#9ab0a0;font-size:13px">El partido ya esta elegido: no tenes que volver a elegir rival. Si pones a los mejores, tu equipo es mas fuerte.</p>
 </div>
 <div id="sel" class="card hidden"><h2 style="margin:0">Elegí los equipos</h2><p style="color:#cbd5c0">Tocá uno para LOCAL, otro para VISITANTE.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabSel" onclick="setCategoria('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabClubes" onclick="setCategoria('clubes')">🛡️ Clubes</button></div><div class="grid" id="grid"></div><div class="vs"><div><div id="vsLocalFlag"></div><div style="font-weight:900;font-size:20px" id="vsLocal">¿Local?</div></div><div style="font-size:26px;font-weight:900">VS</div><div><div id="vsVisitanteFlag"></div><div style="font-weight:900;font-size:20px" id="vsVisitante">¿Visitante?</div></div></div><div id="probBox" style="text-align:center;color:#cbd5c0;font-size:13px;margin-top:10px"></div><div class="row"><button class="btn" id="btnSim" onclick="empezarNormal()" disabled>⚽ SIMULAR PARTIDO</button><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">← Volver</button></div></div>
 
@@ -339,7 +339,7 @@ irArmar = function(){ modoArmar='libre'; _irArmarOrig(); };
 <script defer src="/_vercel/insights/script.js"></script><script>
 /* ===== ARMAR EQUIPO - Formacion y cambios ===== */
 let ARMAR = {equipo:null, formacion:'4-4-2', titulares:[], suplentes:[], selTit:null, selSup:null, jugadores:[]};
-const FORMACIONES = {'4-4-2':{DEF:4,MED:4,DEL:2},'4-3-3':{DEF:4,MED:3,DEL:3},'3-5-2':{DEF:3,MED:5,DEL:2},'5-3-2':{DEF:5,MED:3,DEL:2},'4-2-3-1':{DEF:4,MED:5,DEL:1}};
+const FORMACIONES = {'4-4-2':{DEF:4,MED:4,DEL:2},'4-3-3':{DEF:4,MED:3,DEL:3},'3-5-2':{DEF:3,MED:5,DEL:2},'5-3-2':{DEF:5,MED:3,DEL:2},'4-2-3-1':{DEF:4,MED:5,DEL:1},'3-4-3':{DEF:3,MED:4,DEL:3},'4-5-1':{DEF:4,MED:5,DEL:1},'5-4-1':{DEF:5,MED:4,DEL:1},'4-1-4-1':{DEF:4,MED:5,DEL:1},'4-2-4':{DEF:4,MED:2,DEL:4},'3-4-1-2':{DEF:3,MED:5,DEL:2}};
 const NOMBRES_J = ['Mateo','Lucas','Santi','Thiago','Benja','Valen','Facu','Nico','Tomi','Agus','Bruno','Diego','Pablo','Martin','Joaquin','Lautaro','Enzo','Julian','Gonzalo','Ramiro','Ezequiel','Ivan','Maxi','Leo','Angel','Rodri','Alan','Kevin','Brian','Dario'];
 const APELLIDOS_J = ['Gomez','Fernandez','Rodriguez','Martinez','Lopez','Gonzalez','Perez','Sanchez','Ramirez','Torres','Diaz','Castro','Romero','Alvarez','Ruiz','Sosa','Acosta','Mendez','Herrera','Medina','Silva','Aguirre','Pereyra','Ortiz'];
 function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31 + s.charCodeAt(i))|0}return Math.abs(h)}
@@ -501,10 +501,10 @@ function generarJugadores(equipo){
 }
 
 function cargarFormacionGuardada(equipo){
-  try{let todas=JSON.parse(localStorage.getItem('wfs_formaciones')||'{}'); return todas[equipo]||null}catch(e){return null}
+  try{let todas=JSON.parse(localStorage.getItem('wfs_formaciones_v66')||'{}'); return todas[equipo]||null}catch(e){return null}
 }
 function guardarFormacionLS(equipo, formacion, titulares, suplentes){
-  try{let todas=JSON.parse(localStorage.getItem('wfs_formaciones')||'{}'); todas[equipo]={formacion:formacion, titulares:titulares, suplentes:suplentes, fuerza:calcularFuerzaFormacion(titulares)}; localStorage.setItem('wfs_formaciones', JSON.stringify(todas)); }catch(e){}
+  try{let todas=JSON.parse(localStorage.getItem('wfs_formaciones_v66')||'{}'); todas[equipo]={formacion:formacion, titulares:titulares, suplentes:suplentes, fuerza:calcularFuerzaFormacion(titulares)}; localStorage.setItem('wfs_formaciones_v66', JSON.stringify(todas)); }catch(e){}
 }
 function calcularFuerzaFormacion(titularesIds){
   let jug = ARMAR.jugadores;
@@ -649,7 +649,7 @@ function guardarFormacionYJugar(){
 let _fuerzaParaOrig = fuerzaPara;
 fuerzaPara = function(equipo, rival){
   try{
-    let todas = JSON.parse(localStorage.getItem('wfs_formaciones')||'{}');
+    let todas = JSON.parse(localStorage.getItem('wfs_formaciones_v66')||'{}');
     let f = todas[equipo];
     if(f && f.fuerza) return f.fuerza;
   }catch(e){}
@@ -1027,6 +1027,204 @@ empezar = function(){
     return;
   }
   irArmarPrePartido(local, vis);
+};
+
+
+// ===== V66: FORMACIONES REALES POR PARTIDO + ORDEN LOGICO + SIN SELECTOR =====
+// Formacion que uso cada equipo en cada partido historico / por defecto
+const FORMACION_POR_EQUIPO = {
+  'Argentina':'4-4-2','Brasil':'4-3-3','Francia':'4-2-3-1','España':'4-3-3','Inglaterra':'4-2-3-1','Alemania':'4-2-3-1','Portugal':'4-3-3','México':'4-3-3','Italia':'4-3-3','Uruguay':'4-4-2','Colombia':'4-3-3','Chile':'4-3-3','Bélgica':'3-4-3','Países Bajos':'3-4-1-2','Croacia':'4-3-3','Estados Unidos':'4-3-3',
+  'Boka Jrs':'4-4-2','Rivar Plata':'4-3-3','Independriete':'4-4-2','Raceng Clube':'4-3-3'
+};
+// Historicos: [local, vis] -> {local: form, vis: form}
+const FORMACION_HISTORICA = {
+  'Argentina|Inglaterra|1986': {local:'3-5-2', vis:'4-4-2'},
+  'Argentina|Alemania|2014': {local:'4-4-2', vis:'4-3-3'},
+  'Argentina|Francia|2022': {local:'4-4-2', vis:'4-2-3-1'},
+  'Argentina|España|2026': {local:'4-3-3', vis:'4-3-3'},
+  'Argentina|Inglaterra|2026': {local:'4-3-3', vis:'4-2-3-1'},
+  'Brasil|Alemania|2014': {local:'4-2-3-1', vis:'4-3-3'},
+  'Brasil|Alemania|2002': {local:'3-5-2', vis:'3-5-2'},
+  'Brasil|Italia|1970': {local:'4-2-4', vis:'4-4-2'},
+  'Brasil|Suecia|1958': {local:'4-2-4', vis:'4-4-2'}
+};
+function formacionPorDefecto(equipo, rival){
+  // Si es historico, usar la real
+  try{
+    if(typeof esHistorico!=='undefined' && esHistorico && local && vis){
+      // Buscar por local|vis (sin año, el año esta en HISTORICOS_SEL pero no en local/vis)
+      // Intentar por pareja
+      for(let k in FORMACION_HISTORICA){
+        let partes = k.split('|');
+        if(partes[0]===local && partes[1]===vis){
+          return equipo===local ? FORMACION_HISTORICA[k].local : FORMACION_HISTORICA[k].vis;
+        }
+      }
+    }
+    // Si es Mundial, usar la del equipo
+    if(FORMACION_POR_EQUIPO[equipo]) return FORMACION_POR_EQUIPO[equipo];
+  }catch(e){}
+  return '4-4-2';
+}
+function ordenPos(j){
+  if(j.pos==='ARQ') return 0;
+  if(j.pos==='DEF') return 1;
+  if(j.pos==='MED') return 2;
+  return 3;
+}
+function ordenarJugadoresLogico(lista){
+  return lista.slice().sort((a,b)=>{
+    let d = ordenPos(a)-ordenPos(b);
+    if(d!==0) return d;
+    return b.rating-a.rating;
+  });
+}
+// --- Fix armarAuto para que respete la formacion real y ordene logico ---
+let _armarAutoOrig = armarAuto;
+armarAuto = function(formacion){
+  _armarAutoOrig(formacion);
+  // Ordenar titulares por posicion logica ARQ -> DEF -> MED -> DEL
+  try{
+    let jug = ARMAR.jugadores;
+    let getJ = function(id){ return jug.find(j=>j.id===id); };
+    ARMAR.titulares = ordenarJugadoresLogico(ARMAR.titulares.map(getJ).filter(Boolean)).map(j=>j.id);
+    ARMAR.suplentes = ordenarJugadoresLogico(ARMAR.suplentes.map(getJ).filter(Boolean)).map(j=>j.id);
+  }catch(e){}
+};
+// --- Fix renderArmar para ordenar siempre por logica ---
+let _renderArmarOrig = renderArmar;
+renderArmar = function(){
+  // Ordenar antes de renderizar
+  try{
+    let jug = ARMAR.jugadores;
+    let getJ = function(id){ return jug.find(j=>j.id===id); };
+    ARMAR.titulares = ordenarJugadoresLogico(ARMAR.titulares.map(getJ).filter(Boolean)).map(j=>j.id);
+    ARMAR.suplentes = ordenarJugadoresLogico(ARMAR.suplentes.map(getJ).filter(Boolean)).map(j=>j.id);
+  }catch(e){}
+  _renderArmarOrig();
+  // Actualizar el texto del equipo sin selector
+  try{
+    let selBox = document.getElementById('armarEquipoSelector');
+    if(selBox && partidoPendiente && modoArmar==='pre'){
+      selBox.innerHTML = '<span style="font-size:14px;font-weight:800">Estas armando a <b style="color:#FFE66D">'+ARMAR.equipo+'</b> • Partido: '+partidoPendiente.local+' vs '+partidoPendiente.vis+'</span>';
+    } else if(selBox && modoArmar==='vivo'){
+      selBox.innerHTML = '<span style="font-size:14px;font-weight:800">Estas armando a <b style="color:#FFE66D">'+ARMAR.equipo+'</b> • Partido en vivo: '+local+' '+gL+' - '+gV+' '+vis+'</span>';
+    } else if(selBox && modoArmar==='libre'){
+      selBox.innerHTML = '<span style="font-size:14px;font-weight:800">Estas armando a <b style="color:#FFE66D">'+ARMAR.equipo+'</b></span>';
+    }
+  }catch(e){}
+};
+// --- Fix abrirArmarPara: usar formacion real del partido, sin selector, sin volver a sel ---
+let _abrirArmarParaOrig = abrirArmarPara;
+abrirArmarPara = function(equipo, modo){
+  // Guardar rival para formacion
+  let rival = null;
+  if(partidoPendiente) rival = equipo===partidoPendiente.local ? partidoPendiente.vis : partidoPendiente.local;
+  else if(typeof local!=='undefined' && local && typeof vis!=='undefined' && vis) rival = equipo===local ? vis : local;
+  // Llamar original (que carga guardada si existe)
+  _abrirArmarParaOrig(equipo, modo);
+  // Si no habia guardada (es primera vez en V66, porque cambiamos la key), usar la formacion real
+  try{
+    let guard = cargarFormacionGuardada(equipo);
+    if(!guard){
+      let fReal = formacionPorDefecto(equipo, rival);
+      if(FORMACIONES[fReal] && ARMAR.formacion!==fReal){
+        ARMAR.formacion = fReal;
+        armarAuto(fReal);
+        renderArmar();
+      } else if(FORMACIONES[fReal] && ARMAR.formacion===fReal){
+        // Ya esta bien, pero asegurar orden
+        renderArmar();
+      }
+    }
+  }catch(e){}
+  // Ocultar el select (ya esta en display:none) y asegurar que el texto del boton sea correcto
+  try{
+    let btnAcc = document.getElementById('btnArmarAccion');
+    if(modo==='pre' && partidoPendiente && btnAcc) btnAcc.textContent = 'EMPEZAR PARTIDO: ' + partidoPendiente.local + ' vs ' + partidoPendiente.vis;
+    if(modo==='vivo' && btnAcc) btnAcc.textContent = 'VOLVER AL PARTIDO';
+    if(modo==='libre' && btnAcc) btnAcc.textContent = 'GUARDAR FORMACION';
+  }catch(e){}
+};
+// --- Fix accionArmarPrincipal: NO volver a sel, ir directo al partido ya elegido + resetear cansancio/cambios ---
+let _accionArmarOrig = accionArmarPrincipal;
+accionArmarPrincipal = function(){
+  guardarFormacionSilencioso();
+  if(modoArmar==='pre' && partidoPendiente){
+    armarPreListo = true;
+    let l = partidoPendiente.local, v = partidoPendiente.vis;
+    partidoPendiente = null;
+    modoArmar = 'libre';
+    local = l; vis = v;
+    // FIX: inicializar cansancio y cambios antes de empezar (antes se saltaba)
+    try{ initFatiga(); }catch(e){}
+    cambiosEnVivo = 0;
+    try{ _empezarOrig(); }catch(e){ empezar(); }
+    setTimeout(renderBarraCansancio, 100);
+    return;
+  }
+  if(modoArmar==='vivo'){
+    modoArmar = 'libre';
+    mostrar('partido');
+    if(!partidoTerminado && !timer){ clearInterval(timer); timer = setInterval(tick, 700); }
+    renderBarraCansancio();
+    return;
+  }
+  // Libre: solo guardar y volver al menu, NO ir a sel
+  try{ document.getElementById('armarMsg').textContent = 'Formacion guardada para ' + ARMAR.equipo; }catch(e){}
+  setTimeout(function(){ mostrar('menu'); }, 600);
+};
+// --- Fix volverDeArmar para que no vaya a sel ---
+let _volverDeArmarOrig = volverDeArmar;
+volverDeArmar = function(){
+  if(modoArmar==='pre' && partidoPendiente){
+    guardarFormacionSilencioso();
+    let l = partidoPendiente.local, v = partidoPendiente.vis;
+    partidoPendiente = null;
+    modoArmar = 'libre';
+    local = l; vis = v;
+    armarPreListo = true;
+    try{ initFatiga(); }catch(e){}
+    cambiosEnVivo = 0;
+    _empezarOrig();
+    setTimeout(renderBarraCansancio, 100);
+    return;
+  }
+  if(modoArmar==='vivo'){
+    modoArmar = 'libre';
+    mostrar('partido');
+    if(!partidoTerminado && !timer){ clearInterval(timer); timer = setInterval(tick, 700); }
+    return;
+  }
+  irMenu();
+};
+// --- Fix irArmar libre: sin selector, equipo fijo, no pide rival ---
+let _irArmarLibreOrig = null;
+try{ _irArmarLibreOrig = irArmar; }catch(e){}
+irArmar = function(){
+  modoArmar = 'libre';
+  // Si hay un partido pendiente, ir a pre; si no, armar Argentina como ejemplo, sin selector
+  if(partidoPendiente){
+    abrirArmarPara(partidoPendiente.local, 'pre');
+    return;
+  }
+  // Libre: armar el ultimo equipo usado o Argentina
+  let eq = (typeof local!=='undefined' && local) ? local : 'Argentina';
+  abrirArmarPara(eq, 'libre');
+};
+// --- Fix guardarFormacionYJugar viejo: que NO vaya a sel ---
+guardarFormacionYJugar = function(){
+  guardarFormacionSilencioso();
+  // Si hay partido pendiente, empezar directo; si no, ir al menu
+  if(partidoPendiente){
+    accionArmarPrincipal();
+    return;
+  }
+  if(typeof local!=='undefined' && local && typeof vis!=='undefined' && vis && !partidoTerminado){
+    mostrar('partido');
+    return;
+  }
+  mostrar('menu');
 };
 
 </script>
