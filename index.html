@@ -343,30 +343,141 @@ const FORMACIONES = {'4-4-2':{DEF:4,MED:4,DEL:2},'4-3-3':{DEF:4,MED:3,DEL:3},'3-
 const NOMBRES_J = ['Mateo','Lucas','Santi','Thiago','Benja','Valen','Facu','Nico','Tomi','Agus','Bruno','Diego','Pablo','Martin','Joaquin','Lautaro','Enzo','Julian','Gonzalo','Ramiro','Ezequiel','Ivan','Maxi','Leo','Angel','Rodri','Alan','Kevin','Brian','Dario'];
 const APELLIDOS_J = ['Gomez','Fernandez','Rodriguez','Martinez','Lopez','Gonzalez','Perez','Sanchez','Ramirez','Torres','Diaz','Castro','Romero','Alvarez','Ruiz','Sosa','Acosta','Mendez','Herrera','Medina','Silva','Aguirre','Pereyra','Ortiz'];
 function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31 + s.charCodeAt(i))|0}return Math.abs(h)}
-const NOMBRES_PARODIA = {
-  'Argentina': ['L. Messy','J. Alvares','E. Martine','C. Romere','N. Otamende','R. De Paol','A. Mac Alister','E. Fernande','N. Gonzale','L. Parede','N. Tagliafice','G. Monti','L. Martine','P. Dybale','A. Di Marie','F. Armani','G. Rulli','T. Almade'],
-  'Brasil': ['N. Neymer','V. Vinisus','R. Raphine','A. Alisson','M. Marquine','E. Milit','C. Casemire','L. Paquete','R. Rodryge','G. Jesuz','A. Santoz','E. Edersson','D. Danile','B. Brune','G. Gabriele','L. Luquez','F. Frede','W. Wendell'],
-  'Francia': ['K. Mbappi','A. Griezman','O. Dembele','A. Tchouamene','D. Upamecane','T. Hernande','J. Kounde','M. Maignen','W. Salibe','A. Rabie','O. Giroude','C. Nkunky','K. Kolo Muane','E. Camavinge','B. Pavarde','L. Digne','M. Thurame','H. Llorie'],
-  'España': ['L. Yamale','P. Pedre','G. Gavi','A. Morate','R. Rodre','D. Olme','N. Willians','F. Torre','M. Oyarzabale','D. Carvajale','A. Laporte','U. Simón','P. Porre','M. Cucurelle','D. Viviane','M. Merine','B. Ruize','A. Baene'],
-  'Inglaterra': ['H. Kene','B. Sake','P. Fodene','J. Bellinghan','D. Rice','K. Walke','J. Stones','H. Maguire','J. Pickforde','M. Rashforde','J. Grealishe','T. Alexander','L. Shawe','C. Palmar','E. Eze','M. Guehi','A. Arnolde','B. Chillwelle'],
-  'Alemania': ['J. Musiale','F. Wirtze','K. Havertze','T. Kroose','A. Rudiger','J. Kimmiche','L. Sane','T. Mullere','M. Neuere','I. Gundogane','D. Raume','J. Henrichse','N. Schlotterbecke','S. Gnabry','L. Goretzke','D. Adeyemi','A. Pavlove','M. Ter Stegene'],
-  'Portugal': ['C. Ronalde','B. Fernande','B. Silve','R. Leae','J. Felixe','R. Dias','J. Cancelo','D. Dalote','D. Coste','V. Vitinhe','R. Neve','J. Neve','G. Ramoz','N. Mende','A. Silva','P. Neto','F. Conceicae','R. Patricie'],
-  'México': ['S. Gimeneze','E. Alvareze','C. Lozane','R. Jimeneze','G. Ochoe','J. Gallarde','C. Montese','E. Sancheze','L. Chaveze','O. Pinede','A. Vega','H. Martine','J. Arauje','K. Alvareze','L. Romo','U. Antune','J. Vasqueze','A. Talavere'],
-  'Italia': ['G. Donnarumme','N. Barelle','F. Chiese','L. Pellegrine','J. Jorginhe','M. Verratte','L. Bonucce','L. Spinazzole','G. Di Lorenzo','A. Bastone','F. Dimarce','M. Retegue','G. Scamacce','D. Berarde','S. Tonale','A. Florenze','E. El Shaarawy','A. Merete'],
-  'Uruguay': ['F. Valverde','D. Nuneze','R. Arauje','J. Gimeneze','R. Bentancure','F. Pellistre','M. Olivere','G. Arrascaete','L. Suareze','E. Cavane','S. Rochet','D. Godine','M. Vecine','N. Nandeze','A. Canobbie','M. Saracche','B. Rodrígue','S. Coate'],
-  'Colombia': ['L. Diaze','J. Rodrigueze','J. Durane','R. Borre','D. Munoz','J. Lerme','J. Cuadrado','D. Sanchez','Y. Mine','J. Mojice','R. Rios','K. Castane','J. Cordobe','C. Cueste','D. Ospine','A. Montero','M. Borje','L. Sinisterre'],
-  'Chile': ['A. Sancheze','A. Vidale','G. Medel','C. Brave','E. Pulgar','B. Breretone','D. Valdeze','G. Maripane','P. Diaze','E. Mena','M. Isla','A. Vegas','F. Sierralte','D. Osorie','M. Davile','C. Palacios','L. Urruti','B. Cortes'],
-  'Bélgica': ['K. De Bruyne','R. Lukakue','T. Courtoise','K. Castagne','Y. Tielemanse','J. Doku','L. Trossarde','A. Onane','W. Faese','T. Meuniere','C. De Ketelaere','L. Opende','J. Vertonghene','A. Alderweirelde','D. Mertense','E. Hazarde','T. Hazarde','K. Casteelse'],
-  'Países Bajos': ['V. Van Dijke','F. De Jonge','M. Depaye','C. Gakpe','D. Dumfriese','M. De Ligte','N. Ake','J. Timber','F. De Roon','T. Reijnderse','X. Simonse','B. Verbruggen','D. Malene','S. Bergwijne','Q. Timber','J. Veermane','M. Van de Ven','L. Geertruida'],
-  'Croacia': ['L. Modrice','M. Kovacice','I. Perisice','J. Gvardiole','M. Brozovice','A. Kramarice','D. Livakovice','J. Stanisice','B. Sose','M. Pongracice','N. Vlasice','L. Majer','B. Petkovice','M. Pasalice','D. Orsice','D. Vida','I. Rakitice','L. Kalinice'],
-  'Estados Unidos': ['C. Pulisice','W. McKennie','T. Adamse','S. Dest','T. Weah','F. Balogune','Y. Musah','G. Reyne','M. Turner','A. Robinsone','C. Carter','T. Reame','J. Sargente','B. Aaronson','L. De La Torre','M. Tillmane','J. Scally','P. Schulte'],
-  'Boka Jrs': ['C. Cavane','M. Merentiele','E. Zeballos','K. Zenone','L. Advincula','M. Rojo','L. Figale','S. Breye','A. Herrere','C. Palacios','M. Gimeneze','A. Blondel','J. Saracche','T. Belmonte','E. Fernande','L. Brey','A. Martegane','I. Miramone'],
-  'Rivar Plata': ['F. Colidie','M. Borje','F. Mastantuone','N. De La Cruze','E. Pereze','G. Montiele','L. Martine','P. Diaze','M. Acuna','M. Lanzine','S. Simon','I. Fernande','F. Armani','G. Galoppe','R. Aliendre','A. Casce','P. Solare','M. Cranevitte'],
-  'Independriete': ['G. Avalos','S. Montiel','F. Vera','I. Marcone','K. Lomone','F. Mancuelle','A. Angulo','D. Tarzie','J. Laso','R. Rey','A. Sporle','L. Millan','T. Parmo','S. Hidalgo','D. Segovie','J. Buffarine','M. Del Blanco','S. Salle'],
-  'Raceng Clube': ['A. Martine','M. Salas','S. Solare','G. Aria','M. Di Cesare','G. Rojas','J. Nardone','A. Almendra','F. Mura','G. Martirena','L. Sigali','S. Quiros','B. Zuculine','R. Centurione','J. Carbonero','L. Balboe','M. Barrios','T. Conechny']
+const PLANTILLAS = {
+  'Argentina': [
+    {n:'E. Martine', pos:'ARQ', r:91}, {n:'G. Rulli', pos:'ARQ', r:84},
+    {n:'C. Romere', pos:'DEF', r:86}, {n:'N. Otamende', pos:'DEF', r:84}, {n:'N. Tagliafice', pos:'DEF', r:84}, {n:'G. Monti', pos:'DEF', r:83}, {n:'M. Acune', pos:'DEF', r:82}, {n:'J. Foythe', pos:'DEF', r:82},
+    {n:'R. De Paol', pos:'MED', r:86}, {n:'A. Mac Alister', pos:'MED', r:87}, {n:'E. Fernande', pos:'MED', r:85}, {n:'L. Parede', pos:'MED', r:84}, {n:'E. Palaciose', pos:'MED', r:83}, {n:'G. Lo Celse', pos:'MED', r:83},
+    {n:'L. Messy', pos:'DEL', r:94}, {n:'J. Alvares', pos:'DEL', r:89}, {n:'L. Martine', pos:'DEL', r:88}, {n:'P. Dybale', pos:'DEL', r:86}
+  ],
+  'Brasil': [
+    {n:'A. Alisson', pos:'ARQ', r:89}, {n:'E. Edersson', pos:'ARQ', r:88},
+    {n:'M. Marquine', pos:'DEF', r:86}, {n:'E. Milit', pos:'DEF', r:85}, {n:'A. Santoz', pos:'DEF', r:84}, {n:'D. Danile', pos:'DEF', r:82}, {n:'W. Wendell', pos:'DEF', r:82}, {n:'G. Gabriele', pos:'DEF', r:81},
+    {n:'C. Casemire', pos:'MED', r:86}, {n:'L. Paquete', pos:'MED', r:84}, {n:'B. Brune', pos:'MED', r:84}, {n:'G. Guimaraes', pos:'MED', r:83}, {n:'L. Luquez', pos:'MED', r:82}, {n:'F. Frede', pos:'MED', r:81},
+    {n:'N. Neymer', pos:'DEL', r:90}, {n:'V. Vinisus', pos:'DEL', r:90}, {n:'R. Raphine', pos:'DEL', r:88}, {n:'R. Rodryge', pos:'DEL', r:88}
+  ],
+  'Francia': [
+    {n:'M. Maignen', pos:'ARQ', r:89}, {n:'H. Llorie', pos:'ARQ', r:85},
+    {n:'T. Hernande', pos:'DEF', r:86}, {n:'J. Kounde', pos:'DEF', r:85}, {n:'W. Salibe', pos:'DEF', r:86}, {n:'D. Upamecane', pos:'DEF', r:84}, {n:'B. Pavarde', pos:'DEF', r:83}, {n:'L. Digne', pos:'DEF', r:82},
+    {n:'A. Tchouamene', pos:'MED', r:86}, {n:'E. Camavinge', pos:'MED', r:85}, {n:'A. Rabie', pos:'MED', r:84}, {n:'M. Thurame', pos:'MED', r:83}, {n:'C. Nkunky', pos:'MED', r:84}, {n:'A. Griezman', pos:'MED', r:88},
+    {n:'K. Mbappi', pos:'DEL', r:93}, {n:'O. Dembele', pos:'DEL', r:88}, {n:'O. Giroude', pos:'DEL', r:83}, {n:'K. Kolo Muane', pos:'DEL', r:84}
+  ],
+  'España': [
+    {n:'U. Simón', pos:'ARQ', r:88}, {n:'D. Raye', pos:'ARQ', r:86},
+    {n:'D. Carvajale', pos:'DEF', r:86}, {n:'A. Laporte', pos:'DEF', r:84}, {n:'M. Cucurelle', pos:'DEF', r:84}, {n:'D. Viviane', pos:'DEF', r:83}, {n:'P. Porre', pos:'DEF', r:83}, {n:'A. Grimalde', pos:'DEF', r:84},
+    {n:'R. Rodre', pos:'MED', r:90}, {n:'P. Pedre', pos:'MED', r:89}, {n:'G. Gavi', pos:'MED', r:86}, {n:'M. Merine', pos:'MED', r:84}, {n:'D. Olme', pos:'MED', r:85}, {n:'B. Ruize', pos:'MED', r:83},
+    {n:'L. Yamale', pos:'DEL', r:91}, {n:'N. Willians', pos:'DEL', r:87}, {n:'A. Morate', pos:'DEL', r:84}, {n:'F. Torre', pos:'DEL', r:84}
+  ],
+  'Inglaterra': [
+    {n:'J. Pickforde', pos:'ARQ', r:87}, {n:'A. Ramsdale', pos:'ARQ', r:83},
+    {n:'K. Walke', pos:'DEF', r:85}, {n:'J. Stones', pos:'DEF', r:85}, {n:'H. Maguire', pos:'DEF', r:82}, {n:'L. Shawe', pos:'DEF', r:83}, {n:'T. Alexander', pos:'DEF', r:86}, {n:'M. Guehi', pos:'DEF', r:83},
+    {n:'J. Bellinghan', pos:'MED', r:89}, {n:'D. Rice', pos:'MED', r:87}, {n:'P. Fodene', pos:'MED', r:87}, {n:'C. Palmar', pos:'MED', r:86}, {n:'E. Eze', pos:'MED', r:83}, {n:'B. Chillwelle', pos:'MED', r:82},
+    {n:'H. Kene', pos:'DEL', r:91}, {n:'B. Sake', pos:'DEL', r:88}, {n:'M. Rashforde', pos:'DEL', r:84}, {n:'J. Grealishe', pos:'DEL', r:83}
+  ],
+  'Alemania': [
+    {n:'M. Neuere', pos:'ARQ', r:88}, {n:'M. Ter Stegene', pos:'ARQ', r:88},
+    {n:'A. Rudiger', pos:'DEF', r:86}, {n:'J. Kimmiche', pos:'DEF', r:86}, {n:'D. Raume', pos:'DEF', r:83}, {n:'N. Schlotterbecke', pos:'DEF', r:84}, {n:'J. Henrichse', pos:'DEF', r:82}, {n:'M. Mittelstaedte', pos:'DEF', r:82},
+    {n:'T. Kroose', pos:'MED', r:89}, {n:'I. Gundogane', pos:'MED', r:85}, {n:'L. Goretzke', pos:'MED', r:83}, {n:'A. Pavlove', pos:'MED', r:83}, {n:'F. Wirtze', pos:'MED', r:89}, {n:'J. Musiale', pos:'MED', r:90},
+    {n:'K. Havertze', pos:'DEL', r:85}, {n:'L. Sane', pos:'DEL', r:85}, {n:'T. Mullere', pos:'DEL', r:84}, {n:'D. Adeyemi', pos:'DEL', r:82}
+  ],
+  'Portugal': [
+    {n:'D. Coste', pos:'ARQ', r:87}, {n:'R. Patricie', pos:'ARQ', r:83},
+    {n:'R. Dias', pos:'DEF', r:87}, {n:'J. Cancelo', pos:'DEF', r:85}, {n:'D. Dalote', pos:'DEF', r:84}, {n:'N. Mende', pos:'DEF', r:84}, {n:'A. Silva', pos:'DEF', r:83}, {n:'J. Neve', pos:'DEF', r:82},
+    {n:'B. Fernande', pos:'MED', r:88}, {n:'B. Silve', pos:'MED', r:87}, {n:'V. Vitinhe', pos:'MED', r:86}, {n:'R. Neve', pos:'MED', r:84}, {n:'P. Neto', pos:'MED', r:83}, {n:'F. Conceicae', pos:'MED', r:83},
+    {n:'C. Ronalde', pos:'DEL', r:89}, {n:'R. Leae', pos:'DEL', r:86}, {n:'J. Felixe', pos:'DEL', r:84}, {n:'G. Ramoz', pos:'DEL', r:83}
+  ],
+  'México': [
+    {n:'G. Ochoe', pos:'ARQ', r:84}, {n:'A. Talavere', pos:'ARQ', r:82},
+    {n:'C. Montese', pos:'DEF', r:83}, {n:'J. Gallarde', pos:'DEF', r:82}, {n:'J. Arauje', pos:'DEF', r:82}, {n:'J. Vasqueze', pos:'DEF', r:81}, {n:'K. Alvareze', pos:'DEF', r:81}, {n:'H. Martine', pos:'DEF', r:80},
+    {n:'E. Alvareze', pos:'MED', r:85}, {n:'L. Chaveze', pos:'MED', r:82}, {n:'L. Romo', pos:'MED', r:82}, {n:'E. Sancheze', pos:'MED', r:81}, {n:'U. Antune', pos:'MED', r:81}, {n:'O. Pinede', pos:'MED', r:82},
+    {n:'S. Gimeneze', pos:'DEL', r:85}, {n:'R. Jimeneze', pos:'DEL', r:83}, {n:'C. Lozane', pos:'DEL', r:84}, {n:'A. Vega', pos:'DEL', r:82}
+  ],
+  'Italia': [
+    {n:'G. Donnarumme', pos:'ARQ', r:89}, {n:'A. Merete', pos:'ARQ', r:83},
+    {n:'L. Bonucce', pos:'DEF', r:83}, {n:'G. Di Lorenzo', pos:'DEF', r:83}, {n:'A. Bastone', pos:'DEF', r:85}, {n:'F. Dimarce', pos:'DEF', r:84}, {n:'L. Spinazzole', pos:'DEF', r:82}, {n:'A. Florenze', pos:'DEF', r:81},
+    {n:'N. Barelle', pos:'MED', r:86}, {n:'J. Jorginhe', pos:'MED', r:84}, {n:'M. Verratte', pos:'MED', r:84}, {n:'L. Pellegrine', pos:'MED', r:83}, {n:'S. Tonale', pos:'MED', r:83}, {n:'D. Frattesi', pos:'MED', r:82},
+    {n:'F. Chiese', pos:'DEL', r:85}, {n:'M. Retegue', pos:'DEL', r:83}, {n:'G. Scamacce', pos:'DEL', r:82}, {n:'D. Berarde', pos:'DEL', r:82}
+  ],
+  'Uruguay': [
+    {n:'S. Rochet', pos:'ARQ', r:84}, {n:'F. Muslere', pos:'ARQ', r:82},
+    {n:'R. Arauje', pos:'DEF', r:85}, {n:'J. Gimeneze', pos:'DEF', r:84}, {n:'D. Godine', pos:'DEF', r:82}, {n:'M. Olivere', pos:'DEF', r:83}, {n:'N. Nandeze', pos:'DEF', r:82}, {n:'M. Saracche', pos:'DEF', r:81},
+    {n:'F. Valverde', pos:'MED', r:88}, {n:'R. Bentancure', pos:'MED', r:84}, {n:'M. Vecine', pos:'MED', r:82}, {n:'G. Arrascaete', pos:'MED', r:85}, {n:'A. Canobbie', pos:'MED', r:81}, {n:'F. Pellistre', pos:'MED', r:82},
+    {n:'D. Nuneze', pos:'DEL', r:86}, {n:'L. Suareze', pos:'DEL', r:85}, {n:'E. Cavane', pos:'DEL', r:83}, {n:'S. Coate', pos:'DEL', r:81}
+  ],
+  'Colombia': [
+    {n:'D. Ospine', pos:'ARQ', r:84}, {n:'A. Montero', pos:'ARQ', r:82},
+    {n:'D. Sanchez', pos:'DEF', r:83}, {n:'Y. Mine', pos:'DEF', r:82}, {n:'D. Munoz', pos:'DEF', r:83}, {n:'J. Mojice', pos:'DEF', r:82}, {n:'C. Cueste', pos:'DEF', r:81}, {n:'K. Castane', pos:'DEF', r:81},
+    {n:'J. Rodrigueze', pos:'MED', r:87}, {n:'J. Lerme', pos:'MED', r:83}, {n:'R. Rios', pos:'MED', r:82}, {n:'J. Cuadrado', pos:'MED', r:82}, {n:'L. Sinisterre', pos:'MED', r:82}, {n:'J. Cordobe', pos:'MED', r:81},
+    {n:'L. Diaze', pos:'DEL', r:88}, {n:'J. Durane', pos:'DEL', r:84}, {n:'R. Borre', pos:'DEL', r:82}, {n:'M. Borje', pos:'DEL', r:81}
+  ],
+  'Chile': [
+    {n:'C. Brave', pos:'ARQ', r:84}, {n:'B. Cortes', pos:'ARQ', r:81},
+    {n:'G. Medel', pos:'DEF', r:82}, {n:'G. Maripane', pos:'DEF', r:82}, {n:'P. Diaze', pos:'DEF', r:81}, {n:'E. Mena', pos:'DEF', r:80}, {n:'M. Isla', pos:'DEF', r:80}, {n:'A. Vegas', pos:'DEF', r:80},
+    {n:'A. Vidale', pos:'MED', r:83}, {n:'E. Pulgar', pos:'MED', r:82}, {n:'D. Valdeze', pos:'MED', r:81}, {n:'F. Sierralte', pos:'MED', r:80}, {n:'M. Davile', pos:'MED', r:80}, {n:'C. Palacios', pos:'MED', r:80},
+    {n:'A. Sancheze', pos:'DEL', r:84}, {n:'B. Breretone', pos:'DEL', r:82}, {n:'D. Osorie', pos:'DEL', r:81}, {n:'L. Urruti', pos:'DEL', r:80}
+  ],
+  'Bélgica': [
+    {n:'T. Courtoise', pos:'ARQ', r:89}, {n:'K. Casteelse', pos:'ARQ', r:83},
+    {n:'K. Castagne', pos:'DEF', r:83}, {n:'W. Faese', pos:'DEF', r:82}, {n:'T. Meuniere', pos:'DEF', r:82}, {n:'J. Vertonghene', pos:'DEF', r:82}, {n:'A. Alderweirelde', pos:'DEF', r:81}, {n:'A. Onane', pos:'DEF', r:82},
+    {n:'K. De Bruyne', pos:'MED', r:90}, {n:'Y. Tielemanse', pos:'MED', r:84}, {n:'C. De Ketelaere', pos:'MED', r:82}, {n:'J. Doku', pos:'MED', r:85}, {n:'L. Trossarde', pos:'MED', r:84}, {n:'E. Hazarde', pos:'MED', r:83},
+    {n:'R. Lukakue', pos:'DEL', r:86}, {n:'L. Opende', pos:'DEL', r:83}, {n:'D. Mertense', pos:'DEL', r:82}, {n:'T. Hazarde', pos:'DEL', r:81}
+  ],
+  'Países Bajos': [
+    {n:'B. Verbruggen', pos:'ARQ', r:85}, {n:'J. Bijlowe', pos:'ARQ', r:82},
+    {n:'V. Van Dijke', pos:'DEF', r:88}, {n:'M. De Ligte', pos:'DEF', r:84}, {n:'N. Ake', pos:'DEF', r:83}, {n:'D. Dumfriese', pos:'DEF', r:83}, {n:'J. Timber', pos:'DEF', r:83}, {n:'M. Van de Ven', pos:'DEF', r:82},
+    {n:'F. De Jonge', pos:'MED', r:87}, {n:'F. De Roon', pos:'MED', r:82}, {n:'T. Reijnderse', pos:'MED', r:83}, {n:'X. Simonse', pos:'MED', r:84}, {n:'Q. Timber', pos:'MED', r:82}, {n:'J. Veermane', pos:'MED', r:82},
+    {n:'M. Depaye', pos:'DEL', r:86}, {n:'C. Gakpe', pos:'DEL', r:85}, {n:'D. Malene', pos:'DEL', r:82}, {n:'S. Bergwijne', pos:'DEL', r:81}
+  ],
+  'Croacia': [
+    {n:'D. Livakovice', pos:'ARQ', r:85}, {n:'L. Kalinice', pos:'ARQ', r:81},
+    {n:'J. Gvardiole', pos:'DEF', r:86}, {n:'J. Stanisice', pos:'DEF', r:83}, {n:'B. Sose', pos:'DEF', r:82}, {n:'D. Vida', pos:'DEF', r:81}, {n:'M. Pongracice', pos:'DEF', r:81}, {n:'J. Sutale', pos:'DEF', r:81},
+    {n:'L. Modrice', pos:'MED', r:89}, {n:'M. Kovacice', pos:'MED', r:85}, {n:'M. Brozovice', pos:'MED', r:84}, {n:'L. Majer', pos:'MED', r:82}, {n:'M. Pasalice', pos:'MED', r:82}, {n:'N. Vlasice', pos:'MED', r:81},
+    {n:'I. Perisice', pos:'DEL', r:84}, {n:'A. Kramarice', pos:'DEL', r:84}, {n:'B. Petkovice', pos:'DEL', r:82}, {n:'D. Orsice', pos:'DEL', r:81}
+  ],
+  'Estados Unidos': [
+    {n:'M. Turner', pos:'ARQ', r:84}, {n:'P. Schulte', pos:'ARQ', r:81},
+    {n:'S. Dest', pos:'DEF', r:83}, {n:'A. Robinsone', pos:'DEF', r:83}, {n:'C. Carter', pos:'DEF', r:82}, {n:'T. Reame', pos:'DEF', r:81}, {n:'J. Scally', pos:'DEF', r:81}, {n:'C. Richards', pos:'DEF', r:81},
+    {n:'W. McKennie', pos:'MED', r:84}, {n:'T. Adamse', pos:'MED', r:83}, {n:'Y. Musah', pos:'MED', r:82}, {n:'G. Reyne', pos:'MED', r:83}, {n:'L. De La Torre', pos:'MED', r:81}, {n:'M. Tillmane', pos:'MED', r:82},
+    {n:'C. Pulisice', pos:'DEL', r:86}, {n:'T. Weah', pos:'DEL', r:83}, {n:'F. Balogune', pos:'DEL', r:83}, {n:'J. Sargente', pos:'DEL', r:81}
+  ],
+  'Boka Jrs': [
+    {n:'A. Marchesine', pos:'ARQ', r:86}, {n:'L. Brey', pos:'ARQ', r:82},
+    {n:'L. Advincula', pos:'DEF', r:84}, {n:'M. Rojo', pos:'DEF', r:83}, {n:'L. Figale', pos:'DEF', r:82}, {n:'A. Blondel', pos:'DEF', r:81}, {n:'J. Saracche', pos:'DEF', r:81}, {n:'M. Saracche', pos:'DEF', r:80},
+    {n:'A. Herrere', pos:'MED', r:84}, {n:'E. Fernande', pos:'MED', r:82}, {n:'T. Belmonte', pos:'MED', r:81}, {n:'K. Zenone', pos:'MED', r:82}, {n:'C. Palacios', pos:'MED', r:83}, {n:'M. Gimeneze', pos:'MED', r:81},
+    {n:'C. Cavane', pos:'DEL', r:86}, {n:'M. Merentiele', pos:'DEL', r:85}, {n:'E. Zeballos', pos:'DEL', r:83}, {n:'A. Martegane', pos:'DEL', r:81}
+  ],
+  'Rivar Plata': [
+    {n:'F. Armani', pos:'ARQ', r:86}, {n:'J. Ledesme', pos:'ARQ', r:81},
+    {n:'G. Montiele', pos:'DEF', r:84}, {n:'P. Diaze', pos:'DEF', r:83}, {n:'M. Acuna', pos:'DEF', r:83}, {n:'L. Martine', pos:'DEF', r:82}, {n:'G. Pezzelle', pos:'DEF', r:82}, {n:'F. Bustos', pos:'DEF', r:81},
+    {n:'E. Pereze', pos:'MED', r:83}, {n:'N. De La Cruze', pos:'MED', r:84}, {n:'M. Lanzine', pos:'MED', r:83}, {n:'G. Galoppe', pos:'MED', r:82}, {n:'R. Aliendre', pos:'MED', r:81}, {n:'S. Simon', pos:'MED', r:81},
+    {n:'F. Colidie', pos:'DEL', r:85}, {n:'M. Borje', pos:'DEL', r:84}, {n:'F. Mastantuone', pos:'DEL', r:84}, {n:'P. Solare', pos:'DEL', r:82}
+  ],
+  'Independriete': [
+    {n:'R. Rey', pos:'ARQ', r:83}, {n:'M. Del Blanco', pos:'ARQ', r:80},
+    {n:'J. Laso', pos:'DEF', r:81}, {n:'A. Sporle', pos:'DEF', r:80}, {n:'J. Buffarine', pos:'DEF', r:80}, {n:'K. Lomone', pos:'DEF', r:81}, {n:'F. Vera', pos:'DEF', r:81}, {n:'D. Tarzie', pos:'DEF', r:80},
+    {n:'I. Marcone', pos:'MED', r:82}, {n:'F. Mancuelle', pos:'MED', r:81}, {n:'A. Angulo', pos:'MED', r:81}, {n:'L. Millan', pos:'MED', r:80}, {n:'T. Parmo', pos:'MED', r:80}, {n:'S. Hidalgo', pos:'MED', r:80},
+    {n:'G. Avalos', pos:'DEL', r:82}, {n:'S. Montiel', pos:'DEL', r:81}, {n:'D. Segovie', pos:'DEL', r:80}, {n:'J. Salle', pos:'DEL', r:79}
+  ],
+  'Raceng Clube': [
+    {n:'G. Aria', pos:'ARQ', r:84}, {n:'F. Cambeses', pos:'ARQ', r:81},
+    {n:'M. Di Cesare', pos:'DEF', r:82}, {n:'G. Rojas', pos:'DEF', r:81}, {n:'F. Mura', pos:'DEF', r:81}, {n:'G. Martirena', pos:'DEF', r:81}, {n:'L. Sigali', pos:'DEF', r:80}, {n:'S. Quiros', pos:'DEF', r:80},
+    {n:'J. Nardone', pos:'MED', r:82}, {n:'A. Almendra', pos:'MED', r:81}, {n:'B. Zuculine', pos:'MED', r:80}, {n:'R. Centurione', pos:'MED', r:80}, {n:'J. Carbonero', pos:'MED', r:81}, {n:'M. Barrios', pos:'MED', r:80},
+    {n:'A. Martine', pos:'DEL', r:83}, {n:'M. Salas', pos:'DEL', r:82}, {n:'S. Solare', pos:'DEL', r:81}, {n:'T. Conechny', pos:'DEL', r:80}
+  ]
 };
 const NOMBRES_GENERICOS = ['J. Pereze','M. Garcie','L. Rodrigue','S. Fernande','D. Gonzale','A. Martine','C. Lopeze','F. Diaze','P. Sancheze','R. Torrese','E. Ramireze','G. Gutierreze','H. Pereze','I. Morale','J. Jimeneze','K. Herrere','L. Castre','M. Vargaze'];
 function generarJugadores(equipo){
+  if(PLANTILLAS[equipo]){
+    let lista = PLANTILLAS[equipo];
+    let seed = hashStr(equipo);
+    let rnd = function(){ seed = (seed*9301+49297)%233280; return seed/233280; };
+    return lista.map((p,i)=>{
+      let variacion = Math.round(rnd()*2-1);
+      let r = p.r + variacion;
+      if(r<70) r=70; if(r>95) r=95;
+      return {id:i, nombre:p.n, pos:p.pos, rating:r, cansancio:0};
+    });
+  }
   let base = RANKING[equipo]||1700;
   let mediaBase = 64 + (base-1450)/(2000-1450)*22;
   if(mediaBase<62)mediaBase=62; if(mediaBase>87)mediaBase=87;
@@ -378,13 +489,12 @@ function generarJugadores(equipo){
   for(let i=0;i<6;i++)posList.push('DEF');
   for(let i=0;i<6;i++)posList.push('MED');
   for(let i=0;i<4;i++)posList.push('DEL');
-  let nombres = NOMBRES_PARODIA[equipo] || NOMBRES_GENERICOS;
   for(let i=0;i<18;i++){
     let pos = posList[i];
     let varPos = pos==='ARQ'? -1 : pos==='DEF'? -1 : pos==='MED'? 0 : 1;
     let r = Math.round(mediaBase + varPos + (rnd()*10-5));
     if(r<58)r=58; if(r>94)r=94;
-    let nom = nombres[i] || ('J. Jugador '+(i+1));
+    let nom = NOMBRES_GENERICOS[i] || ('J. Jugador '+(i+1));
     jug.push({id:i, nombre:nom, pos:pos, rating:r, cansancio:0});
   }
   return jug;
