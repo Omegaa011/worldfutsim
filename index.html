@@ -908,8 +908,8 @@ function abrirArmarPara(equipo, modo){
         + '<button class="btnGhost" id="btnArmarVis" onclick="cambiarEquipoArmarPre(\''+partidoPendiente.vis.replace(/'/g,"\\'")+'\')">✈️ '+partidoPendiente.vis+'</button>';
       setTimeout(()=>{
         let bL=document.getElementById('btnArmarLocal'), bV=document.getElementById('btnArmarVis');
-        if(bL){ bL.style.background = ARMAR.equipo===partidoPendiente.local ? '#FFE66D' : 'transparent'; bL.style.color = ARMAR.equipo===partidoPendiente.local ? '#111' : '#fff'; }
-        if(bV){ bV.style.background = ARMAR.equipo===partidoPendiente.vis ? '#FFE66D' : 'transparent'; bV.style.color = ARMAR.equipo===partidoPendiente.vis ? '#111' : '#fff'; }
+        if(bL && partidoPendiente){ bL.style.background = ARMAR.equipo===partidoPendiente.local ? '#FFE66D' : 'transparent'; bL.style.color = ARMAR.equipo===partidoPendiente.local ? '#111' : '#fff'; }
+        if(bV && partidoPendiente){ bV.style.background = ARMAR.equipo===partidoPendiente.vis ? '#FFE66D' : 'transparent'; bV.style.color = ARMAR.equipo===partidoPendiente.vis ? '#111' : '#fff'; }
       }, 30);
     } else selBox.innerHTML = '';
   }
@@ -1543,6 +1543,204 @@ if(_nuevoOrig){
     armarPreListo = false;
   };
 }
+
+
+// ===== V70: SEPARAR SELECCIONES - Normal / Historicos / Mundial NO se pisan =====
+// Antes: local/vis era UNA sola variable para los 3 modos. Si jugabas un Historico
+// Brasil vs Alemania, al volver a Normales te aparecia Brasil vs Alemania seleccionado.
+// Y si dejabas Argentina vs Espana en Normales, jugabas un Historico Argentina vs Inglaterra,
+// al volver abajo decia Argentina vs Espana pero la grilla marcaba Argentina vs Inglaterra.
+// Ahora: Normales tiene su propia seleccion (selLocal/selVis), Historicos y Mundial
+// usan local/vis solo para el partido en curso, sin tocar la de Normales.
+// --- 1. Variables separadas para Normales ---
+let selLocal = null;
+let selVis = null;
+// Al cargar, si habia algo en local/vis de una version vieja y sel esta vacio, no copiar.
+// Empezamos limpios para que no herede nada.
+try{ selLocal = null; selVis = null; }catch(e){}
+// --- 2. elegir() ahora solo toca la seleccion de Normales, no el partido en curso ---
+let _elegirOrig = elegir;
+elegir = function(n){
+  if(selLocal===n) selLocal=null;
+  else if(selVis===n) selVis=null;
+  else if(!selLocal) selLocal=n;
+  else if(!selVis) selVis=n;
+  else selVis=n;
+  // Actualizar el VS de abajo con la seleccion de Normales
+  try{
+    document.getElementById('vsLocal').textContent = selLocal || '¿Local?';
+    document.getElementById('vsVisitante').textContent = selVis || '¿Visitante?';
+    document.getElementById('vsLocalFlag').innerHTML = selLocal ? escudo(selLocal) : '';
+    document.getElementById('vsVisitanteFlag').innerHTML = selVis ? escudo(selVis) : '';
+    document.getElementById('vsLocalFlag').classList.toggle('clubBig', !!(selLocal && CLUBES[selLocal]));
+    document.getElementById('vsVisitanteFlag').classList.toggle('clubBig', !!(selVis && CLUBES[selVis]));
+    document.getElementById('btnSim').disabled = !(selLocal && selVis);
+    let pb = document.getElementById('probBox');
+    if(pb){
+      if(selLocal && selVis){
+        let pl = Math.round(probLocalSel(selLocal, selVis)*100);
+        pb.innerHTML = '<b style="color:#FFE66D">'+selLocal+' '+pl+'%</b> <span style="color:#666">— Prob. por Ranking FIFA —</span> <b style="color:#FFE66D">'+(100-pl)+'% '+selVis+'</b><div style="color:#cbd5c0">'+textoRanking(selLocal)+'  vs  '+textoRanking(selVis)+'</div>';
+      } else {
+        pb.innerHTML = 'Elegí los 2 equipos para ver la probabilidad por Ranking FIFA';
+      }
+    }
+  }catch(e){}
+  renderGrid();
+};
+// Helper para prob de la seleccion normal (sin tocar local/vis del partido en curso)
+function probLocalSel(a,b){
+  try{
+    // Usar RANKING como en probLocal, pero con a/b
+    let ra = RANKING[a]||1700, rb = RANKING[b]||1700;
+    let diff = ra-rb;
+    let p = 0.5 + diff/800;
+    if(p<0.15) p=0.15; if(p>0.85) p=0.85;
+    return p;
+  }catch(e){ return 0.5; }
+}
+// --- 3. renderGrid ahora marca la seleccion de Normales, no el partido en curso ---
+let _renderGridOrig = renderGrid;
+renderGrid = function(){
+  // Guardar local/vis del partido en curso, poner selLocal/selVis en su lugar para que el render original los use
+  let tmpL = local, tmpV = vis;
+  local = selLocal; vis = selVis;
+  try{ _renderGridOrig(); }catch(e){}
+  local = tmpL; vis = tmpV;
+  // Asegurar que el VS de abajo muestre la seleccion de Normales, no la del partido en curso
+  try{
+    document.getElementById('vsLocal').textContent = selLocal || '¿Local?';
+    document.getElementById('vsVisitante').textContent = selVis || '¿Visitante?';
+    document.getElementById('vsLocalFlag').innerHTML = selLocal ? escudo(selLocal) : '';
+    document.getElementById('vsVisitanteFlag').innerHTML = selVis ? escudo(selVis) : '';
+    document.getElementById('btnSim').disabled = !(selLocal && selVis);
+  }catch(e){}
+};
+// --- 4. setCategoria ahora limpia solo la seleccion de Normales ---
+let _setCategoriaOrig = setCategoria;
+setCategoria = function(c){
+  selLocal = null; selVis = null;
+  // No tocar local/vis del partido en curso
+  try{
+    document.getElementById('vsLocal').textContent='¿Local?';
+    document.getElementById('vsVisitante').textContent='¿Visitante?';
+    document.getElementById('vsLocalFlag').innerHTML='';
+    document.getElementById('vsVisitanteFlag').innerHTML='';
+    document.getElementById('btnSim').disabled=true;
+    let pb2=document.getElementById('probBox'); if(pb2) pb2.innerHTML='';
+  }catch(e){}
+  // Llamar al original pero evitando que borre local/vis del partido: guardamos y restauramos
+  let tmpL = local, tmpV = vis;
+  categoria = c;
+  // Replicar lo del original sin tocar local/vis
+  try{ renderGrid(); }catch(e){}
+  local = tmpL; vis = tmpV;
+};
+// --- 5. empezarNormal: copiar la seleccion de Normales al partido en curso, sin borrarla ---
+let _empezarNormalV69 = empezarNormal;
+empezarNormal = function(){
+  if(!selLocal || !selVis) return;
+  // Copiar, no mover: selLocal/selVis quedan guardados para cuando vuelvas a Normales
+  local = selLocal; vis = selVis;
+  esHistorico = false; volverAHistoricos = false; M.volverAMundial = false;
+  _empezarNormalV69();
+};
+// --- 6. jugarHistorico / jugarMundial: NO tocar la seleccion de Normales ---
+let _jugarHistoricoV69 = jugarHistorico;
+jugarHistorico = function(a,b){
+  // Guardar la seleccion de Normales y restaurarla despues (por si algo la toca)
+  let sL = selLocal, sV = selVis;
+  _jugarHistoricoV69(a,b);
+  selLocal = sL; selVis = sV;
+};
+let _jugarMundialV69 = null;
+try{ _jugarMundialV69 = jugarMundial; }catch(e){}
+if(_jugarMundialV69){
+  jugarMundial = function(etapa,i){
+    let sL = selLocal, sV = selVis;
+    _jugarMundialV69(etapa,i);
+    selLocal = sL; selVis = sV;
+  };
+}
+// --- 7. irSeleccion y volver a Normales: mostrar la seleccion de Normales, no la del partido ---
+let _irSeleccionOrig = irSeleccion;
+irSeleccion = function(){
+  M.enPartidoMundial = false;
+  mostrar('sel');
+  renderGrid();
+};
+let _volverAtrasV69 = volverAtras;
+volverAtras = function(){
+  let cur = pantallaActual();
+  _volverAtrasV69();
+  // Si volvimos a sel, asegurar que se vea la seleccion de Normales
+  if(pantallaActual()==='sel'){
+    try{ renderGrid(); }catch(e){}
+  }
+};
+// --- 8. Cuando se vuelve de un partido Historico/Mundial a Historicos/Mundial, no tocar Normales ---
+// Ya esta cubierto por 6, pero asegurar que al ir a Historicos no se borre sel
+let _irHistoricosOrig = null;
+try{ _irHistoricosOrig = irHistoricos; }catch(e){}
+if(_irHistoricosOrig){
+  irHistoricos = function(){
+    let sL = selLocal, sV = selVis;
+    _irHistoricosOrig();
+    selLocal = sL; selVis = sV;
+  };
+}
+
+
+
+// ===== V70 FIX: volverAtras debe decidir a donde ir ANTES de borrar partidoPendiente =====
+volverAtras = function(){
+  let cur = pantallaActual();
+  // Guardar destino antes de borrar
+  let destino = null;
+  let eraPre = (cur==='armar' && modoArmar==='pre' && partidoPendiente);
+  let eraPartido = (cur==='partido');
+  if(eraPre){
+    if(typeof esHistorico!=='undefined' && esHistorico || volverAHistoricos) destino='historicos';
+    else if(M && (M.volverAMundial || M.enPartidoMundial)) destino='mundial';
+    else destino='sel';
+  } else if(eraPartido){
+    if(typeof esHistorico!=='undefined' && esHistorico || volverAHistoricos) destino='historicos';
+    else if(M && (M.volverAMundial || M.enPartidoMundial)) destino='mundial';
+    else destino='sel';
+  }
+  // Ahora si, frenar y limpiar
+  try{ clearInterval(timer); }catch(e){}
+  timer = null;
+  if(cur==='partido') partidoTerminado = true;
+  armarPreListo = false;
+  partidoPendiente = null;
+  if(cur==='armar'){
+    if(modoArmar==='vivo'){
+      modoArmar='libre';
+      mostrar('partido');
+      if(!partidoTerminado && !timer){ clearInterval(timer); timer = setInterval(tick, 700); }
+      try{ renderBarraCansancio(); }catch(e){}
+      return;
+    }
+    if(eraPre){
+      modoArmar='libre';
+      if(destino==='historicos'){ mostrar('historicos'); try{renderHistoricos();}catch(e){} return; }
+      if(destino==='mundial'){ mostrar('mundial'); try{renderBracket();}catch(e){} return; }
+      mostrar('sel'); try{renderGrid();}catch(e){} return;
+    }
+    mostrar('menu'); return;
+  }
+  if(cur==='partido'){
+    if(destino==='historicos'){ mostrar('historicos'); try{renderHistoricos();}catch(e){} return; }
+    if(destino==='mundial'){ mostrar('mundial'); try{renderBracket();}catch(e){} return; }
+    mostrar('sel'); try{renderGrid();}catch(e){} return;
+  }
+  if(cur==='sel' || cur==='mundial' || cur==='historicos' || cur==='album' || cur==='logros' || cur==='misclubes'){
+    mostrar('menu'); return;
+  }
+  mostrar('menu');
+};
+volverDeArmar = function(){ volverAtras(); };
+volverPartido = function(){ volverAtras(); };
 
 </script>
 </body></html>
