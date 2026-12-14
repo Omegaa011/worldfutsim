@@ -130,7 +130,7 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 </div>
 <div id="partido" class="card hidden"><div style="display:flex;justify-content:space-between;color:#cbd5c0;font-size:12px"><span>ESTADIO FUTSIM</span><span id="estado">EN VIVO</span></div>
 <div class="match"><div><div id="fLocal"></div><div style="font-weight:900;font-size:24px" id="nLocal"></div><div style="color:#cbd5c0;font-size:12px">LOCAL</div></div><div><div id="minuto" style="font-size:36px;font-weight:900;color:#FFE66D">0'</div><div class="score"><span id="gLocal">0</span> <span style="color:#FFE66D">-</span> <span id="gVis">0</span></div></div><div><div id="fVis"></div><div style="font-weight:900;font-size:24px" id="nVis"></div><div style="color:#cbd5c0;font-size:12px">VISITANTE</div></div></div>
-<div class="bar"><i id="barra"></i></div><div id="cansancioBar" style="display:flex;gap:8px;margin-top:8px;font-size:12px;font-weight:800"></div><div id="banner" style="background:#FFE66D;color:#111;border-radius:12px;padding:12px;text-align:center;font-weight:900" class="hidden"></div>
+<div class="bar"><i id="barra"></i></div><button class="btn2" onclick="abrirCambiosEnVivo()" style="background:#FFE66D;color:#111;width:100%;margin-top:8px;font-size:16px">🔄 CAMBIOS • Ver formación y cansancio</button><div id="cansancioBar" style="display:flex;gap:8px;margin-top:8px;font-size:12px;font-weight:800"></div><div id="banner" style="background:#FFE66D;color:#111;border-radius:12px;padding:12px;text-align:center;font-weight:900" class="hidden"></div>
 <div id="penalesBox" class="hidden" style="text-align:center;margin-top:12px"><h3>⚽ TANDA DE PENALES</h3><div style="display:flex;justify-content:center;gap:24px"><div><b id="penLocalNombre"></b><div class="pen" id="penLocal"></div></div><div><b id="penVisNombre"></b><div class="pen" id="penVis"></div></div></div><div id="penResultado" style="font-weight:900;margin-top:8px"></div><button class="btn2" id="btnPenal" onclick="tirarPenal()">⚽ Patear penal</button></div>
 <div class="row"><button class="btn2" onclick="rapido()">⚡ Simular rápido</button><button class="btn2" onclick="abrirCambiosEnVivo()" style="background:#FFE66D;color:#111">🔄 CAMBIOS</button><button class="btnGhost" onclick="nuevo()">↻ Nuevo partido</button><button class="btnGhost" onclick="volverPartido()">← Volver</button></div>
 <h3>Minuto a minuto <span id="cant" style="font-size:12px;background:#FFE66D;color:#111;padding:4px 10px;border-radius:999px">0 eventos</span></h3><div id="eventos"></div></div>
@@ -333,10 +333,10 @@ document.getElementById('btnJugar').addEventListener('click', function(){ irSele
 (function(){try{let local=0;try{local=parseInt(localStorage.getItem('futsim_mis_visitas')||'0')||0;local++;localStorage.setItem('futsim_mis_visitas',String(local))}catch(e){};let el=document.getElementById('visitasTotal');fetch('https://abacus.jasoncameron.dev/hit/futsim-world/visitas',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(el)el.textContent='Total: '+(d.value||'?')+'  •  Tus visitas: '+local}).catch(()=>{if(el)el.textContent='Total: sin conexión  •  Tus visitas: '+local})}catch(e){}})();
 
 // irArmar viejo -> ahora abre en modo libre si no hay partido pendiente
-let _irArmarOrig = irArmar;
+let _irArmarOrig = (typeof irArmar !== "undefined" ? irArmar : null);
 irArmar = function(){ modoArmar='libre'; _irArmarOrig(); };
 </script>
-<script defer src="/_vercel/insights/script.js">
+<script defer src="/_vercel/insights/script.js"></script><script>
 /* ===== ARMAR EQUIPO - Formacion y cambios ===== */
 let ARMAR = {equipo:null, formacion:'4-4-2', titulares:[], suplentes:[], selTit:null, selSup:null, jugadores:[]};
 const FORMACIONES = {'4-4-2':{DEF:4,MED:4,DEL:2},'4-3-3':{DEF:4,MED:3,DEL:3},'3-5-2':{DEF:3,MED:5,DEL:2},'5-3-2':{DEF:5,MED:3,DEL:2},'4-2-3-1':{DEF:4,MED:5,DEL:1}};
