@@ -88,10 +88,10 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 <div><h3 style="margin:6px 0">Titulares (11)</h3><div id="armarTitulares"></div></div>
 <div><h3 style="margin:6px 0">Suplentes (7)</h3><div id="armarSuplentes"></div><p style="color:#cbd5c0;font-size:13px">Toca un titular y despues un suplente para cambiarlos.</p><button class="btn2" onclick="hacerCambioArmar()" style="width:100%">HACER CAMBIO</button><p id="armarMsg" style="font-size:14px;min-height:20px"></p></div>
 </div>
-<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="btnArmarAccion" onclick="accionArmarPrincipal()">EMPEZAR PARTIDO</button><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">Volver</button></div>
+<div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="btnArmarAccion" onclick="accionArmarPrincipal()">EMPEZAR PARTIDO</button></div>
 <p style="color:#9ab0a0;font-size:13px">El partido ya esta elegido: no tenes que volver a elegir rival. Si pones a los mejores, tu equipo es mas fuerte.</p>
 </div>
-<div id="sel" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">Elegí los equipos</h2><p style="color:#cbd5c0">Tocá uno para LOCAL, otro para VISITANTE.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabSel" onclick="setCategoria('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabClubes" onclick="setCategoria('clubes')">🛡️ Clubes</button></div><div class="grid" id="grid"></div><div class="vs"><div><div id="vsLocalFlag"></div><div style="font-weight:900;font-size:20px" id="vsLocal">¿Local?</div></div><div style="font-size:26px;font-weight:900">VS</div><div><div id="vsVisitanteFlag"></div><div style="font-weight:900;font-size:20px" id="vsVisitante">¿Visitante?</div></div></div><div id="probBox" style="text-align:center;color:#cbd5c0;font-size:13px;margin-top:10px"></div><div class="row"><button class="btn" id="btnSim" onclick="empezarNormal()" disabled>⚽ SIMULAR PARTIDO</button><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">← Volver</button></div></div>
+<div id="sel" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">Elegí los equipos</h2><p style="color:#cbd5c0">Tocá uno para LOCAL, otro para VISITANTE.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabSel" onclick="setCategoria('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabClubes" onclick="setCategoria('clubes')">🛡️ Clubes</button></div><div class="grid" id="grid"></div><div class="vs"><div><div id="vsLocalFlag"></div><div style="font-weight:900;font-size:20px" id="vsLocal">¿Local?</div></div><div style="font-size:26px;font-weight:900">VS</div><div><div id="vsVisitanteFlag"></div><div style="font-weight:900;font-size:20px" id="vsVisitante">¿Visitante?</div></div></div><div id="probBox" style="text-align:center;color:#cbd5c0;font-size:13px;margin-top:10px"></div><div class="row"><button class="btn" id="btnSim" onclick="empezarNormal()" disabled>⚽ SIMULAR PARTIDO</button></div></div>
 
 <div id="mundial" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">🏆 MUNDIAL WorldFutSim</h2><p style="color:#cbd5c0">Armá tu Mundial como quieras: elegí desde dónde empieza y si querés elegir los países o sortearlos.</p>
 <div id="cfg" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px">
@@ -108,23 +108,21 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 <button class="btnGhost" id="btnModo-elegir" onclick="setModo('elegir')">✋ Yo elijo</button>
 </div>
 <div id="cfgElegir" style="margin-top:14px"></div>
-<div class="row"><button class="btn2" id="btnEmpezarMundial" onclick="empezarMundial()">🎲 SORTear Y EMPEZAR</button><button class="btnGhost" onclick="volverAtras()">← Volver</button></div>
+<div class="row"><button class="btn2" id="btnEmpezarMundial" onclick="empezarMundial()">🎲 SORTear Y EMPEZAR</button></div>
 </div>
 <div id="bracket" style="margin-top:16px"></div>
 <div id="festejo" class="hidden" style="text-align:center;background:linear-gradient(180deg,#FFE66D,#FFAA00);color:#111;border-radius:18px;padding:24px;margin-top:16px;position:relative;overflow:hidden"><div id="lluvia" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><div style="font-size:64px">🏆</div><h2 style="margin:4px 0">¡CAMPEÓN DEL MUNDO!</h2><div id="campeonFlag" style="display:flex;justify-content:center"></div><div id="campeonNombre" style="font-size:34px;font-weight:900;margin:8px 0"></div><p id="campeonFrase" style="font-size:17px;font-weight:700;margin:0 0 12px">¡Se levanta la copa! ¡El estadio entero canta su nombre!</p><div class="row"><button class="btn" onclick="levantarCopa()" id="btnCopa" style="background:#111">🏆 ¡LEVANTAR LA COPA!</button><button class="btn" onclick="nuevoMundial()" style="background:#111">🔄 OTRO MUNDIAL</button><button class="btnGhost" onclick="irMenu()" style="color:#111;border-color:#111">← Menú</button></div><div id="copaMsg" style="font-weight:900;margin-top:10px;font-size:18px"></div></div>
 </div>
-<div id="album" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">📒 ÁLBUM DE FIGURITAS</h2><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btnGhost" onclick="volverAtras()">← Volver</button></div><div id="albumProgreso" style="font-weight:900;color:#FFE66D;margin:8px 0"></div><div id="albumGrid"></div></div>
-<div id="logros" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">🏅 LOGROS</h2><p style="color:#cbd5c0">Se desbloquean solos cuando jugás. Quedan guardados.</p><div id="logrosGrid"></div><div class="row"><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">← Volver</button></div></div>
-<div id="historicos" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">⚽ Partidos Historicos</h2><p style="color:#cbd5c0">Reviví los clásicos de la historia. El resultado lo decidís vos jugando, con el Ranking FIFA.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabHistSel" onclick="setHistCat('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabHistClubes" onclick="setHistCat('clubes')">🛡️ Clubes</button></div><div id="historicosGrid"></div><div class="row"><button class="btnGhost" id="btnArmarVolver" onclick="volverDeArmar()">← Volver</button></div></div>
+<div id="album" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">📒 ÁLBUM DE FIGURITAS</h2><div class="row" style="justify-content:flex-start;margin-top:8px"></div><div id="albumProgreso" style="font-weight:900;color:#FFE66D;margin:8px 0"></div><div id="albumGrid"></div></div>
+<div id="logros" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">🏅 LOGROS</h2><p style="color:#cbd5c0">Se desbloquean solos cuando jugás. Quedan guardados.</p><div id="logrosGrid"></div><div class="row"></div></div>
+<div id="historicos" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">⚽ Partidos Historicos</h2><p style="color:#cbd5c0">Reviví los clásicos de la historia. El resultado lo decidís vos jugando, con el Ranking FIFA.</p><div class="row" style="justify-content:flex-start"><button class="btnGhost" id="tabHistSel" onclick="setHistCat('sel')">🇦🇷 Selecciones</button><button class="btnGhost" id="tabHistClubes" onclick="setHistCat('clubes')">🛡️ Clubes</button></div><div id="historicosGrid"></div><div class="row"></div></div>
 
-<div id="misclubes" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><div class="row" style="justify-content:flex-start"><button class="btnGhost" onclick="volverAtras()">← Volver</button></div><h2 style="margin:8px 0 0">🛡️ Tus clubes</h2><p style="color:#cbd5c0">Creá tu propio equipo. Elegí nombre, escudo, dónde juega y de qué tan fuerte es.</p>
+<div id="misclubes" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><div class="row" style="justify-content:flex-start"></div><h2 style="margin:8px 0 0">🛡️ Tus clubes</h2><p style="color:#cbd5c0">Creá tu propio equipo. Elegí nombre, escudo y dónde juega. Los jugadores se generan con nombres y valoraciones aleatorias y definen la Fuerza.</p>
 <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px">
 <b>1. Nombre</b><br><input id="mcNombre" placeholder="Ej: Los Pibes de Chingolo" maxlength="30" style="width:100%;padding:10px;border-radius:10px;border:none;margin:6px 0;font-size:16px;font-weight:800">
 <b>2. Escudo</b><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0"><label>Emoji <select id="mcEmoji" onchange="mcPreview()" style="padding:8px;border-radius:8px;font-size:18px"><option>⚽</option><option>🦁</option><option>🐯</option><option>🦅</option><option>🐺</option><option>🦈</option><option>👑</option><option>💎</option><option>🔥</option><option>⭐</option><option>🐲</option><option>🚀</option></select></label><label>Color <select id="mcColor" onchange="mcPreview()" style="padding:8px;border-radius:8px"><option value="#22C55E">Verde</option><option value="#EF4444">Rojo</option><option value="#3B82F6">Azul</option><option value="#FACC15">Amarillo</option><option value="#A855F7">Violeta</option><option value="#F97316">Naranja</option><option value="#06B6D4">Celeste</option><option value="#111111">Negro</option><option value="#EC4899">Rosa</option></select></label><div id="mcPreview" style="width:70px;height:70px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;background:#22C55E;border:3px solid #fff">⚽</div></div>
 <b>3. ¿Dónde juega?</b><div style="margin:6px 0;display:flex;gap:8px;flex-wrap:wrap"><label style="background:rgba(255,255,255,.1);padding:8px 12px;border-radius:999px"><input type="radio" name="mcDonde" value="sel" checked onchange="mcActualizar()"> 🇦🇷 Solo Selecciones</label><label style="background:rgba(255,255,255,.1);padding:8px 12px;border-radius:999px"><input type="radio" name="mcDonde" value="clubes" onchange="mcActualizar()"> 🛡️ Solo Clubes</label><label style="background:rgba(255,255,255,.1);padding:8px 12px;border-radius:999px"><input type="radio" name="mcDonde" value="ambos" onchange="mcActualizar()"> 🔀 Los 2</label></div>
-<div id="mcFuerzaSel" style="margin-top:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px"><b>4. ¿Qué tan fuerte es vs Selecciones?</b><div style="margin:6px 0;display:flex;gap:8px;flex-wrap:wrap"><label><input type="radio" name="mcSelTipo" value="igual" checked onchange="mcActualizar()"> Igual que esta selección</label><label><input type="radio" name="mcSelTipo" value="entre" onchange="mcActualizar()"> Entre medio de estas 2</label></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="mcSelA" onchange="mcActualizar()" style="padding:8px;border-radius:8px"></select><span id="mcSelBWrap" style="display:none;align-items:center;gap:8px">y <select id="mcSelB" onchange="mcActualizar()" style="padding:8px;border-radius:8px"></select></span></div><div id="mcSelPts" style="color:#FFE66D;font-weight:900;margin-top:6px"></div></div>
-<div id="mcFuerzaClub" style="margin-top:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px;display:none"><b>4b. ¿Qué tan fuerte es vs Clubes?</b><div style="margin:6px 0;display:flex;gap:8px;flex-wrap:wrap"><label><input type="radio" name="mcClubTipo" value="igual" checked onchange="mcActualizar()"> Igual que este club</label><label><input type="radio" name="mcClubTipo" value="entre" onchange="mcActualizar()"> Entre medio de estos 2</label></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><select id="mcClubA" onchange="mcActualizar()" style="padding:8px;border-radius:8px"></select><span id="mcClubBWrap" style="display:none;align-items:center;gap:8px">y <select id="mcClubB" onchange="mcActualizar()" style="padding:8px;border-radius:8px"></select></span></div><div id="mcClubPts" style="color:#FFE66D;font-weight:900;margin-top:6px"></div></div>
-<button class="btn" onclick="crearEquipo()" style="margin-top:14px;width:100%">✅ Crear mi equipo</button><div id="mcMsg" style="font-weight:900;margin-top:8px;color:#FFE66D"></div>
+<div style="margin-top:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:12px"><b>4. Jugadores y Fuerza</b><p style="color:#cbd5c0;margin:6px 0 0">Al crear el club, se generan <b style="color:#FFE66D">18 jugadores con nombres inventados y valoraciones aleatorias</b>. Te puede tocar un equipo <b>MUY MALO, MALO, MEDIOCRE, BUENO, MUY BUENO, EXCELENTE o DE LOS MEJORES</b>.<br>La <b style="color:#FFE66D">Fuerza</b> la definen los jugadores, no se elige. Se calcula con la media de los 11 mejores.</p></div><button class="btn" onclick="crearEquipo()" style="margin-top:14px;width:100%">✅ Crear mi equipo</button><div id="mcMsg" style="font-weight:900;margin-top:8px;color:#FFE66D"></div>
 </div>
 <h3 style="margin-top:18px">Tus equipos creados</h3><div id="mcLista"></div>
 </div>
@@ -220,10 +218,40 @@ function irMisClubes(){mostrar('misclubes');mcInitSelects();mcActualizar();rende
 function mcInitSelects(){let sels=Object.keys(FLAGS);let clubes=['Boka Jrs','Rivar Plata','Independriete','Raceng Clube','San Lorense','Estudentes de la Plate','Verez Sarfeld','Rosorio Centrial'];let sa=document.getElementById('mcSelA'),sb=document.getElementById('mcSelB');if(sa&&!sa.options.length){sa.innerHTML=sels.map(s=>'<option>'+s+'</option>').join('');sb.innerHTML=sels.map(s=>'<option>'+s+'</option>').join('');if(sb.options.length>1)sb.selectedIndex=1}let ca=document.getElementById('mcClubA'),cb=document.getElementById('mcClubB');if(ca&&!ca.options.length){ca.innerHTML=clubes.map(s=>'<option>'+s+'</option>').join('');cb.innerHTML=clubes.map(s=>'<option>'+s+'</option>').join('');if(cb.options.length>1)cb.selectedIndex=1}}
 function mcDonde(){let r=document.querySelector('input[name="mcDonde"]:checked');return r?r.value:'sel'}
 function mcTipo(name){let r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'igual'}
-function mcActualizar(){let donde=mcDonde();let fs=document.getElementById('mcFuerzaSel'),fc=document.getElementById('mcFuerzaClub');if(fs)fs.style.display=(donde==='sel'||donde==='ambos')?'block':'none';if(fc)fc.style.display=(donde==='clubes'||donde==='ambos')?'block':'none';let tipoSel=mcTipo('mcSelTipo');let bw=document.getElementById('mcSelBWrap');if(bw)bw.style.display=tipoSel==='entre'?'flex':'none';let tipoClub=mcTipo('mcClubTipo');let cw=document.getElementById('mcClubBWrap');if(cw)cw.style.display=tipoClub==='entre'?'flex':'none';let sa=document.getElementById('mcSelA'),sb=document.getElementById('mcSelB');if(sa){let pts=tipoSel==='entre'?((RANKING[sa.value]||1700)+(RANKING[sb.value]||1700))/2:(RANKING[sa.value]||1700);let el=document.getElementById('mcSelPts');if(el)el.textContent=tipoSel==='entre'?('Entre '+sa.value+' ('+Math.round(RANKING[sa.value]||1700)+') y '+sb.value+' ('+Math.round(RANKING[sb.value]||1700)+') = '+Math.round(pts)+' pts'):(sa.value+' = '+Math.round(pts)+' pts')}let ca=document.getElementById('mcClubA'),cb=document.getElementById('mcClubB');if(ca){let pts=tipoClub==='entre'?((RANKING[ca.value]||1700)+(RANKING[cb.value]||1700))/2:(RANKING[ca.value]||1700);let el=document.getElementById('mcClubPts');if(el)el.textContent=tipoClub==='entre'?('Entre '+ca.value+' ('+Math.round(RANKING[ca.value]||1700)+') y '+cb.value+' ('+Math.round(RANKING[cb.value]||1700)+') = '+Math.round(pts)+' pts'):(ca.value+' = '+Math.round(pts)+' pts')}mcPreview()}
+function mcActualizar(){ mcPreview(); }
 function mcPreview(){let e=document.getElementById('mcEmoji'),c=document.getElementById('mcColor'),p=document.getElementById('mcPreview');if(p&&e&&c){p.textContent=e.value;p.style.background=c.value}}
-function crearEquipo(){let nombre=(document.getElementById('mcNombre').value||'').trim().replace(/['"]/g,'');let msg=document.getElementById('mcMsg');if(!nombre){msg.textContent='⚠️ Poné un nombre';return}if(FLAGS[nombre]||CLUBES[nombre]){msg.textContent='⚠️ Ese nombre ya existe, elegí otro';return}let equipos=getMisEquipos();if(equipos.find(e=>e.nombre===nombre)){msg.textContent='⚠️ Ya tenés un equipo con ese nombre';return}let donde=mcDonde();let tipoSel=mcTipo('mcSelTipo'),tipoClub=mcTipo('mcClubTipo');let selA=document.getElementById('mcSelA').value,selB=document.getElementById('mcSelB').value,clubA=document.getElementById('mcClubA').value,clubB=document.getElementById('mcClubB').value;let ptsSel=tipoSel==='entre'?Math.round(((RANKING[selA]||1700)+(RANKING[selB]||1700))/2):Math.round(RANKING[selA]||1700);let ptsClub=tipoClub==='entre'?Math.round(((RANKING[clubA]||1700)+(RANKING[clubB]||1700))/2):Math.round(RANKING[clubA]||1700);let eq={nombre,emoji:document.getElementById('mcEmoji').value,color:document.getElementById('mcColor').value,donde,fuerzaSelTipo:tipoSel,fuerzaSelA:selA,fuerzaSelB:tipoSel==='entre'?selB:null,fuerzaSelPts:ptsSel,fuerzaClubTipo:tipoClub,fuerzaClubA:clubA,fuerzaClubB:tipoClub==='entre'?clubB:null,fuerzaClubPts:ptsClub};equipos.push(eq);try{localStorage.setItem('futsim_mis_equipos',JSON.stringify(equipos))}catch(e){}document.getElementById('mcNombre').value='';msg.textContent='✅ ¡Creado '+nombre+'! Ya aparece en JUGAR';renderMisClubes()}
-function renderMisClubes(){let el=document.getElementById('mcLista');if(!el)return;let equipos=getMisEquipos();if(!equipos.length){el.innerHTML='<p style="color:#cbd5c0">Todavía no creaste ningún equipo. ¡Creá el primero arriba!</p>';return}el.innerHTML=equipos.map((e,i)=>{let dondeTxt=e.donde==='sel'?'🇦🇷 Solo Selecciones':e.donde==='clubes'?'🛡️ Solo Clubes':'🔀 Los 2 (Selecciones y Clubes)';let fuerzaTxt=e.donde==='sel'?(e.fuerzaSelTipo==='entre'?'Entre '+e.fuerzaSelA+' y '+e.fuerzaSelB+' = '+e.fuerzaSelPts+' pts':'Igual que '+e.fuerzaSelA+' = '+e.fuerzaSelPts+' pts'):e.donde==='clubes'?(e.fuerzaClubTipo==='entre'?'Entre '+e.fuerzaClubA+' y '+e.fuerzaClubB+' = '+e.fuerzaClubPts+' pts':'Igual que '+e.fuerzaClubA+' = '+e.fuerzaClubPts+' pts'):('Vs Selecciones: '+(e.fuerzaSelTipo==='entre'?'Entre '+e.fuerzaSelA+' y '+e.fuerzaSelB+' = '+e.fuerzaSelPts+' pts':'Igual que '+e.fuerzaSelA+' = '+e.fuerzaSelPts+' pts')+'<br>Vs Clubes: '+(e.fuerzaClubTipo==='entre'?'Entre '+e.fuerzaClubA+' y '+e.fuerzaClubB+' = '+e.fuerzaClubPts+' pts':'Igual que '+e.fuerzaClubA+' = '+e.fuerzaClubPts+' pts'));return '<div style="margin:12px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:'+e.color+';border:3px solid #fff">'+e.emoji+'</div><div style="flex:1;min-width:200px"><b style="font-size:18px">'+e.nombre+'</b><div style="color:#FFE66D;font-size:13px;font-weight:800">'+dondeTxt+'</div><div style="color:#cbd5c0;font-size:13px">'+fuerzaTxt+'</div></div><button class="btn2" onclick="usarEquipo(\''+e.nombre.replace(/'/g,"")+'\')">⚽ Jugar</button><button class="btnGhost" onclick="eliminarEquipo('+i+')">🗑️ Borrar</button></div>'}).join('')}
+function crearEquipo(){
+  let nombre=(document.getElementById('mcNombre').value||'').trim().replace(/['"]/g,'');
+  let msg=document.getElementById('mcMsg');
+  if(!nombre){msg.textContent='⚠️ Poné un nombre';return}
+  if(FLAGS[nombre]||CLUBES[nombre]){msg.textContent='⚠️ Ese nombre ya existe, elegí otro';return}
+  let equipos=getMisEquipos();
+  if(equipos.find(e=>e.nombre===nombre)){msg.textContent='⚠️ Ya tenés un equipo con ese nombre';return}
+  let donde=mcDonde();
+  // Generar plantilla aleatoria: nombres inventados + valoraciones aleatorias, la fuerza la definen los jugadores
+  let plantilla = generarPlantillaAleatoria(nombre);
+  let eq={nombre,emoji:document.getElementById('mcEmoji').value,color:document.getElementById('mcColor').value,donde,jugadores:plantilla.jugadores,fuerza:plantilla.fuerza,fuerzaSelPts:plantilla.fuerza,fuerzaClubPts:plantilla.fuerza,media11:plantilla.media11,mediaTotal:plantilla.mediaTotal,etiqueta:plantilla.etiqueta};
+  equipos.push(eq);
+  try{localStorage.setItem('futsim_mis_equipos',JSON.stringify(equipos))}catch(e){}
+  document.getElementById('mcNombre').value='';
+  msg.innerHTML='✅ ¡Creado '+nombre+'! Te tocó un equipo <b>'+plantilla.etiqueta+'</b> • Fuerza '+plantilla.fuerza+' • Media 11: '+plantilla.media11+'<br>Ya aparece en JUGAR. Mirá sus jugadores abajo.';
+  renderMisClubes();
+}
+function renderMisClubes(){
+  let el=document.getElementById('mcLista'); if(!el) return;
+  let equipos=getMisEquipos();
+  if(!equipos.length){el.innerHTML='<p style="color:#cbd5c0">Todavía no creaste ningún equipo. ¡Creá el primero arriba!</p>'; return}
+  el.innerHTML=equipos.map((e,i)=>{
+    let dondeTxt=e.donde==='sel'?'🇦🇷 Solo Selecciones':e.donde==='clubes'?'🛡️ Solo Clubes':'🔀 Los 2 (Selecciones y Clubes)';
+    let fuerzaTxt = e.jugadores && e.jugadores.length ? ('Fuerza '+Math.round(e.fuerzaSelPts||e.fuerza)+' • '+ (e.etiqueta||'') + ' • Media 11: '+(e.media11||'')) : ('Fuerza '+(e.fuerzaSelPts||''));
+    let jugadoresHtml = '';
+    if(e.jugadores && e.jugadores.length){
+      jugadoresHtml = '<div style="margin-top:10px;background:rgba(0,0,0,.2);border-radius:10px;padding:10px"><b>👥 Jugadores ('+e.jugadores.length+')</b><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;font-size:13px">' + e.jugadores.map(j=>'<span>'+j.pos+' • '+j.nombre+' • <b style="color:#FFE66D">'+j.rating+'</b></span>').join('') + '</div></div>';
+    }
+    return '<div style="margin:12px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><div style="width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:'+e.color+';border:2px solid #fff">'+e.emoji+'</div><div><b style="font-size:18px">'+e.nombre+'</b><div style="color:#cbd5c0;font-size:13px">'+dondeTxt+'</div><div style="color:#FFE66D;font-weight:900">'+fuerzaTxt+'</div></div><button class="btnGhost" onclick="borrarMiEquipo('+i+')" style="margin-left:auto">🗑️ Borrar</button></div>'+jugadoresHtml+'</div>';
+  }).join('');
+}
+function borrarMiEquipo(i){ let eq=getMisEquipos(); eq.splice(i,1); try{localStorage.setItem('futsim_mis_equipos',JSON.stringify(eq))}catch(e){} renderMisClubes(); }
 function usarEquipo(nombre){let e=getMiEquipo(nombre);if(!e)return;categoria=e.donde==='clubes'?'clubes':'sel';local=nombre;vis=null;mostrar('sel');renderGrid();document.getElementById('vsLocal').textContent=local;document.getElementById('vsVisitante').textContent='¿Visitante?';document.getElementById('vsLocalFlag').innerHTML=escudo(local);document.getElementById('vsVisitanteFlag').innerHTML='';document.getElementById('btnSim').disabled=true}
 function eliminarEquipo(i){let equipos=getMisEquipos();equipos.splice(i,1);try{localStorage.setItem('futsim_mis_equipos',JSON.stringify(equipos))}catch(e){}renderMisClubes();renderGrid()}
 const TIERS=['BRONCE','PLATA','ORO','DIAMANTE'];
@@ -239,7 +267,7 @@ function darFiguritas(a,b){let alb=getAlbum();let res=[];[a,b].forEach(eq=>{if(!
 function renderAlbum(){let a=getAlbum();let sels=Object.keys(FLAGS);let tot=albumTotal(),con=albumConseguido(a);document.getElementById('albumProgreso').textContent='Conseguidas: '+con+' / '+tot+'  •  Se consiguen jugando partidos del Mundial  •  🥉→🥈→🥇→💎';document.getElementById('albumGrid').innerHTML=sels.map(s=>{let cSel=0;TIERS.forEach(tier=>{for(let n=1;n<=6;n++)if(a[s+'#'+tier+'#'+n])cSel++});let filas=TIERS.map(tier=>{let cTier=0;for(let n=1;n<=6;n++)if(a[s+'#'+tier+'#'+n])cTier++;let completo=cTier===6;return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:13px;color:${TIER_COLOR[tier]}">${TIER_LABEL[tier]}</b><b style="font-size:12px;color:${completo?'#22C55E':'#FFE66D'}">${cTier} / 6 ${completo?'✅ ¡Línea completa!':''}</b></div><div class="grid" style="grid-template-columns:repeat(6,1fr);gap:8px;margin-top:6px">${[1,2,3,4,5,6].map(n=>{let ok=!!a[s+'#'+tier+'#'+n];return `<div style="text-align:center;background:${ok?TIER_COLOR[tier]:'rgba(255,255,255,.08)'};color:${ok?'#111':'#fff'};border:2px solid ${ok?TIER_COLOR[tier]:'rgba(255,255,255,.2)'};border-radius:12px;padding:8px 4px"><div class="figFlag">${FLAGS[s]}</div><b style="font-size:14px">${tier.slice(0,1)} #${n}</b><div style="font-size:11px">${ok?'✅ Conseguida':'Disponible'}</div></div>`}).join('')}</div></div>`}).join('');return `<div style="margin:16px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px"><div style="display:flex;align-items:center;gap:12px"><div class="miniFlag">${FLAGS[s]}</div><div><b style="font-size:18px">${s}</b><div style="color:#FFE66D;font-size:12px;font-weight:800">${cSel} / 24 conseguidas</div></div></div>${filas}</div>`}).join('')}
 function renderLogros(){let m=getCont('futsim_mundiales'),n=getCont('futsim_normales'),c=getCont('futsim_clubes');let alb=getAlbum(),albCon=albumConseguido(alb),albTot=albumTotal();let items=[['🏆','Ganar 5 mundiales',m,5],['⚽','Juega 5 partidos normales',n,5],['🛡️','Juega 5 partidos de clubes',c,5],['📒','Completar el álbum',albCon,albTot]];document.getElementById('logrosGrid').innerHTML=items.map(x=>{let ok=x[2]>=x[3];let pct=Math.min(100,Math.round(x[2]/x[3]*100));return `<div style="margin:12px 0;background:rgba(255,255,255,.06);border:2px solid ${ok?'#FFE66D':'rgba(255,255,255,.15)'};border-radius:14px;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:18px">${x[0]} ${x[1]}</b><b style="color:${ok?'#22C55E':'#FFE66D'}">${ok?'✅ ¡Desbloqueado!':x[2]+' / '+x[3]}</b></div><div style="background:rgba(255,255,255,.15);height:12px;border-radius:999px;margin-top:10px;overflow:hidden"><div style="width:${pct}%;height:100%;background:#FFE66D"></div></div></div>`}).join('')}
 const HISTORICOS_SEL=[['Argentina','España',2026],['Argentina','Inglaterra',2026],['Argentina','Francia',2022],['Argentina','Alemania',2014],['Argentina','Inglaterra',1986],['Brasil','Alemania',2014],['Brasil','Alemania',2002],['Brasil','Italia',1970],['Brasil','Suecia',1958]];
-function renderHistoricos(){let b1=document.getElementById('tabHistSel'),b2=document.getElementById('tabHistClubes');if(b1){b1.style.background=histCat==='sel'?'#FFE66D':'transparent';b1.style.color=histCat==='sel'?'#111':'#fff';b1.style.fontWeight='900'}if(b2){b2.style.background=histCat==='clubes'?'#FFE66D':'transparent';b2.style.color=histCat==='clubes'?'#111':'#fff';b2.style.fontWeight='900'}if(histCat==='clubes'){document.getElementById('historicosGrid').innerHTML='<p style="color:#cbd5c0">Por ahora no hay partidos históricos de clubes. ¡Pronto!</p>';return}document.getElementById('historicosGrid').innerHTML=HISTORICOS_SEL.map(h=>`<div style="margin:12px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;align-items:center;gap:12px;min-width:200px"><div class="histFlag">${escudo(h[0])}</div><b>${h[0]}</b></div><span style="font-weight:900;color:#FFE66D">VS</span><div style="display:flex;align-items:center;gap:12px;min-width:200px"><div class="histFlag">${escudo(h[1])}</div><b>${h[1]}</b></div><span style="background:#FFE66D;color:#111;padding:4px 10px;border-radius:999px;font-weight:900;font-size:13px;flex:none">${h[2]}</span><button class="btn2" style="margin-left:auto" onclick="jugarHistorico('${h[0]}','${h[1]}')">⚽ Jugar este partido</button></div>`).join('')}
+function renderHistoricos(){let b1=document.getElementById('tabHistSel'),b2=document.getElementById('tabHistClubes');if(b1){b1.style.background=histCat==='sel'?'#FFE66D':'transparent';b1.style.color=histCat==='sel'?'#111':'#fff';b1.style.fontWeight='900'}if(b2){b2.style.background=histCat==='clubes'?'#FFE66D':'transparent';b2.style.color=histCat==='clubes'?'#111':'#fff';b2.style.fontWeight='900'}if(histCat==='clubes'){document.getElementById('historicosGrid').innerHTML='<p style="color:#cbd5c0">Por ahora no hay partidos históricos de clubes. ¡Pronto!</p>';return}document.getElementById('historicosGrid').innerHTML=HISTORICOS_SEL.map(h=>`<div style="margin:12px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between"><div style="display:flex;align-items:center;gap:12px;min-width:200px"><div class="histFlag">${escudo(h[0])}</div><b>${h[0]}</b></div><span style="font-weight:900;color:#FFE66D">VS</span><div style="display:flex;align-items:center;gap:12px;min-width:200px"><div class="histFlag">${escudo(h[1])}</div><b>${h[1]}</b></div><span style="background:#FFE66D;color:#111;padding:4px 10px;border-radius:999px;font-weight:900;font-size:13px;flex:none">${h[2]}</span><button class="btn2" style="margin-left:auto" onclick="jugarHistorico('${h[0]}','${h[1]}',${h[2]})">⚽ Jugar este partido</button></div>`).join('')}
 function jugarHistorico(a,b){local=a;vis=b;esHistorico=true;volverAHistoricos=true;M.volverAMundial=false;M.activo=false;empezar()}
 function empezarNormal(){esHistorico=false;volverAHistoricos=false;M.volverAMundial=false;empezar()}
 function irMundial(){mostrar('mundial');renderConfig();renderBracket()}
@@ -908,8 +936,8 @@ function abrirArmarPara(equipo, modo){
         + '<button class="btnGhost" id="btnArmarVis" onclick="cambiarEquipoArmarPre(\''+partidoPendiente.vis.replace(/'/g,"\\'")+'\')">✈️ '+partidoPendiente.vis+'</button>';
       setTimeout(()=>{
         let bL=document.getElementById('btnArmarLocal'), bV=document.getElementById('btnArmarVis');
-        if(bL && partidoPendiente){ bL.style.background = ARMAR.equipo===partidoPendiente.local ? '#FFE66D' : 'transparent'; bL.style.color = ARMAR.equipo===partidoPendiente.local ? '#111' : '#fff'; }
-        if(bV && partidoPendiente){ bV.style.background = ARMAR.equipo===partidoPendiente.vis ? '#FFE66D' : 'transparent'; bV.style.color = ARMAR.equipo===partidoPendiente.vis ? '#111' : '#fff'; }
+        if(bL){ bL.style.background = ARMAR.equipo===partidoPendiente.local ? '#FFE66D' : 'transparent'; bL.style.color = ARMAR.equipo===partidoPendiente.local ? '#111' : '#fff'; }
+        if(bV){ bV.style.background = ARMAR.equipo===partidoPendiente.vis ? '#FFE66D' : 'transparent'; bV.style.color = ARMAR.equipo===partidoPendiente.vis ? '#111' : '#fff'; }
       }, 30);
     } else selBox.innerHTML = '';
   }
@@ -1690,57 +1718,185 @@ if(_irHistoricosOrig){
 }
 
 
-
-// ===== V70 FIX: volverAtras debe decidir a donde ir ANTES de borrar partidoPendiente =====
-volverAtras = function(){
-  let cur = pantallaActual();
-  // Guardar destino antes de borrar
-  let destino = null;
-  let eraPre = (cur==='armar' && modoArmar==='pre' && partidoPendiente);
-  let eraPartido = (cur==='partido');
-  if(eraPre){
-    if(typeof esHistorico!=='undefined' && esHistorico || volverAHistoricos) destino='historicos';
-    else if(M && (M.volverAMundial || M.enPartidoMundial)) destino='mundial';
-    else destino='sel';
-  } else if(eraPartido){
-    if(typeof esHistorico!=='undefined' && esHistorico || volverAHistoricos) destino='historicos';
-    else if(M && (M.volverAMundial || M.enPartidoMundial)) destino='mundial';
-    else destino='sel';
+// ===== V72: CLUBES CON JUGADORES ALEATORIOS + FUERZA POR RANKING / HISTORICO =====
+// --- 1. Nombres inventados para clubes creados ---
+const NOMBRES_PILA = ['Mateo','Lucas','Thiago','Benja','Santino','Lautaro','Nico','Tomi','Facu','Santi','Gonza','Eze','Bruno','Dani','Alan','Rami','Ivo','Toto','Lolo','Milo','Enzo','Valen','Ciro','Teo','Bauti','Gael','Rulo','Pato','Chino','Flaco'];
+const APELLIDOS_RANDOM = ['González','Rodríguez','Martínez','Fernández','López','García','Pérez','Sánchez','Ramírez','Torres','Díaz','Castro','Morales','Herrera','Vargas','Jiménez','Ruiz','Mendoza','Aguirre','Pereyra','Silva','Rojas','Molina','Ortiz','Acosta','Luna','Farias','Quiroga','Sosa','Cabrera','Chingolo','Barrio','Cancha','Potrero','Gambeta','Pelota','Golazo','Crack','Pibe','Muro','Tanque'];
+function generarNombreInventado(rnd){
+  let n = NOMBRES_PILA[Math.floor(rnd()*NOMBRES_PILA.length)];
+  let a = APELLIDOS_RANDOM[Math.floor(rnd()*APELLIDOS_RANDOM.length)];
+  let inicial = n[0] + '.';
+  return inicial + ' ' + a;
+}
+function generarPlantillaAleatoria(nombreClub){
+  let seed = 0;
+  for(let i=0;i<nombreClub.length;i++) seed = (seed*31 + nombreClub.charCodeAt(i)) % 233280;
+  seed = (seed + Date.now()%1000 + Math.floor(Math.random()*10000)) % 233280;
+  if(seed===0) seed=12345;
+  let rnd = function(){ seed = (seed*9301+49297)%233280; return seed/233280; };
+  // Definir la calidad del equipo: puede salir muy malo, malo, mediocre, bueno, muy bueno o de los mejores
+  // Hacemos que lo mas comun sea mediocre/bueno, pero que los extremos sean posibles
+  let roll = rnd();
+  let mediaBase, etiqueta;
+  if(roll < 0.08){ mediaBase = 56 + rnd()*4; etiqueta = 'MUY MALO'; }
+  else if(roll < 0.20){ mediaBase = 61 + rnd()*4; etiqueta = 'MALO'; }
+  else if(roll < 0.45){ mediaBase = 66 + rnd()*4; etiqueta = 'MEDIOCRE'; }
+  else if(roll < 0.70){ mediaBase = 70 + rnd()*4; etiqueta = 'BUENO'; }
+  else if(roll < 0.88){ mediaBase = 74 + rnd()*4; etiqueta = 'MUY BUENO'; }
+  else if(roll < 0.97){ mediaBase = 78 + rnd()*3; etiqueta = 'EXCELENTE'; }
+  else { mediaBase = 81 + rnd()*4; etiqueta = 'DE LOS MEJORES'; }
+  let posList = [];
+  for(let i=0;i<2;i++) posList.push('ARQ');
+  for(let i=0;i<6;i++) posList.push('DEF');
+  for(let i=0;i<6;i++) posList.push('MED');
+  for(let i=0;i<4;i++) posList.push('DEL');
+  let jugadores = [];
+  for(let i=0;i<18;i++){
+    let pos = posList[i];
+    let varPos = pos==='ARQ' ? -1 : pos==='DEF' ? -1 : pos==='MED' ? 0 : 1;
+    let r = Math.round(mediaBase + varPos + (rnd()*10 - 5));
+    if(r<50) r=50; if(r>95) r=95;
+    jugadores.push({id:i, nombre: generarNombreInventado(rnd), pos: pos, rating: r, cansancio:0});
   }
-  // Ahora si, frenar y limpiar
-  try{ clearInterval(timer); }catch(e){}
-  timer = null;
-  if(cur==='partido') partidoTerminado = true;
-  armarPreListo = false;
-  partidoPendiente = null;
-  if(cur==='armar'){
-    if(modoArmar==='vivo'){
-      modoArmar='libre';
-      mostrar('partido');
-      if(!partidoTerminado && !timer){ clearInterval(timer); timer = setInterval(tick, 700); }
-      try{ renderBarraCansancio(); }catch(e){}
-      return;
-    }
-    if(eraPre){
-      modoArmar='libre';
-      if(destino==='historicos'){ mostrar('historicos'); try{renderHistoricos();}catch(e){} return; }
-      if(destino==='mundial'){ mostrar('mundial'); try{renderBracket();}catch(e){} return; }
-      mostrar('sel'); try{renderGrid();}catch(e){} return;
-    }
-    mostrar('menu'); return;
-  }
-  if(cur==='partido'){
-    if(destino==='historicos'){ mostrar('historicos'); try{renderHistoricos();}catch(e){} return; }
-    if(destino==='mundial'){ mostrar('mundial'); try{renderBracket();}catch(e){} return; }
-    mostrar('sel'); try{renderGrid();}catch(e){} return;
-  }
-  if(cur==='sel' || cur==='mundial' || cur==='historicos' || cur==='album' || cur==='logros' || cur==='misclubes'){
-    mostrar('menu'); return;
-  }
-  mostrar('menu');
+  // Fuerza = media de los 11 mejores * 10.5 + 1000 (misma formula que calcularFuerzaFormacion)
+  let ordenados = jugadores.slice().sort((a,b)=>b.rating-a.rating).slice(0,11);
+  let media11 = ordenados.reduce((a,b)=>a+b.rating,0)/11;
+  let mediaTotal = jugadores.reduce((a,b)=>a+b.rating,0)/jugadores.length;
+  let fuerza = Math.round(1000 + media11*10.5);
+  return {jugadores, fuerza, media11: Math.round(media11*10)/10, mediaTotal: Math.round(mediaTotal*10)/10, etiqueta};
+}
+// --- 2. Ranking historico por año (para que en Historicos la fuerza sea la de ese año) ---
+let ANIO_PARTIDO = 2026;
+const RANKING_HISTORICO = {
+  2026: {'España':2004,'Argentina':1966,'Francia':1950,'Inglaterra':1938,'Portugal':1801,'Brasil':1800,'Bélgica':1790,'Países Bajos':1774,'Colombia':1735,'Alemania':1730,'México':1723,'Italia':1717,'Croacia':1714,'Estados Unidos':1713,'Uruguay':1644,'Chile':1458},
+  2022: {'Argentina':1845,'Francia':1825,'Brasil':1835,'Inglaterra':1790,'España':1715,'Alemania':1655,'Portugal':1750,'Países Bajos':1740,'Croacia':1720,'Italia':1680,'Bélgica':1760,'Uruguay':1620,'México':1650,'Colombia':1680,'Chile':1520},
+  2014: {'Alemania':1805,'Argentina':1755,'Brasil':1725,'España':1685,'Francia':1700,'Inglaterra':1660,'Países Bajos':1720,'Italia':1690,'Portugal':1670,'Colombia':1700,'Bélgica':1680,'Uruguay':1630,'México':1640,'Chile':1600,'Estados Unidos':1620},
+  2002: {'Brasil':1825,'Alemania':1725,'Italia':1700,'España':1680,'Francia':1700,'Inglaterra':1690,'Argentina':1680,'Portugal':1660,'Países Bajos':1650,'México':1630,'Estados Unidos':1600,'Uruguay':1600},
+  1986: {'Argentina':1855,'Alemania':1755,'Inglaterra':1705,'Brasil':1750,'Francia':1725,'Italia':1690,'España':1650,'Portugal':1620,'Países Bajos':1630,'Uruguay':1620,'México':1650,'Colombia':1580,'Chile':1550},
+  1970: {'Brasil':1905,'Italia':1755,'Alemania':1725,'Inglaterra':1700,'Uruguay':1650,'España':1630,'Francia':1620,'Portugal':1610,'Argentina':1640,'México':1600,'Chile':1550,'Colombia':1520},
+  1958: {'Brasil':1855,'Suecia':1705,'Alemania':1680,'Francia':1680,'Inglaterra':1650,'Italia':1620,'Argentina':1600,'Uruguay':1620,'España':1580,'México':1550,'Portugal':1550}
 };
-volverDeArmar = function(){ volverAtras(); };
-volverPartido = function(){ volverAtras(); };
+function rankingPara(equipo, anio){
+  let a = anio || ANIO_PARTIDO || 2026;
+  let hist = RANKING_HISTORICO[a];
+  if(hist && hist[equipo]) return hist[equipo];
+  if(RANKING[equipo]) return RANKING[equipo];
+  return 1700;
+}
+// --- 3. Fuerza ahora es la misma para sele y clubes: depende del ranking (o de los jugadores si es club creado) ---
+let _fuerzaParaOrigV71 = fuerzaPara;
+fuerzaPara = function(equipo, rival){
+  let me = getMiEquipo(equipo);
+  if(me){
+    // Club creado: su fuerza la definen sus jugadores, no el selector viejo
+    if(me.jugadores && me.jugadores.length){
+      return me.fuerzaSelPts || me.fuerza;
+    }
+    if(me.donde==='sel') return me.fuerzaSelPts || 1700;
+    if(me.donde==='clubes') return me.fuerzaClubPts || 1700;
+    if(FLAGS[rival]) return me.fuerzaSelPts || 1700;
+    if(CLUBES[rival]) return me.fuerzaClubPts || 1700;
+    return me.fuerzaSelPts || 1700;
+  }
+  // Seleccion o club normal: si es historico, usar ranking de ese año
+  if(esHistorico && ANIO_PARTIDO && ANIO_PARTIDO!==2026){
+    return rankingPara(equipo, ANIO_PARTIDO);
+  }
+  return RANKING[equipo] || 1700;
+};
+let _fuerzaOrigV71 = fuerza;
+fuerza = function(n){
+  let me = getMiEquipo(n);
+  if(me){
+    if(me.jugadores && me.jugadores.length) return me.fuerzaSelPts || me.fuerza || 1700;
+    return me.fuerzaSelPts || 1700;
+  }
+  if(esHistorico && ANIO_PARTIDO && ANIO_PARTIDO!==2026) return rankingPara(n, ANIO_PARTIDO);
+  return RANKING[n] || 1700;
+};
+// --- 4. generarJugadores: si es club creado, usar sus jugadores guardados. Si es historico, usar ranking de ese año ---
+let _generarJugadoresOrig = generarJugadores;
+generarJugadores = function(equipo){
+  let me = null;
+  try{ me = getMiEquipo(equipo); }catch(e){}
+  if(me && me.jugadores && me.jugadores.length){
+    // Devolver una copia para que el cansancio no se guarde en el club
+    return me.jugadores.map((p,i)=>({id:i, nombre:p.nombre, pos:p.pos, rating:p.rating, cansancio:0}));
+  }
+  // Si es historico, generar con ranking de ese año, no con el actual
+  if(esHistorico && ANIO_PARTIDO && ANIO_PARTIDO!==2026){
+    let base = rankingPara(equipo, ANIO_PARTIDO);
+    let mediaBase = 64 + (base-1450)/(2000-1450)*22;
+    if(mediaBase<62) mediaBase=62; if(mediaBase>87) mediaBase=87;
+    let seed = hashStr(equipo + '_' + ANIO_PARTIDO);
+    let rnd = function(){ seed = (seed*9301+49297)%233280; return seed/233280; };
+    let posList = [];
+    for(let i=0;i<2;i++) posList.push('ARQ');
+    for(let i=0;i<6;i++) posList.push('DEF');
+    for(let i=0;i<6;i++) posList.push('MED');
+    for(let i=0;i<4;i++) posList.push('DEL');
+    let jug = [];
+    for(let i=0;i<18;i++){
+      let pos = posList[i];
+      let varPos = pos==='ARQ'? -1 : pos==='DEF'? -1 : pos==='MED'? 0 : 1;
+      let r = Math.round(mediaBase + varPos + (rnd()*10-5));
+      if(r<58) r=58; if(r>94) r=94;
+      let nom = (NOMBRES_GENERICOS && NOMBRES_GENERICOS[i]) || ('J. Jugador '+(i+1));
+      jug.push({id:i, nombre:nom, pos:pos, rating:r, cansancio:0});
+    }
+    return jug;
+  }
+  return _generarJugadoresOrig(equipo);
+};
+// --- 5. jugarHistorico ahora guarda el año ---
+let _jugarHistoricoV71 = jugarHistorico;
+jugarHistorico = function(a,b,anio){
+  // Si no viene año, buscarlo en HISTORICOS_SEL
+  let y = anio;
+  if(!y){
+    try{
+      let h = HISTORICOS_SEL.find(x=>x[0]===a && x[1]===b);
+      if(h) y = h[2];
+    }catch(e){}
+  }
+  ANIO_PARTIDO = y || 2026;
+  // Guardar sel para restaurar (V70)
+  let sL = selLocal, sV = selVis;
+  _jugarHistoricoV71(a,b);
+  selLocal = sL; selVis = sV;
+  ANIO_PARTIDO = y || 2026;
+};
+// Cuando se juega un partido normal o mundial, el año es 2026 (ranking actual)
+let _empezarNormalV71 = empezarNormal;
+empezarNormal = function(){
+  ANIO_PARTIDO = 2026;
+  _empezarNormalV71();
+};
+let _jugarMundialV71 = null;
+try{ _jugarMundialV71 = jugarMundial; }catch(e){}
+if(_jugarMundialV71){
+  jugarMundial = function(etapa,i){
+    ANIO_PARTIDO = 2026;
+    _jugarMundialV71(etapa,i);
+    ANIO_PARTIDO = 2026;
+  };
+}
+// --- 6. textoRanking ahora dice Fuerza, igual para sele y clubes ---
+textoRanking = function(n){
+  let me = getMiEquipo(n);
+  if(me){
+    if(me.jugadores && me.jugadores.length){
+      return '⭐ Tu equipo • Fuerza ' + Math.round(me.fuerzaSelPts || me.fuerza) + ' • ' + (me.etiqueta || '');
+    }
+    if(me.donde==='ambos') return '⭐ Tu equipo • Fuerza Sel ' + Math.round(me.fuerzaSelPts) + ' • Fuerza Club ' + Math.round(me.fuerzaClubPts);
+    if(me.donde==='sel') return '⭐ Tu equipo • Fuerza ' + Math.round(me.fuerzaSelPts) + ' pts';
+    return '⭐ Tu equipo • Fuerza ' + Math.round(me.fuerzaClubPts) + ' pts';
+  }
+  // Para selecciones y clubes normales, mostrar Fuerza segun ranking (actual o historico)
+  let f = (esHistorico && ANIO_PARTIDO && ANIO_PARTIDO!==2026) ? rankingPara(n, ANIO_PARTIDO) : (RANKING[n] || 1700);
+  let puesto = PUESTO[n] ? (' • Puesto ' + PUESTO[n]) : '';
+  return 'Fuerza ' + Math.round(f) + puesto;
+};
 
 </script>
 </body></html>
