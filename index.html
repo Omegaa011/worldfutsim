@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WorldFutSim</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20165%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22wg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3Cstop%20offset%3D%2235%25%22%20stop-color%3D%22%23FFF7B0%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FFD700%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%22100%22%20y%3D%22152%22%20text-anchor%3D%22middle%22%20font-size%3D%22165%22%20font-weight%3D%22900%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20fill%3D%22url%28%23wg%29%22%20transform%3D%22scale%281%201.12%29%20translate%280%20-8%29%22%3EW%3C%2Ftext%3E%3C%2Fsvg%3E">
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WorldFutSim V73 - Multijugador</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20165%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22wg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23FFFFFF%22%2F%3E%3Cstop%20offset%3D%2235%25%22%20stop-color%3D%22%23FFF7B0%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23FFD700%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ctext%20x%3D%22100%22%20y%3D%22152%22%20text-anchor%3D%22middle%22%20font-size%3D%22165%22%20font-weight%3D%22900%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20fill%3D%22url%28%23wg%29%22%20transform%3D%22scale%281%201.12%29%20translate%280%20-8%29%22%3EW%3C%2Ftext%3E%3C%2Fsvg%3E">
 <style>*{-webkit-font-smoothing:antialiased;box-sizing:border-box}body{margin:0;font-family:Arial,system-ui;background:radial-gradient(ellipse at center,#14532d 0%,#071a12 60%,#020a06 100%);color:#fff;min-height:100vh} .top{max-width:920px;margin:0 auto;padding:18px 16px;display:flex;justify-content:space-between}.logo{font-weight:900;font-size:22px}.logo b{color:#FFE66D}.card{max-width:920px;margin:0 auto 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.45)}.center{text-align:center}h1{font-size:72px;margin:8px 0;background:linear-gradient(180deg,#fff,#FFE66D);-webkit-background-clip:text;-webkit-text-fill-color:transparent;letter-spacing:-2px}.sub{color:#cbd5c0}.btn{background:#22C55E;color:#fff;border:0;border-radius:999px;padding:16px 30px;font-weight:900;font-size:19px;box-shadow:0 10px 25px rgba(34,197,94,.5);}.btn:hover{transform:scale(1.03)}.btn2{background:#FFE66D;color:#111;border:0;border-radius:999px;padding:13px 20px;font-weight:900}.btnGhost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:12px 18px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}.team{background:rgba(255,255,255,.07);border:2px solid transparent;border-radius:18px;padding:16px;cursor:pointer;text-align:center;transition:.2s}.team:hover{transform:translateY(-4px);border-color:#FFE66D}.team.sel{border-color:#FFE66D;background:rgba(255,230,109,.15)}.flag{font-size:56px;line-height:1;text-align:center}.vs{display:flex;align-items:center;justify-content:center;gap:22px;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px;margin-top:16px}.match{display:flex;align-items:center;justify-content:space-between;gap:12px}.match>div{flex:1;text-align:center}.score{font-size:76px;font-weight:900;line-height:1}.bar{height:10px;background:rgba(255,255,255,.15);border-radius:999px;overflow:hidden;margin:16px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#FFE66D);width:0%;transition:width .4s}.event{background:#fff;color:#111;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;margin-bottom:8px;animation:entra .3s}.badge{background:#111;color:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:900}@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1}}.pen{display:flex;gap:8px;justify-content:center}.pen span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#333}.pen .g{background:#22C55E}.pen .e{background:#DC2626}.hidden{display:none}.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;align-items:center}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}h1{font-size:48px}.score{font-size:52px}}
 .flag{width:96px !important;height:64px !important;display:flex !important;align-items:center !important;justify-content:center !important;margin:0 auto !important;overflow:hidden !important;border-radius:8px !important}
@@ -71,9 +71,21 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 .pill small{display:block;font-size:11px;opacity:.95}
 .fatBar{height:6px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden;margin-top:4px}
 .fatBar i{display:block;height:100%}
-</style></head>
+</style><script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+.mp-code{font-size:36px;letter-spacing:5px;text-align:center;font-weight:900;background:#000;border:2px dashed #FFE66D;border-radius:14px;padding:12px;margin:12px 0;color:#FFE66D}
+.mp-vs{display:flex;align-items:center;justify-content:center;gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;margin-top:14px}
+.mp-vs>div{flex:1;text-align:center}
+.mp-input{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:#071a12;color:#fff;font-size:16px;font-weight:800;margin-top:8px;text-transform:uppercase}
+.mp-select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:#071a12;color:#fff;font-size:15px;font-weight:700;margin-top:8px}
+.mp-status{padding:10px;border-radius:12px;background:rgba(255,230,109,.15);border:1px solid #FFE66D;color:#FFE66D;font-weight:800;text-align:center;font-size:14px;margin-top:10px}
+.mp-status.ok{background:rgba(34,197,94,.2);border-color:#22C55E;color:#a7f3d0}
+.mp-player{display:flex;justify-content:space-between;align-items:center;background:rgba(0,0,0,.25);padding:8px 10px;border-radius:10px;margin-top:6px;font-size:14px}
+.mp-player button{width:auto;padding:6px 10px;font-size:12px;margin:0}
+</style>
+</head>
 <body><div class="top"><div class="logo" style="background:linear-gradient(to bottom, #FFE66D 0%, #FFE66D 45%, #FFFFFF 55%, #FFFFFF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; font-weight:900; font-size:22px; letter-spacing:-0.5px">WorldFutSim</div><div style="font-size:13px;color:#cbd5c0">⚽ Simulador de partidos</div></div>
-<div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px;background:linear-gradient(to bottom, #FFE66D 0%, #FFE66D 45%, #FFFFFF 55%, #FFFFFF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
+<div id="menu" class="card center"><div style="font-size:52px">⚽</div><h1 style="font-size:46px;background:linear-gradient(to bottom, #FFE66D 0%, #FFE66D 45%, #FFFFFF 55%, #FFFFFF 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent">WorldFutSim</h1><p class="sub">Simulador de partidos • 16 selecciones • 8 clubes • Tiempo extra y penales • V73 MULTIJUGADOR</p><br><button class="btn" id="btnJugar" onclick="irSeleccion()">▶ JUGAR</button><br><br><br><br><button class="btn2" onclick="irMundial()" style="font-size:18px;padding:16px 28px">🏆 MUNDIAL</button><div class="row" style="justify-content:center;gap:10px;margin-top:12px"><button class="btn2" onclick="irAlbum()" style="font-size:16px;padding:12px 16px">📒 ÁLBUM</button><button class="btn2" onclick="irLogros()" style="font-size:16px;padding:12px 16px">🏅 LOGROS</button><button class="btn2" onclick="irHistoricos()" style="font-size:16px;padding:14px 16px;line-height:1.1">Partidos<br><span style="font-size:14px">Historicos</span></button></div><div class="row" style="justify-content:center;gap:10px;margin-top:10px"><button class="btn2" onclick="irMisClubes()" style="font-size:16px;padding:12px 20px">🛡️ Tus clubes</button><button class="btn2" onclick="irMulti()" style="font-size:16px;padding:12px 20px;background:#FFE66D !important;color:#111 !important">👥 MULTIJUGADOR</button></div><p style="color:#9ab0a0;font-size:13px;margin-top:10px">Sorteo • Cuartos • Semis • Final • Festejo del campeón • Clubes</p><p style="color:#9ab0a0;font-size:13px;margin-top:18px">Argentina • España • Brasil • Francia • Uruguay • Inglaterra • Chile • Alemania • Italia • Países Bajos • Portugal • Croacia • Bélgica • Colombia • Estados Unidos • México</p></div>
 
 <div id="armar" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div>
 <h2 style="margin:0">ARMAR EQUIPO</h2>
@@ -132,6 +144,21 @@ button,.btn,.btn2,.btnGhost,.team{cursor:pointer !important}
 <div id="penalesBox" class="hidden" style="text-align:center;margin-top:12px"><h3>⚽ TANDA DE PENALES</h3><div style="display:flex;justify-content:center;gap:24px"><div><b id="penLocalNombre"></b><div class="pen" id="penLocal"></div></div><div><b id="penVisNombre"></b><div class="pen" id="penVis"></div></div></div><div id="penResultado" style="font-weight:900;margin-top:8px"></div><button class="btn2" id="btnPenal" onclick="tirarPenal()">⚽ Patear penal</button></div>
 <div class="row"><button class="btn2" onclick="rapido()">⚡ Simular rápido</button><button class="btn2" onclick="abrirCambiosEnVivo()" style="background:#FFE66D;color:#111">🔄 CAMBIOS</button><button class="btnGhost" onclick="nuevo()">↻ Nuevo partido</button></div>
 <h3>Minuto a minuto <span id="cant" style="font-size:12px;background:#FFE66D;color:#111;padding:4px 10px;border-radius:999px">0 eventos</span></h3><div id="eventos"></div></div>
+
+<div id="multi" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="volverAtras()">Volver</button></div><h2 style="margin:0">👥 MULTIJUGADOR</h2><p style="color:#cbd5c0">Jugá con tus clubes creados contra un amigo. Solo con código de 7 caracteres.</p>
+<div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;margin-top:12px"><h3 style="margin:0">1. Crear una sala</h3><p style="color:#cbd5c0;font-size:14px">Elegí tu club, generá el código y pasáselo a tu rival por WhatsApp.</p><label style="font-size:13px;color:#cbd5c0">Elegí tu club para llevar:</label><select id="mpSelectCrear" class="mp-select"></select><button class="btn" onclick="mpCrearSala()" style="margin-top:12px;width:100%">🎲 Generar código y Crear Sala</button>
+<div id="mpCodigoBox" class="hidden"><p style="text-align:center;color:#cbd5c0;font-size:13px;margin:12px 0 0">Pasale este código a tu rival:</p><div class="mp-code" id="mpCodigoTexto">-------</div><div class="mp-vs"><div><div style="opacity:.7;font-size:12px">TU CLUB</div><div id="mpVsLocal" style="font-weight:900;font-size:19px">-</div><div id="mpVsLocalInfo" style="color:#FFE66D;font-size:13px;font-weight:800"></div></div><div style="flex:0 0 30px;font-size:24px;font-weight:900">VS</div><div><div style="opacity:.7;font-size:12px">RIVAL</div><div id="mpVsRival" style="font-weight:900;font-size:19px">???</div><div id="mpVsRivalInfo" style="color:#cbd5c0;font-size:13px">Esperando...</div></div></div><div class="mp-status" id="mpEstadoSala">Esperando rival...</div><button class="btnGhost" onclick="mpCancelarSala()" style="margin-top:10px;width:100%">Cancelar sala</button></div></div>
+<div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;margin-top:14px"><h3 style="margin:0">2. Unirse a una sala</h3><p style="color:#cbd5c0;font-size:14px">Poné el código que te pasó tu rival.</p><label style="font-size:13px;color:#cbd5c0">Elegí tu club:</label><select id="mpSelectUnirse" class="mp-select"></select><label style="font-size:13px;color:#cbd5c0">Código de la sala (7 caracteres):</label><input id="mpInputCodigo" class="mp-input" placeholder="EJ: A7K9Q2X" maxlength="7"><button class="btn2" onclick="mpUnirseSala()" style="margin-top:12px;width:100%">🔗 Unirse a la sala</button>
+<div id="mpUnidoBox" class="hidden"><div class="mp-vs"><div><div style="opacity:.7;font-size:12px">TU CLUB</div><div id="mpVsLocal2" style="font-weight:900;font-size:18px">-</div></div><div style="flex:0 0 30px;font-size:22px;font-weight:900">VS</div><div><div style="opacity:.7;font-size:12px">RIVAL</div><div id="mpVsRival2" style="font-weight:900;font-size:18px">-</div></div></div><div class="mp-status ok" id="mpEstadoUnido">Conectado. Esperando que los 2 pongan Jugar.</div></div></div>
+<div id="mpCardJugar" class="hidden" style="background:rgba(255,230,109,.12);border:1px solid #FFE66D;border-radius:18px;padding:16px;margin-top:14px"><h3 style="margin:0">¿Listos?</h3><p style="color:#cbd5c0;font-size:14px">Los 2 tienen que presionar JUGAR para pasar a las alineaciones.</p><button class="btn" id="mpBtnJugar" onclick="mpPresionarJugar()" style="width:100%">▶️ JUGAR</button><div class="mp-status" id="mpEstadoJugar">Esperando que los 2 presionen JUGAR...</div></div>
+</div>
+
+<div id="multiAline" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="mpVolverDeAline()">Volver</button></div><h2 style="margin:0">ARMAR EQUIPO - Multijugador</h2><p style="color:#FFE66D;font-weight:800;margin:6px 0 0">Elegí tu formación, armá tu 11 y hacé cambios. Como un partido normal.</p><div class="mp-vs"><div><div id="mpAlineLocalNombre" style="font-weight:900;font-size:19px">Tu club</div><div id="mpAlineLocalFuerza" style="color:#FFE66D;font-size:13px;font-weight:800"></div></div><div style="flex:0 0 30px;font-size:22px;font-weight:900">VS</div><div><div id="mpAlineRivalNombre" style="font-weight:900;font-size:19px">Rival</div><div id="mpAlineRivalFuerza" style="color:#FFE66D;font-size:13px;font-weight:800"></div></div></div><div style="margin-top:14px"><h3 style="margin:6px 0">Tu equipo - Titulares (11)</h3><div id="mpListaAline"></div><div class="mp-status" id="mpEstadoAline">Elegí 11 titulares y tocá LISTO</div><button class="btn" onclick="mpListoAline()" style="width:100%;margin-top:10px">✅ LISTO - Mi alineación está lista</button></div><div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;margin-top:14px"><h3 style="margin:0">Acuerdo para empezar</h3><p style="color:#cbd5c0;font-size:14px">Cuando los 2 pongan LISTO en alineación, aparece acá el botón para acordar el inicio.</p><button class="btn2" id="mpBtnAcordar" onclick="mpAcordarEmpezar()" disabled style="width:100%">🤝 ACORDAR EMPEZAR - Los 2 tienen que aceptar</button><div class="mp-status" id="mpEstadoAcuerdo">Esperando alineaciones...</div></div></div>
+
+<div id="multiPartido" class="card hidden"><div style="display:flex;justify-content:flex-start;margin-bottom:8px"><button class="btnGhost" onclick="mpVolverDePartido()">Volver</button></div><div style="display:flex;justify-content:space-between;color:#cbd5c0;font-size:12px"><span>ESTADIO FUTSIM • MULTIJUGADOR</span><span id="mpEstado">EN VIVO</span></div><div class="match"><div><div id="mpFLocal"></div><div style="font-weight:900;font-size:24px" id="mpNLocal"></div><div style="color:#cbd5c0;font-size:12px">LOCAL</div></div><div><div id="mpMinuto" style="font-size:36px;font-weight:900;color:#FFE66D">0'</div><div class="score"><span id="mpGLocal">0</span> <span style="color:#FFE66D">-</span> <span id="mpGVis">0</span></div></div><div><div id="mpFVis"></div><div style="font-weight:900;font-size:24px" id="mpNVis"></div><div style="color:#cbd5c0;font-size:12px">VISITANTE</div></div></div><div class="bar"><i id="mpBarra"></i></div><div id="mpBanner" style="background:#FFE66D;color:#111;border-radius:12px;padding:12px;text-align:center;font-weight:900" class="hidden"></div><div class="row"><button class="btn2" onclick="mpAbrirCambios()" style="background:#FFE66D;color:#111">🔄 CAMBIOS</button><button class="btnGhost" onclick="mpNuevoPartido()">↻ Nuevo partido</button></div><div id="mpCambiosBox" class="hidden" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:12px;margin-top:10px"><p style="margin:0 0 8px"><b>Cambios (máx 5)</b> - <span id="mpCambiosUsados">0/5</span></p><label style="font-size:13px">Sacar titular:</label><select id="mpCambioOut" class="mp-select"></select><label style="font-size:13px">Meter suplente:</label><select id="mpCambioIn" class="mp-select"></select><button class="btn2" onclick="mpConfirmarCambio()" style="width:100%;margin-top:10px">Confirmar cambio</button></div><p style="color:#9ab0a0;font-size:13px;text-align:center;margin-top:10px">En Multijugador NO hay Simular Rápido. Se juega minuto a minuto.</p><h3>Minuto a minuto <span id="mpCant" style="font-size:12px;background:#FFE66D;color:#111;padding:4px 10px;border-radius:999px">0 eventos</span></h3><div id="mpEventos"></div></div>
+
+<div id="multiRevancha" class="card hidden center"><h2 style="margin:0">🏁 ¡Partido terminado!</h2><div class="score" style="font-size:48px"><span id="mpFinalLocal">0</span> <span style="color:#FFE66D">-</span> <span id="mpFinalRival">0</span></div><p id="mpFinalTexto" style="font-weight:900;font-size:18px"></p><h3>¿Quieren revancha?</h3><p style="color:#cbd5c0">Si los 2 ponen SÍ, vuelven a las alineaciones. Si uno pone NO, se cierra la sala.</p><button class="btn" onclick="mpResponderRevancha('SI')" style="width:100%">✅ SÍ, REVANCHA</button><br><br><button class="btn2" onclick="mpResponderRevancha('NO')" style="width:100%;background:#DC2626;color:#fff">❌ NO, CERRAR SALA</button><div class="mp-status" id="mpEstadoRevancha">Esperando respuesta de los 2...</div></div>
+
 <script>
 
 const FLAGS = {
@@ -1898,5 +1925,406 @@ textoRanking = function(n){
   return 'Fuerza ' + Math.round(f) + puesto;
 };
 
+</script>
+
+<script>
+// ===== WorldFutSim V73 - MULTIJUGADOR (mismo diseño, sin romper V72) =====
+// Usa getMisEquipos() de V72, localStorage futsim_mis_equipos, y PeerJS para salas reales.
+(function(){
+  // --- Parchear mostrar / pantallaActual / volverAtras para incluir pantallas multi sin romper las viejas ---
+  let _mostrarOrig = window.mostrar;
+  window.mostrar = function(id){
+    let ids = ['menu','sel','partido','mundial','album','logros','historicos','misclubes','armar','multi','multiAline','multiPartido','multiRevancha'];
+    ids.forEach(x=>{ let el=document.getElementById(x); if(el) el.classList.toggle('hidden', x!==id); });
+  };
+  let _pantOrig = window.pantallaActual;
+  window.pantallaActual = function(){
+    let ids = ['menu','sel','partido','mundial','album','logros','historicos','misclubes','armar','multi','multiAline','multiPartido','multiRevancha'];
+    for(let id of ids){ let el=document.getElementById(id); if(el && !el.classList.contains('hidden')) return id; }
+    return 'menu';
+  };
+  window.irMulti = function(){ window.mostrar('multi'); mpRenderSelects(); };
+  // volverAtras mejorado: si estamos en multi, volver a menu; si en multiAline, volver a multi; si en multiPartido, volver a multiAline con confirm; si en multiRevancha, volver a multi
+  let _volverOrig = window.volverAtras;
+  window.volverAtras = function(){
+    let cur = window.pantallaActual();
+    if(cur==='multi'){ window.mostrar('menu'); return; }
+    if(cur==='multiAline'){ window.mostrar('multi'); return; }
+    if(cur==='multiPartido'){ mpVolverDePartido(); return; }
+    if(cur==='multiRevancha'){ window.mostrar('multi'); return; }
+    if(_volverOrig) _volverOrig();
+  };
+  window.mpVolverDeAline = function(){ window.mostrar('multi'); };
+
+  // --- Estado Multi ---
+  window.MP = {
+    peer:null, conn:null, soyHost:false, codigo:'',
+    miClub:null, rivalClub:null,
+    yoJugar:false, rivalJugar:false,
+    miAline:[], rivalAline:[], yoListo:false, rivalListo:false,
+    yoAcuerdo:false, rivalAcuerdo:false,
+    gL:0, gV:0, minuto:0, fase:'90', timer:null, terminado:false,
+    cambios:0, miRevancha:null, rivalRevancha:null, penales:{l:[],v:[],turno:'l'}
+  };
+  function mpFuerzaClub(c){ if(!c) return 1700; return Math.round(c.fuerzaSelPts || c.fuerza || c.fuerzaClubPts || 1700); }
+  function mpEscudoClub(c){
+    if(!c) return '';
+    return '<div style="width:70px;height:70px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:34px;background:'+(c.color||'#22C55E')+';border:3px solid #fff;margin:0 auto">'+(c.emoji||'⚽')+'</div>';
+  }
+  window.mpRenderSelects = function(){
+    let equipos = [];
+    try{ equipos = getMisEquipos(); }catch(e){ equipos=[]; }
+    let sel1=document.getElementById('mpSelectCrear');
+    let sel2=document.getElementById('mpSelectUnirse');
+    if(!sel1||!sel2) return;
+    if(!equipos.length){
+      sel1.innerHTML='<option value="">No tenés club - creá uno en Tus clubes</option>';
+      sel2.innerHTML='<option value="">No tenés club - creá uno en Tus clubes</option>';
+      return;
+    }
+    let opts = equipos.map((c,i)=>'<option value="'+i+'">'+(c.emoji||'')+' '+c.nombre+' - Fuerza '+mpFuerzaClub(c)+' • '+(c.etiqueta||'')+'</option>').join('');
+    sel1.innerHTML=opts; sel2.innerHTML=opts;
+  };
+  function mpGenCodigo(){
+    const chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+    let s=''; for(let i=0;i<7;i++) s+=chars.charAt(Math.floor(Math.random()*chars.length));
+    return s;
+  }
+  window.mpCrearSala = function(){
+    let equipos=[]; try{ equipos=getMisEquipos(); }catch(e){}
+    if(!equipos.length){ alert('No tenés equipo. Creá uno en Tus clubes primero.'); window.mostrar('misclubes'); if(window.irMisClubes) window.irMisClubes(); return; }
+    let idx=document.getElementById('mpSelectCrear').value;
+    if(idx===''||idx===null){ alert('Elegí tu club primero'); return; }
+    MP.miClub = equipos[parseInt(idx)];
+    document.getElementById('mpCodigoBox').classList.remove('hidden');
+    document.getElementById('mpVsLocal').textContent=(MP.miClub.emoji||'')+' '+MP.miClub.nombre;
+    document.getElementById('mpVsLocalInfo').textContent='Fuerza '+mpFuerzaClub(MP.miClub)+' • '+(MP.miClub.etiqueta||'');
+    document.getElementById('mpVsRival').textContent='???';
+    document.getElementById('mpVsRivalInfo').textContent='Esperando...';
+    mpIntentarCrearPeer();
+  };
+  function mpIntentarCrearPeer(){
+    if(MP.peer){ try{MP.peer.destroy();}catch(e){} }
+    MP.codigo = mpGenCodigo();
+    document.getElementById('mpCodigoTexto').textContent=MP.codigo;
+    let est=document.getElementById('mpEstadoSala'); est.textContent='Creando sala '+MP.codigo+'...'; est.className='mp-status';
+    MP.soyHost=true;
+    if(typeof Peer==='undefined'){ est.textContent='Error: no se pudo cargar PeerJS. Revisá tu internet y recargá.'; return; }
+    MP.peer = new Peer(MP.codigo,{host:'0.peerjs.com',secure:true,debug:0});
+    MP.peer.on('open',()=>{ est.textContent='Sala '+MP.codigo+' creada. Esperando rival...'; });
+    MP.peer.on('connection',(c)=>{ MP.conn=c; mpSetupConn(); });
+    MP.peer.on('error',(err)=>{
+      if(err && err.type==='unavailable-id'){ mpIntentarCrearPeer(); }
+      else { est.textContent='Error: '+(err?err.type:'conexión')+'. Probá de nuevo.'; }
+    });
+  }
+  window.mpUnirseSala = function(){
+    let equipos=[]; try{ equipos=getMisEquipos(); }catch(e){}
+    if(!equipos.length){ alert('No tenés equipo. Creá uno en Tus clubes primero.'); window.mostrar('misclubes'); if(window.irMisClubes) window.irMisClubes(); return; }
+    let codigo=(document.getElementById('mpInputCodigo').value||'').trim().toUpperCase();
+    if(codigo.length!==7){ alert('El código tiene que tener 7 caracteres'); return; }
+    let idx=document.getElementById('mpSelectUnirse').value;
+    if(idx===''||idx===null){ alert('Elegí tu club primero'); return; }
+    MP.miClub = equipos[parseInt(idx)];
+    MP.soyHost=false; MP.codigo=codigo;
+    document.getElementById('mpUnidoBox').classList.remove('hidden');
+    document.getElementById('mpVsLocal2').textContent=(MP.miClub.emoji||'')+' '+MP.miClub.nombre;
+    if(typeof Peer==='undefined'){ alert('Error: no se pudo cargar PeerJS. Revisá tu internet.'); return; }
+    MP.peer = new Peer({host:'0.peerjs.com',secure:true});
+    MP.peer.on('open',()=>{
+      MP.conn = MP.peer.connect(codigo,{reliable:true});
+      mpSetupConn();
+      document.getElementById('mpEstadoUnido').textContent='Conectando a sala '+codigo+'...';
+    });
+    MP.peer.on('error',(e)=>{ alert('No se pudo unir. ¿El código está bien? ¿El rival tiene la sala abierta? Error: '+(e?e.type:'')); });
+  };
+  function mpSetupConn(){
+    if(!MP.conn) return;
+    MP.conn.on('open',()=>{
+      try{ MP.conn.send({type:'club',club:MP.miClub}); }catch(e){}
+      if(MP.soyHost){ document.getElementById('mpEstadoSala').textContent='¡Rival conectado! Esperando su club...'; }
+      else { document.getElementById('mpEstadoUnido').textContent='¡Conectado! Esperando club del rival...'; }
+    });
+    MP.conn.on('data',(d)=>{
+      if(!d||!d.type) return;
+      if(d.type==='club'){ MP.rivalClub=d.club; mpMostrarRival(); }
+      if(d.type==='jugar'){ MP.rivalJugar=true; mpCheckJugar(); }
+      if(d.type==='lineup'){ MP.rivalAline=d.lineup; MP.rivalListo=true; mpCheckAline(); }
+      if(d.type==='acuerdo'){ MP.rivalAcuerdo=true; mpCheckAcuerdo(); }
+      if(d.type==='minuto'){ mpActualizarDesdeHost(d); }
+      if(d.type==='cambio'){ mpAddEvento('🔄 Rival hizo cambio: '+d.texto, MP.rivalClub?MP.rivalClub.nombre:'Rival', MP.minuto); }
+      if(d.type==='penal'){ mpActualizarPenalesDesdeHost(d); }
+      if(d.type==='revancha'){ MP.rivalRevancha=d.choice; mpCheckRevancha(); }
+      if(d.type==='cerrar'){ alert('El rival cerró la sala.'); mpCerrarTodo(); }
+    });
+  }
+  function mpMostrarRival(){
+    if(MP.soyHost){
+      document.getElementById('mpVsRival').textContent=(MP.rivalClub.emoji||'')+' '+MP.rivalClub.nombre;
+      document.getElementById('mpVsRivalInfo').textContent='Fuerza '+mpFuerzaClub(MP.rivalClub)+' • '+(MP.rivalClub.etiqueta||'');
+      let est=document.getElementById('mpEstadoSala'); est.textContent='¡Rival encontrado! Ahora los 2 tienen que poner JUGAR abajo.'; est.className='mp-status ok';
+    } else {
+      document.getElementById('mpVsRival2').textContent=(MP.rivalClub.emoji||'')+' '+MP.rivalClub.nombre;
+      document.getElementById('mpEstadoUnido').textContent='¡Rival: '+MP.rivalClub.nombre+'! Ahora los 2 tienen que poner JUGAR.';
+    }
+    document.getElementById('mpCardJugar').classList.remove('hidden');
+  }
+  window.mpPresionarJugar = function(){
+    MP.yoJugar=true;
+    let b=document.getElementById('mpBtnJugar'); b.textContent='✅ VOS YA PUSISTE JUGAR - Esperando rival...'; b.disabled=true;
+    if(MP.conn){ try{MP.conn.send({type:'jugar'});}catch(e){} }
+    mpCheckJugar();
+  };
+  function mpCheckJugar(){
+    let est=document.getElementById('mpEstadoJugar');
+    if(est) est.textContent='Vos: '+(MP.yoJugar?'✅':'❌')+' | Rival: '+(MP.rivalJugar?'✅':'❌');
+    if(MP.yoJugar && MP.rivalJugar){ mpIrAline(); }
+  }
+  function mpIrAline(){
+    window.mostrar('multiAline');
+    document.getElementById('mpAlineLocalNombre').textContent=(MP.miClub.emoji||'')+' '+MP.miClub.nombre;
+    document.getElementById('mpAlineLocalFuerza').textContent='Fuerza '+mpFuerzaClub(MP.miClub)+' • '+(MP.miClub.etiqueta||'');
+    document.getElementById('mpAlineRivalNombre').textContent=(MP.rivalClub.emoji||'')+' '+MP.rivalClub.nombre;
+    document.getElementById('mpAlineRivalFuerza').textContent='Fuerza '+mpFuerzaClub(MP.rivalClub)+' • '+(MP.rivalClub.etiqueta||'');
+    // Copia de jugadores, top 11 por rating como titular
+    let copia = (MP.miClub.jugadores||[]).map(j=>({id:j.id, nombre:j.nombre, pos:j.pos, rating:j.rating, cansancio:0, titular:false}));
+    let orden = [...copia].sort((a,b)=>b.rating-a.rating);
+    orden.slice(0,11).forEach(j=>{ let orig=copia.find(x=>x.id===j.id); if(orig) orig.titular=true; });
+    // Si no tiene id, usar nombre
+    if(!copia.length){ copia=[]; }
+    MP.miAline = copia;
+    MP.yoListo=false; MP.rivalListo=false; MP.yoAcuerdo=false; MP.rivalAcuerdo=false;
+    document.getElementById('mpBtnAcordar').disabled=true;
+    document.getElementById('mpBtnAcordar').textContent='🤝 ACORDAR EMPEZAR - Los 2 tienen que aceptar';
+    document.getElementById('mpEstadoAcuerdo').textContent='Esperando alineaciones...';
+    mpRenderAline();
+  }
+  function mpRenderAline(){
+    let div=document.getElementById('mpListaAline');
+    if(!MP.miAline.length){ div.innerHTML='<p style="color:#cbd5c0">Este club no tiene jugadores guardados. Creá un club nuevo en Tus clubes.</p>'; return; }
+    div.innerHTML = MP.miAline.map((j,i)=>{
+      return '<div class="mp-player"><span>'+j.pos+' • '+j.nombre+' '+(j.titular?'⭐ TITULAR':'')+'</span><span><b style="color:#FFE66D">'+j.rating+'</b> <button class="'+(j.titular?'btnGhost':'btn2')+'" style="padding:6px 10px;font-size:12px" onclick="mpToggleTitular('+i+')">'+(j.titular?'Suplente':'Titular')+'</button></span></div>';
+    }).join('');
+    let tit = MP.miAline.filter(j=>j.titular).length;
+    document.getElementById('mpEstadoAline').textContent='Titulares: '+tit+' / 11 - '+(tit===11?'Listo para poner LISTO':'Elegí 11');
+  }
+  window.mpToggleTitular = function(i){
+    let tit = MP.miAline.filter(j=>j.titular).length;
+    if(!MP.miAline[i].titular && tit>=11){ alert('Ya tenés 11 titulares. Sacá uno primero.'); return; }
+    MP.miAline[i].titular = !MP.miAline[i].titular;
+    mpRenderAline();
+  };
+  window.mpListoAline = function(){
+    if(MP.miAline.filter(j=>j.titular).length!==11){ alert('Tenés que tener 11 titulares'); return; }
+    MP.yoListo=true;
+    if(MP.conn){ try{MP.conn.send({type:'lineup',lineup:MP.miAline});}catch(e){} }
+    mpCheckAline();
+  };
+  function mpCheckAline(){
+    document.getElementById('mpEstadoAcuerdo').textContent='Alineaciones - Vos: '+(MP.yoListo?'✅':'❌')+' | Rival: '+(MP.rivalListo?'✅':'❌');
+    if(MP.yoListo && MP.rivalListo){
+      document.getElementById('mpBtnAcordar').disabled=false;
+      document.getElementById('mpEstadoAcuerdo').textContent='¡Los 2 listos! Ahora los 2 tienen que poner ACORDAR EMPEZAR.';
+    }
+  }
+  window.mpAcordarEmpezar = function(){
+    MP.yoAcuerdo=true;
+    let b=document.getElementById('mpBtnAcordar'); b.textContent='✅ VOS ACEPTASTE - Esperando rival...'; b.disabled=true;
+    if(MP.conn){ try{MP.conn.send({type:'acuerdo'});}catch(e){} }
+    mpCheckAcuerdo();
+  };
+  function mpCheckAcuerdo(){
+    if(MP.yoAcuerdo && MP.rivalAcuerdo){ mpEmpezarPartido(); }
+    else if(MP.yoAcuerdo || MP.rivalAcuerdo){ document.getElementById('mpEstadoAcuerdo').textContent='Acuerdo - Vos: '+(MP.yoAcuerdo?'✅':'❌')+' | Rival: '+(MP.rivalAcuerdo?'✅':'❌'); }
+  }
+  function mpProbLocal(){
+    let d = mpFuerzaClub(MP.miClub) - mpFuerzaClub(MP.rivalClub);
+    let p = 1/(1+Math.pow(10,-d/400));
+    return Math.max(0.20, Math.min(0.80, p));
+  }
+  function mpEmpezarPartido(){
+    window.mostrar('multiPartido');
+    document.getElementById('mpNLocal').textContent=MP.miClub.nombre;
+    document.getElementById('mpNVis').textContent=MP.rivalClub.nombre;
+    document.getElementById('mpFLocal').innerHTML=mpEscudoClub(MP.miClub);
+    document.getElementById('mpFVis').innerHTML=mpEscudoClub(MP.rivalClub);
+    MP.gL=0; MP.gV=0; MP.minuto=0; MP.fase='90'; MP.terminado=false; MP.cambios=0; MP.penales={l:[],v:[],turno:'l'};
+    document.getElementById('mpGLocal').textContent='0'; document.getElementById('mpGVis').textContent='0';
+    document.getElementById('mpMinuto').textContent="0'";
+    document.getElementById('mpBarra').style.width='0%';
+    document.getElementById('mpEventos').innerHTML='';
+    document.getElementById('mpBanner').classList.add('hidden');
+    document.getElementById('mpCambiosBox').classList.add('hidden');
+    document.getElementById('mpCambiosUsados').textContent='0/5';
+    mpActualizarMP();
+    if(MP.soyHost){ mpIniciarSimHost(); }
+  }
+  function mpActualizarMP(){
+    document.getElementById('mpMinuto').textContent=MP.minuto+"'";
+    document.getElementById('mpGLocal').textContent=MP.gL;
+    document.getElementById('mpGVis').textContent=MP.gV;
+    let max = MP.fase==='extra'?120:90;
+    document.getElementById('mpBarra').style.width=Math.min(100, MP.minuto/max*100)+'%';
+    document.getElementById('mpCant').textContent=document.getElementById('mpEventos').children.length+' eventos';
+    document.getElementById('mpEstado').textContent=MP.terminado?'FINAL':MP.minuto>90?'TIEMPO EXTRA':'EN VIVO';
+  }
+  function mpAddEvento(texto, equipo, minuto){
+    let d=document.createElement('div'); d.className='event';
+    d.innerHTML='<div><b>'+texto+'</b><div style="color:#666;font-size:13px">'+(equipo||'')+'</div></div><span class="badge">'+(minuto||MP.minuto)+"'</span>";
+    let ev=document.getElementById('mpEventos'); ev.prepend(d); mpActualizarMP();
+  }
+  function mpIniciarSimHost(){
+    if(MP.timer) clearInterval(MP.timer);
+    MP.timer=setInterval(()=>{
+      if(MP.terminado) return;
+      MP.minuto++;
+      let r=Math.random();
+      let esLocal = Math.random()<mpProbLocal();
+      let eq = esLocal? MP.miClub.nombre : MP.rivalClub.nombre;
+      let evento=null;
+      if(MP.minuto<=90 || (MP.fase==='extra' && MP.minuto<=120)){
+        if(r<0.028){
+          if(esLocal) MP.gL++; else MP.gV++;
+          evento='⚽ ¡GOOOL! Gol de '+eq;
+        } else if(r<0.08){ evento='¡Tiro al palo! '+eq+' casi la mete'; }
+        else if(r<0.14){ evento='¡Atajada! El arquero de '+(esLocal?MP.rivalClub.nombre:MP.miClub.nombre)+' la sacó'; }
+        else if(r<0.20){ evento='🟨 Tarjeta amarilla para '+eq; }
+        else if(r<0.25){ evento='¡Tiro libre peligroso para '+eq+'!'; }
+        else if(r<0.30){ evento='Corner para '+eq; }
+        let data={type:'minuto', minuto:MP.minuto, gL:MP.gL, gV:MP.gV, evento:evento, equipo:eq, fase:MP.fase};
+        if(evento) mpAddEvento(evento, eq, MP.minuto);
+        else mpActualizarMP();
+        if(MP.conn){ try{MP.conn.send(data);}catch(e){} }
+      }
+      if(MP.minuto===90 && MP.fase==='90'){
+        if(MP.gL!==MP.gV){ mpFinHost(); }
+        else { MP.fase='extra'; let b=document.getElementById('mpBanner'); b.textContent='¡EMPATE! VAMOS AL TIEMPO EXTRA (91\' - 120\')'; b.classList.remove('hidden'); if(MP.conn){ try{MP.conn.send({type:'minuto',minuto:90,gL:MP.gL,gV:MP.gV,evento:'¡EMPATE! VAMOS AL TIEMPO EXTRA',equipo:'',fase:'extra'});}catch(e){} } }
+      }
+      if(MP.minuto===120 && MP.fase==='extra'){
+        if(MP.gL!==MP.gV){ mpFinHost(); }
+        else { mpIniciarPenalesHost(); }
+      }
+    },700);
+  }
+  function mpIniciarPenalesHost(){
+    if(MP.timer) clearInterval(MP.timer);
+    let b=document.getElementById('mpBanner'); b.textContent='¡SIGUE EMPATE! VAMOS A LOS PENALES'; b.classList.remove('hidden');
+    let pl=0,pv=0, ronda=0;
+    let intPen=setInterval(()=>{
+      ronda++;
+      let meteL = Math.random()< (0.66+0.22*mpProbLocal());
+      let meteV = Math.random()< (0.66+0.22*(1-mpProbLocal()));
+      if(meteL) pl++; if(meteV) pv++;
+      let data={type:'penal', pl:pl, pv:pv, ronda:ronda, meteL:meteL, meteV:meteV};
+      mpActualizarPenalesDesdeHost(data);
+      if(MP.conn){ try{MP.conn.send(data);}catch(e){} }
+      if(ronda>=5 && pl!==pv){ clearInterval(intPen); MP.gL=pl; MP.gV=pv; mpFinHost(); }
+      if(ronda>=10){ clearInterval(intPen); MP.gL=pl; MP.gV=pv; mpFinHost(); }
+    },900);
+  }
+  function mpActualizarPenalesDesdeHost(d){
+    mpAddEvento('⚽ Penales - Ronda '+d.ronda+': Local '+(d.meteL?'✅ Gol':'❌ Erró')+' | Vis '+ (d.meteV?'✅ Gol':'❌ Erró')+' - ('+d.pl+'-'+d.pv+')', 'Penales', MP.minuto);
+  }
+  function mpActualizarDesdeHost(d){
+    MP.minuto=d.minuto; MP.gL=d.gL; MP.gV=d.gV; if(d.fase) MP.fase=d.fase;
+    if(d.evento) mpAddEvento(d.evento, d.equipo, d.minuto);
+    else mpActualizarMP();
+    if(d.minuto===90 && d.fase==='extra'){ let b=document.getElementById('mpBanner'); b.textContent='¡EMPATE! VAMOS AL TIEMPO EXTRA (91\' - 120\')'; b.classList.remove('hidden'); }
+    if(d.minuto>=120 && MP.fase==='extra' && MP.gL===MP.gV){ /* esperando penales */ }
+  }
+  function mpFinHost(){
+    if(MP.timer) clearInterval(MP.timer);
+    MP.terminado=true;
+    mpActualizarMP();
+    let data={type:'minuto', minuto:MP.minuto, gL:MP.gL, gV:MP.gV, evento:'🏁 ¡Fin del partido!', equipo:'', fase:MP.fase};
+    if(MP.conn){ try{MP.conn.send(data);}catch(e){} }
+    // El host muestra revancha, el guest la muestra cuando recibe el fin (minuto 90/120 con terminado)
+    setTimeout(()=>{ mpMostrarRevancha(); },500);
+  }
+  // Guest: si recibe minuto 90/120 y el host ya terminó, el host manda fin con evento Fin. Detectamos por evento
+  let _mpActualizarOrig = mpActualizarDesdeHost;
+  mpActualizarDesdeHost = function(d){
+    _mpActualizarOrig(d);
+    if(d.evento && d.evento.indexOf('Fin del partido')!==-1 && !MP.soyHost){
+      MP.terminado=true; mpActualizarMP();
+      setTimeout(()=>{ if(document.getElementById('multiRevancha').classList.contains('hidden')) mpMostrarRevancha(); },500);
+    }
+  };
+  function mpMostrarRevancha(){
+    window.mostrar('multiRevancha');
+    document.getElementById('mpFinalLocal').textContent=MP.gL;
+    document.getElementById('mpFinalRival').textContent=MP.gV;
+    let txt = MP.gL>MP.gV ? '¡Ganó '+MP.miClub.nombre+'!' : MP.gV>MP.gL ? 'Ganó '+MP.rivalClub.nombre : '¡Empate!';
+    document.getElementById('mpFinalTexto').textContent=txt+' - '+MP.miClub.nombre+' '+MP.gL+' - '+MP.gV+' '+MP.rivalClub.nombre;
+    MP.miRevancha=null; MP.rivalRevancha=null;
+    document.getElementById('mpEstadoRevancha').textContent='Esperando respuesta de los 2...';
+  }
+  window.mpAbrirCambios = function(){
+    let box=document.getElementById('mpCambiosBox'); box.classList.toggle('hidden');
+    let tit=MP.miAline.filter(j=>j.titular);
+    let sup=MP.miAline.filter(j=>!j.titular);
+    document.getElementById('mpCambioOut').innerHTML=tit.map(j=>'<option value="'+j.nombre+'">'+j.nombre+' - '+j.rating+'</option>').join('');
+    document.getElementById('mpCambioIn').innerHTML=sup.map(j=>'<option value="'+j.nombre+'">'+j.nombre+' - '+j.rating+'</option>').join('');
+  };
+  window.mpConfirmarCambio = function(){
+    if(MP.cambios>=5){ alert('Ya usaste los 5 cambios.'); return; }
+    let out=document.getElementById('mpCambioOut').value;
+    let inn=document.getElementById('mpCambioIn').value;
+    let jo=MP.miAline.find(j=>j.nombre===out); let ji=MP.miAline.find(j=>j.nombre===inn);
+    if(!jo||!ji) return;
+    jo.titular=false; ji.titular=true; MP.cambios++;
+    document.getElementById('mpCambiosUsados').textContent=MP.cambios+'/5';
+    let texto='Sale '+out+' entra '+inn;
+    mpAddEvento('🔄 Cambio '+MP.miClub.nombre+': '+texto, MP.miClub.nombre, MP.minuto);
+    if(MP.conn){ try{MP.conn.send({type:'cambio',texto:texto+' ('+MP.miClub.nombre+')'});}catch(e){} }
+    document.getElementById('mpCambiosBox').classList.add('hidden');
+  };
+  window.mpVolverDePartido = function(){
+    if(!MP.terminado){
+      if(!confirm('¿Salir del partido y volver a las alineaciones? El partido se va a cancelar.')) return;
+      if(MP.timer) clearInterval(MP.timer);
+    }
+    window.mostrar('multiAline');
+  };
+  window.mpNuevoPartido = function(){
+    if(confirm('¿Empezar un partido nuevo? Se reinicia el marcador.')){ mpEmpezarPartido(); }
+  };
+  window.mpResponderRevancha = function(choice){
+    MP.miRevancha=choice;
+    document.getElementById('mpEstadoRevancha').textContent='Vos: '+choice+' | Rival: '+(MP.rivalRevancha||'Esperando...');
+    if(MP.conn){ try{MP.conn.send({type:'revancha',choice:choice});}catch(e){} }
+    mpCheckRevancha();
+  };
+  function mpCheckRevancha(){
+    document.getElementById('mpEstadoRevancha').textContent='Vos: '+(MP.miRevancha||'...')+' | Rival: '+(MP.rivalRevancha||'Esperando...');
+    if(MP.miRevancha && MP.rivalRevancha){
+      if(MP.miRevancha==='SI' && MP.rivalRevancha==='SI'){
+        MP.yoJugar=true; MP.rivalJugar=true; MP.yoListo=false; MP.rivalListo=false; MP.yoAcuerdo=false; MP.rivalAcuerdo=false;
+        let b=document.getElementById('mpBtnAcordar'); if(b){ b.disabled=true; b.textContent='🤝 ACORDAR EMPEZAR - Los 2 tienen que aceptar'; }
+        mpIrAline();
+      } else {
+        alert('Uno puso NO. Se cierra la sala porque no quiso revancha.');
+        mpCerrarTodo();
+      }
+    }
+  }
+  window.mpCancelarSala = function(){
+    if(MP.conn){ try{MP.conn.send({type:'cerrar'});}catch(e){} }
+    mpCerrarTodo();
+  };
+  function mpCerrarTodo(){
+    if(MP.timer) clearInterval(MP.timer);
+    if(MP.conn){ try{MP.conn.close();}catch(e){} }
+    if(MP.peer){ try{MP.peer.destroy();}catch(e){} }
+    MP.peer=null; MP.conn=null; MP.codigo=''; MP.rivalClub=null; MP.yoJugar=false; MP.rivalJugar=false; MP.yoListo=false; MP.rivalListo=false; MP.yoAcuerdo=false; MP.rivalAcuerdo=false; MP.miRevancha=null; MP.rivalRevancha=null; MP.terminado=false;
+    let cb=document.getElementById('mpCodigoBox'); if(cb) cb.classList.add('hidden');
+    let ub=document.getElementById('mpUnidoBox'); if(ub) ub.classList.add('hidden');
+    let cj=document.getElementById('mpCardJugar'); if(cj) cj.classList.add('hidden');
+    let bj=document.getElementById('mpBtnJugar'); if(bj){ bj.textContent='▶️ JUGAR'; bj.disabled=false; }
+    window.mostrar('multi');
+    mpRenderSelects();
+  }
+  window.mpCerrarTodo = mpCerrarTodo;
+})();
 </script>
 </body></html>
